@@ -4,10 +4,12 @@ import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { AlertCircle, CalendarClock, CheckCircle2, Play, RotateCcw } from 'lucide-react';
+import { useTrack } from '@/components/TrackContext';
 import { cn, formatShortDateBR } from '@/lib/utils';
 import type { QuestionWithProgress } from '@/types/domain';
 
 function RevisaoContent() {
+  const { activeTrackId } = useTrack();
   const searchParams = useSearchParams();
   const initialTab = searchParams.get('tab') === 'espacada' ? 'espacada' : 'erros';
 
@@ -17,8 +19,10 @@ function RevisaoContent() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    setLoading(true);
+    const qs = activeTrackId && activeTrackId !== 'all' ? `?trackId=${encodeURIComponent(activeTrackId)}` : '';
     Promise.all([
-      fetch('/api/questions').then((r) => r.json()),
+      fetch(`/api/questions${qs}`).then((r) => r.json()),
       fetch('/api/settings').then((r) => r.json()),
     ])
       .then(([qData, sData]) => {
@@ -28,7 +32,7 @@ function RevisaoContent() {
         }
       })
       .finally(() => setLoading(false));
-  }, []);
+  }, [activeTrackId]);
 
   const errorQuestions = questions
     .filter((q) => q.progress.needsErrorReview)

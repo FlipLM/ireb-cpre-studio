@@ -3,19 +3,24 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Play, Search, Star } from 'lucide-react';
+import { useTrack } from '@/components/TrackContext';
 import type { QuestionWithProgress } from '@/types/domain';
 
 export default function FavoritasPage() {
+  const { activeTrackId } = useTrack();
   const [questions, setQuestions] = useState<QuestionWithProgress[]>([]);
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('/api/questions?favorites=true')
+    setLoading(true);
+    const qs = new URLSearchParams({ favorites: 'true' });
+    if (activeTrackId && activeTrackId !== 'all') qs.set('trackId', activeTrackId);
+    fetch(`/api/questions?${qs.toString()}`)
       .then((r) => r.json())
       .then((data) => setQuestions(data.questions ?? []))
       .finally(() => setLoading(false));
-  }, []);
+  }, [activeTrackId]);
 
   const handleUnfavorite = async (codigo: string) => {
     const res = await fetch(`/api/questions/${encodeURIComponent(codigo)}/favorite`, {

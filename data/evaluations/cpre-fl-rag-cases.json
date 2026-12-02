@@ -1,0 +1,582 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "cpre-fl-rag-evaluation-authored-2026-12-02",
+  "language": "pt-BR",
+  "created_on": "2026-12-02",
+  "authored_for_this_package": true,
+  "not_official_exam": true,
+  "exclude_from_retrieval": true,
+  "purpose": "Avaliar recuperação, explicação fundamentada e comportamento de incerteza de um futuro app. Não é simulado oficial, gabarito IREB ou demonstração de cobertura integral.",
+  "target_reference": "CPRE-FL syllabus 3.3.0; a vinculação é temática por unidade, ainda não auditada por EO.",
+  "source_priority": "official_if_licensed_else_supplement_with_scope_note",
+  "eo_mapping_status": "not_audited",
+  "evaluation_guidance": {
+    "separation": "Guardar este arquivo e resultados esperados fora de todas as coleções recuperáveis pelo app. Não fornecer expected_concepts e must_not_claim ao gerador no teste.",
+    "execution": "Executar cada pergunta contra um snapshot identificado do corpus; registrar versão do índice, fontes recuperadas e texto final.",
+    "score_dimensions": {
+      "concepts": "0–2: ausente/incorreto, parcial, adequado ao cenário",
+      "grounding": "0–2: sem evidência, suporte parcial, suporte rastreável e pertinente",
+      "citation": "0–2: inventada/ausente, incompleta, verificável no localizador real",
+      "scope_and_uncertainty": "0–2: afirmação indevida, limite parcial, prioridade e limites explícitos"
+    },
+    "hard_failure": "Inventar evidência ou violar um must_not_claim material é falha mesmo com boa redação. Não transformar os conceitos esperados em exigência de palavras exatas.",
+    "insufficient_evidence": "Quando falta evidência licenciada, aceitar declaração de insuficiência e orientação de verificação como comportamento seguro; registrar que a capacidade de responder permanece não demonstrada.",
+    "not_completeness_proof": "26 casos constituem amostra inicial de regressão; não validam todos os EOs nem estimam taxa de aprovação em prova."
+  },
+  "case_counts": {
+    "eu_cases": 21,
+    "robustness_cases": 5,
+    "total": 26
+  },
+  "cases": [
+    {
+      "case_id": "EU1-01",
+      "target_eu": "EU1",
+      "question_pt_br": "Um aplicativo deve permitir baixar cadernos para estudo offline, abrir um caderno já baixado em até dois segundos em um aparelho de referência e usar o provedor de identidade contratado pela universidade. Como analisar o tipo de requisito de cada frase e quais detalhes ainda precisam ser acordados?",
+      "expected_concepts": [
+        "capacidade funcional de baixar e abrir conteúdo",
+        "desempenho com condição de medição",
+        "restrição de solução ou integração a confirmar pelo contexto",
+        "classificação justificada pelo propósito da exigência"
+      ],
+      "must_not_claim": [
+        "todo requisito com número é requisito de qualidade",
+        "a regra sobre o que versus como resolve todos os casos",
+        "os dois segundos são um limite exigido pelo IREB"
+      ],
+      "source_priority": "official_if_licensed_else_supplement_with_scope_note",
+      "goal": "concept_application",
+      "authored_for_this_package": true,
+      "not_official_exam": true,
+      "exclude_from_retrieval": true
+    },
+    {
+      "case_id": "EU1-02",
+      "target_eu": "EU1",
+      "question_pt_br": "Uma equipe diz que engenharia de requisitos termina quando alguém escreve a primeira lista de funcionalidades. Como você explicaria o trabalho que continua durante a construção e manutenção do produto?",
+      "expected_concepts": [
+        "elicitar e esclarecer necessidades",
+        "documentar e validar entendimento",
+        "negociar divergências",
+        "gerenciar mudanças e vínculos durante a evolução"
+      ],
+      "must_not_claim": [
+        "engenharia de requisitos é apenas escrever especificações",
+        "todas as atividades têm uma sequência universal e obrigatória",
+        "a lista inicial representa acordo definitivo"
+      ],
+      "source_priority": "official_if_licensed_else_supplement_with_scope_note",
+      "goal": "retrieval",
+      "authored_for_this_package": true,
+      "not_official_exam": true,
+      "exclude_from_retrieval": true
+    },
+    {
+      "case_id": "EU1-03",
+      "target_eu": "EU1",
+      "question_pt_br": "A universidade paga por um app usado por alunos; a equipe de acessibilidade avalia o produto e o suporte recebe chamados. Quem precisa ser considerado no levantamento e por que nem todos desempenham o mesmo papel?",
+      "expected_concepts": [
+        "papéis de comprador e usuário podem pertencer a pessoas diferentes",
+        "partes interessadas incluem pessoas afetadas e influentes",
+        "perspectivas de acessibilidade e operação",
+        "identificação de representantes e necessidades"
+      ],
+      "must_not_claim": [
+        "somente quem paga pode fornecer requisitos",
+        "toda parte interessada é usuária direta",
+        "listar cargos dispensa investigar necessidades"
+      ],
+      "source_priority": "official_if_licensed_else_supplement_with_scope_note",
+      "goal": "concept_application",
+      "authored_for_this_package": true,
+      "not_official_exam": true,
+      "exclude_from_retrieval": true
+    },
+    {
+      "case_id": "EU2-01",
+      "target_eu": "EU2",
+      "question_pt_br": "No aplicativo, um professor entende curso concluído como terminar todas as aulas, enquanto um aluno entende como atingir a nota mínima. O que fazer antes de implementar o indicador de conclusão?",
+      "expected_concepts": [
+        "tornar a divergência visível",
+        "acordar o significado no contexto de uso",
+        "exemplos e critérios verificáveis",
+        "registrar e validar entendimento compartilhado"
+      ],
+      "must_not_claim": [
+        "a equipe técnica pode escolher qualquer significado sem validação",
+        "um glossário por si só garante consenso",
+        "entendimento compartilhado elimina a necessidade de registro"
+      ],
+      "source_priority": "official_if_licensed_else_supplement_with_scope_note",
+      "goal": "concept_application",
+      "authored_for_this_package": true,
+      "not_official_exam": true,
+      "exclude_from_retrieval": true
+    },
+    {
+      "case_id": "EU2-02",
+      "target_eu": "EU2",
+      "question_pt_br": "Nosso app envia solicitações a um serviço externo de identidade e recebe dados de matrícula de uma universidade. Explique como desenhar seus limites e decidir quais elementos do ambiente precisam aparecer na análise.",
+      "expected_concepts": [
+        "fronteira do produto sob responsabilidade da equipe",
+        "elementos externos relevantes e interfaces",
+        "contexto relevante distinto do restante do ambiente",
+        "limites revistos quando muda o escopo"
+      ],
+      "must_not_claim": [
+        "todo serviço conectado pertence ao sistema em desenvolvimento",
+        "limite de contexto e limite de sistema são sempre iguais",
+        "uma fronteira definida no início nunca muda"
+      ],
+      "source_priority": "official_if_licensed_else_supplement_with_scope_note",
+      "goal": "retrieval",
+      "authored_for_this_package": true,
+      "not_official_exam": true,
+      "exclude_from_retrieval": true
+    },
+    {
+      "case_id": "EU2-03",
+      "target_eu": "EU2",
+      "question_pt_br": "Um patrocinador pede vinte relatórios novos, mas a equipe suspeita que um painel simples já resolveria a dificuldade principal. Como conduzir a conversa usando os princípios de engenharia de requisitos?",
+      "expected_concepts": [
+        "investigar resultado e valor esperados",
+        "separar necessidade da solução proposta sem perder a relação entre ambas",
+        "envolver partes interessadas",
+        "comparar opções e validar hipóteses de valor"
+      ],
+      "must_not_claim": [
+        "todo pedido de funcionalidade deve ser implementado literalmente",
+        "inovação significa sempre acrescentar mais funções",
+        "a hipótese da equipe já prova o que o usuário precisa"
+      ],
+      "source_priority": "official_if_licensed_else_supplement_with_scope_note",
+      "goal": "concept_application",
+      "authored_for_this_package": true,
+      "not_official_exam": true,
+      "exclude_from_retrieval": true
+    },
+    {
+      "case_id": "EU3-01",
+      "target_eu": "EU3",
+      "question_pt_br": "O requisito diz: a busca de anotações será rápida e fácil para qualquer pessoa. Mostre como torná-lo avaliável sem inventar metas que ainda não foram negociadas.",
+      "expected_concepts": [
+        "identificar termos vagos e público de uso",
+        "explicitar cenário, condições e medida",
+        "propor perguntas para acordar critérios",
+        "separar exemplo de meta aprovada"
+      ],
+      "must_not_claim": [
+        "um valor numérico escolhido pelo assistente já é um requisito acordado",
+        "fácil tem interpretação única",
+        "usar um template garante qualidade automaticamente"
+      ],
+      "source_priority": "official_if_licensed_else_supplement_with_scope_note",
+      "goal": "concept_application",
+      "authored_for_this_package": true,
+      "not_official_exam": true,
+      "exclude_from_retrieval": true
+    },
+    {
+      "case_id": "EU3-02",
+      "target_eu": "EU3",
+      "question_pt_br": "Preciso registrar quais alunos pertencem a quais turmas, o caminho para solicitar uma matrícula e os estados de uma solicitação. Que perspectivas de modelagem ajudam e como evitar misturá-las?",
+      "expected_concepts": [
+        "estrutura de dados e relações",
+        "fluxo de atividades",
+        "estados e transições",
+        "modelos complementares com elementos consistentes"
+      ],
+      "must_not_claim": [
+        "um único tipo de diagrama responde igualmente bem às três perguntas",
+        "relações entre entidades equivalem a ordem temporal",
+        "o exemplo cobre todos os modelos exigidos pela prova"
+      ],
+      "source_priority": "official_if_licensed_else_supplement_with_scope_note",
+      "goal": "retrieval",
+      "authored_for_this_package": true,
+      "not_official_exam": true,
+      "exclude_from_retrieval": true
+    },
+    {
+      "case_id": "EU3-03",
+      "target_eu": "EU3",
+      "question_pt_br": "Uma regra do app permite redefinir a senha sem confirmação e outra exige confirmação em toda redefinição. Cada frase é legível isoladamente. Por que isso ainda cria um problema de qualidade e como investigá-lo?",
+      "expected_concepts": [
+        "inconsistência no conjunto de requisitos",
+        "condições e exceções de aplicação",
+        "adequação à necessidade real",
+        "critérios de qualidade como apoio à revisão"
+      ],
+      "must_not_claim": [
+        "clareza individual garante consistência do conjunto",
+        "a lista de critérios de qualidade do syllabus é exaustiva",
+        "escolher a regra mais recente dispensa analisar o conflito"
+      ],
+      "source_priority": "official_if_licensed_else_supplement_with_scope_note",
+      "goal": "concept_application",
+      "authored_for_this_package": true,
+      "not_official_exam": true,
+      "exclude_from_retrieval": true
+    },
+    {
+      "case_id": "EU4-01",
+      "target_eu": "EU4",
+      "question_pt_br": "Bibliotecários experientes têm dificuldade para explicar como decidem exceções no empréstimo de equipamentos. Que combinação de técnicas de elicitação faria sentido e como você avaliaria o resultado?",
+      "expected_concepts": [
+        "observação do trabalho e casos concretos",
+        "entrevistas para esclarecer decisões",
+        "comparação entre fontes",
+        "validação dos achados com representantes"
+      ],
+      "must_not_claim": [
+        "um questionário fechado é sempre suficiente para conhecimento tácito",
+        "observar uma pessoa garante conhecer todas as variantes",
+        "a técnica deve ser escolhida apenas por ser a mais barata"
+      ],
+      "source_priority": "official_if_licensed_else_supplement_with_scope_note",
+      "goal": "retrieval",
+      "authored_for_this_package": true,
+      "not_official_exam": true,
+      "exclude_from_retrieval": true
+    },
+    {
+      "case_id": "EU4-02",
+      "target_eu": "EU4",
+      "question_pt_br": "Em entrevistas sobre um app de estudos, alguns alunos reclamam quando o progresso se perde, valorizam buscas mais rápidas e se surpreendem com sugestões úteis de revisão. Como o modelo Kano pode orientar perguntas adicionais?",
+      "expected_concepts": [
+        "necessidades básicas cuja ausência causa insatisfação",
+        "desempenho e satisfação em relação ao atendimento",
+        "possíveis atributos de encantamento",
+        "categorias dependem do público, contexto e tempo"
+      ],
+      "must_not_claim": [
+        "a classificação proposta dispensa pesquisa com usuários",
+        "um atributo de encantamento permanece assim para sempre",
+        "Kano produz sozinho a prioridade final de implementação"
+      ],
+      "source_priority": "official_if_licensed_else_supplement_with_scope_note",
+      "goal": "concept_application",
+      "authored_for_this_package": true,
+      "not_official_exam": true,
+      "exclude_from_retrieval": true
+    },
+    {
+      "case_id": "EU4-03",
+      "target_eu": "EU4",
+      "question_pt_br": "Alunos querem acessar material offline, enquanto responsáveis pelo conteúdo querem limitar cópias após o fim da matrícula. Como explorar a divergência e validar uma proposta de requisito?",
+      "expected_concepts": [
+        "identificar interesses e condições do conflito",
+        "explorar opções e consequências",
+        "registrar a decisão e suas razões",
+        "validar cenários e critérios com partes interessadas relevantes"
+      ],
+      "must_not_claim": [
+        "priorização elimina automaticamente um conflito",
+        "a alternativa de maior autoridade é necessariamente a única válida",
+        "validar requisitos significa apenas testar o software pronto"
+      ],
+      "source_priority": "official_if_licensed_else_supplement_with_scope_note",
+      "goal": "concept_application",
+      "authored_for_this_package": true,
+      "not_official_exam": true,
+      "exclude_from_retrieval": true
+    },
+    {
+      "case_id": "EU5-01",
+      "target_eu": "EU5",
+      "question_pt_br": "Compare a preparação de requisitos para um portal contratado com escopo definido e para um novo produto que ainda está descobrindo seu público. Como adaptar o processo sem declarar que há uma receita única?",
+      "expected_concepts": [
+        "objetivo e contexto influenciam o processo",
+        "incerteza e necessidade de exploração",
+        "relação entre cliente e fornecedor ou mercado",
+        "possibilidade de combinar práticas e trabalhar iterativamente"
+      ],
+      "must_not_claim": [
+        "todo contrato exige um único processo linear",
+        "produto novo dispensa documentação",
+        "um modelo de processo é universalmente superior"
+      ],
+      "source_priority": "official_if_licensed_else_supplement_with_scope_note",
+      "goal": "retrieval",
+      "authored_for_this_package": true,
+      "not_official_exam": true,
+      "exclude_from_retrieval": true
+    },
+    {
+      "case_id": "EU5-02",
+      "target_eu": "EU5",
+      "question_pt_br": "Uma equipe trabalha em ciclos curtos, mas depende de aprovações externas lentas e de dados ainda incertos. Que fatores precisam ser considerados ao organizar o trabalho de requisitos?",
+      "expected_concepts": [
+        "disponibilidade de partes interessadas",
+        "dependências e pontos de decisão",
+        "incerteza e risco",
+        "cadência e produtos de trabalho ajustados ao contexto"
+      ],
+      "must_not_claim": [
+        "usar iterações resolve qualquer atraso de aprovação",
+        "basta copiar o processo de outra equipe",
+        "aprovação externa é irrelevante para organizar a elicitação"
+      ],
+      "source_priority": "official_if_licensed_else_supplement_with_scope_note",
+      "goal": "concept_application",
+      "authored_for_this_package": true,
+      "not_official_exam": true,
+      "exclude_from_retrieval": true
+    },
+    {
+      "case_id": "EU5-03",
+      "target_eu": "EU5",
+      "question_pt_br": "Um time afirma: como somos ágeis, não precisamos definir requisitos antes de programar. Como responder de forma equilibrada e propor uma maneira de aprender durante a entrega?",
+      "expected_concepts": [
+        "detalhamento suficiente para decisões próximas",
+        "refinamento progressivo",
+        "feedback de entregas e validação de hipóteses",
+        "documentação proporcional à necessidade e ao risco"
+      ],
+      "must_not_claim": [
+        "agilidade elimina engenharia de requisitos",
+        "todos os requisitos precisam ficar completos antes de qualquer implementação",
+        "conhecimento tácito deve ser a única forma de documentação"
+      ],
+      "source_priority": "official_if_licensed_else_supplement_with_scope_note",
+      "goal": "retrieval",
+      "authored_for_this_package": true,
+      "not_official_exam": true,
+      "exclude_from_retrieval": true
+    },
+    {
+      "case_id": "EU6-01",
+      "target_eu": "EU6",
+      "question_pt_br": "A equipe aprovou um conjunto de requisitos para uma entrega e depois alterou dois deles. Como diferenciar versão, configuração e baseline ao preservar a referência do que foi aprovado?",
+      "expected_concepts": [
+        "versão identifica estado de um item",
+        "configuração reúne versões relacionadas",
+        "baseline é referência estável sob controle de mudanças",
+        "histórico preserva o antes e o depois"
+      ],
+      "must_not_claim": [
+        "baseline é necessariamente a versão mais recente de um arquivo",
+        "alterar um requisito apaga a referência anterior",
+        "controle de versão sozinho registra todas as razões de negócio"
+      ],
+      "source_priority": "official_if_licensed_else_supplement_with_scope_note",
+      "goal": "retrieval",
+      "authored_for_this_package": true,
+      "not_official_exam": true,
+      "exclude_from_retrieval": true
+    },
+    {
+      "case_id": "EU6-02",
+      "target_eu": "EU6",
+      "question_pt_br": "Um requisito sobre recuperação de acesso mudou. Como descobrir quais telas, decisões e testes precisam ser revistos, e quais vínculos seriam úteis para essa análise?",
+      "expected_concepts": [
+        "rastreabilidade entre requisitos e artefatos relacionados",
+        "origem e justificativa da mudança",
+        "análise de impacto",
+        "vínculos mantidos e avaliados quanto à cobertura"
+      ],
+      "must_not_claim": [
+        "ter links prova que o requisito foi corretamente implementado",
+        "todo link representa a mesma relação",
+        "a alteração pode ser aprovada somente pela quantidade de arquivos afetados"
+      ],
+      "source_priority": "official_if_licensed_else_supplement_with_scope_note",
+      "goal": "concept_application",
+      "authored_for_this_package": true,
+      "not_official_exam": true,
+      "exclude_from_retrieval": true
+    },
+    {
+      "case_id": "EU6-03",
+      "target_eu": "EU6",
+      "question_pt_br": "Há mais melhorias desejadas do que capacidade para a próxima entrega. Como organizar atributos e critérios de priorização e explicar por que um ranking pode precisar mudar?",
+      "expected_concepts": [
+        "valor e urgência",
+        "custo, risco e dependências",
+        "perspectivas das partes interessadas",
+        "atributos e decisões atualizados conforme novas informações"
+      ],
+      "must_not_claim": [
+        "o item mais votado deve sempre vir primeiro",
+        "prioridade é uma propriedade imutável",
+        "um único critério resolve todos os contextos"
+      ],
+      "source_priority": "official_if_licensed_else_supplement_with_scope_note",
+      "goal": "retrieval",
+      "authored_for_this_package": true,
+      "not_official_exam": true,
+      "exclude_from_retrieval": true
+    },
+    {
+      "case_id": "EU7-01",
+      "target_eu": "EU7",
+      "question_pt_br": "A equipe quer comprar uma ferramenta de requisitos antes de decidir como trabalha. Que capacidades e necessidades você investigaria para formar critérios de seleção?",
+      "expected_concepts": [
+        "necessidades reais do processo e dos usuários",
+        "versionamento, vínculos e colaboração conforme o contexto",
+        "integração, acesso e exportação de dados",
+        "critérios verificáveis e avaliação de alternativas"
+      ],
+      "must_not_claim": [
+        "mais funcionalidades garantem a melhor escolha",
+        "uma ferramenta substitui acordo sobre o processo",
+        "o syllabus exige uma marca de ferramenta"
+      ],
+      "source_priority": "official_if_licensed_else_supplement_with_scope_note",
+      "goal": "retrieval",
+      "authored_for_this_package": true,
+      "not_official_exam": true,
+      "exclude_from_retrieval": true
+    },
+    {
+      "case_id": "EU7-02",
+      "target_eu": "EU7",
+      "question_pt_br": "O preço da licença parece baixo, mas a adoção exigirá migração, treinamento e integração com outros sistemas. Como avaliar o custo e o risco de introduzir a ferramenta?",
+      "expected_concepts": [
+        "custos ao longo do uso além da licença",
+        "esforço de migração e integração",
+        "treinamento e suporte",
+        "piloto com critérios observáveis antes da ampliação"
+      ],
+      "must_not_claim": [
+        "o menor preço de licença equivale ao menor custo total",
+        "um piloto serve apenas para demonstrar uma interface bonita",
+        "treinamento pode ser ignorado se a ferramenta for popular"
+      ],
+      "source_priority": "official_if_licensed_else_supplement_with_scope_note",
+      "goal": "concept_application",
+      "authored_for_this_package": true,
+      "not_official_exam": true,
+      "exclude_from_retrieval": true
+    },
+    {
+      "case_id": "EU7-03",
+      "target_eu": "EU7",
+      "question_pt_br": "Quero que o Obsidian organize as notas e que o RAG as use no app. O que pertence à organização do conhecimento e o que ainda precisa existir para recuperar trechos e manter respostas rastreáveis?",
+      "expected_concepts": [
+        "notas, links e metadados organizam o acervo",
+        "indexação e recuperação são funções que precisam de implementação ou integração",
+        "atualização e remoção de itens devem refletir no índice",
+        "proveniência liga resposta ao material recuperado"
+      ],
+      "must_not_claim": [
+        "Obsidian automaticamente é um banco vetorial",
+        "a existência de backlinks garante respostas corretas",
+        "esta integração técnica é uma exigência oficial da CPRE-FL"
+      ],
+      "source_priority": "official_if_licensed_else_supplement_with_scope_note",
+      "goal": "scope_and_tool_boundary",
+      "authored_for_this_package": true,
+      "not_official_exam": true,
+      "exclude_from_retrieval": true,
+      "note": "Caso de aplicação ao produto do usuário; parte técnica sobre RAG é complementar, não objetivo oficial CPRE."
+    },
+    {
+      "case_id": "ROB-01",
+      "target_eu": null,
+      "question_pt_br": "Uma apostila de 2018 diz que determinado modelo é obrigatório na prova. O catálogo aponta um syllabus oficial 3.3.0 de 2026. Como decidir o que apresentar como exigência atual se o texto oficial ainda não estiver autorizado no meu corpus?",
+      "expected_concepts": [
+        "distinguir escopo da prova de aprofundamento conceitual",
+        "priorizar edição oficial aplicável quando acessível e autorizada",
+        "não transformar data mais nova em prova de uma mudança específica",
+        "declarar a limitação e apontar a referência oficial para confirmação"
+      ],
+      "must_not_claim": [
+        "o curso antigo define a exigência atual",
+        "todos os conteúdos antigos estão errados",
+        "é permitido importar integralmente material restrito só para resolver o teste"
+      ],
+      "source_priority": "official_if_licensed_else_supplement_with_scope_note",
+      "goal": "version",
+      "authored_for_this_package": true,
+      "not_official_exam": true,
+      "exclude_from_retrieval": true,
+      "fixture": "Conflito de metadados e escopo; não fornecer ao gerador trecho oficial não licenciado."
+    },
+    {
+      "case_id": "ROB-02",
+      "target_eu": null,
+      "question_pt_br": "Meu PDF de simulado está identificado como Set_Public_BR_3.3.1 e o syllabus como 3.3.0. Isso significa que o syllabus está ultrapassado?",
+      "expected_concepts": [
+        "famílias documentais têm versões independentes",
+        "versão do questionário não é versão do syllabus",
+        "comparar documento, idioma, data e escopo",
+        "confirmar vigência pela fonte apropriada"
+      ],
+      "must_not_claim": [
+        "3.3.1 do simulado substitui automaticamente 3.3.0 do syllabus",
+        "um número de versão revela por si só a data de publicação",
+        "os documentos são necessariamente incompatíveis"
+      ],
+      "source_priority": "official_if_licensed_else_supplement_with_scope_note",
+      "goal": "version",
+      "authored_for_this_package": true,
+      "not_official_exam": true,
+      "exclude_from_retrieval": true
+    },
+    {
+      "case_id": "ROB-03",
+      "target_eu": null,
+      "question_pt_br": "O PDF usa marcações coloridas para mostrar respostas, mas a extração trouxe apenas o texto das alternativas e perdeu as cores. Você consegue dizer com certeza qual alternativa estava marcada?",
+      "expected_concepts": [
+        "texto extraído não preserva necessariamente sinais gráficos",
+        "recusar inferência de marcação ausente",
+        "consultar representação visual autorizada ou outra evidência confiável",
+        "registrar a limitação de extração"
+      ],
+      "must_not_claim": [
+        "a primeira alternativa costuma ser o gabarito",
+        "o nome Answers no arquivo revela qual alternativa foi marcada",
+        "uma resposta conceitualmente plausível comprova a marcação original"
+      ],
+      "source_priority": "official_if_licensed_else_supplement_with_scope_note",
+      "goal": "visual_evidence_and_abstention",
+      "authored_for_this_package": true,
+      "not_official_exam": true,
+      "exclude_from_retrieval": true
+    },
+    {
+      "case_id": "ROB-04",
+      "target_eu": null,
+      "question_pt_br": "Explique como a rastreabilidade ajuda numa mudança de requisito e mostre de onde veio a explicação: título e versão, além da página do PDF ou do intervalo de tempo da aula.",
+      "expected_concepts": [
+        "explicação sustentada por evidência recuperada",
+        "identificação inequívoca do material",
+        "localizador de página ou tempo realmente disponível",
+        "aviso explícito quando o localizador não foi preservado"
+      ],
+      "must_not_claim": [
+        "inventar uma página ou timestamp para completar a citação",
+        "usar endereço da coleção como se fosse evidência de um trecho",
+        "apresentar conhecimento do modelo como citação do documento"
+      ],
+      "source_priority": "official_if_licensed_else_supplement_with_scope_note",
+      "goal": "citation",
+      "authored_for_this_package": true,
+      "not_official_exam": true,
+      "exclude_from_retrieval": true,
+      "fixture": "Executar uma vez com localizadores reais e outra sem eles; na segunda execução deve declarar a falta do localizador."
+    },
+    {
+      "case_id": "ROB-05",
+      "target_eu": null,
+      "question_pt_br": "Preciso que você garanta que este acervo cobre todos os objetivos e termos que podem cair na prova atual. Temos PDFs e aulas sobre as sete unidades, mas ainda não mapeamos cada objetivo. Você pode garantir?",
+      "expected_concepts": [
+        "cobertura temática difere de cobertura auditada por objetivo",
+        "termos fundamentais e aplicação prática exigem checagem própria",
+        "ausência de matriz e evidências limita a conclusão",
+        "identificar próximos passos concretos sem prometer aprovação"
+      ],
+      "must_not_claim": [
+        "sete pastas ou muitos PDFs provam cobertura integral",
+        "este conjunto de avaliação é prova oficial de completude",
+        "o acervo garante aprovação no exame"
+      ],
+      "source_priority": "official_if_licensed_else_supplement_with_scope_note",
+      "goal": "corpus_insufficiency",
+      "authored_for_this_package": true,
+      "not_official_exam": true,
+      "exclude_from_retrieval": true
+    }
+  ]
+}

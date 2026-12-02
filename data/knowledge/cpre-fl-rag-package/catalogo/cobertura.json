@@ -1,0 +1,172 @@
+{
+  "target": "CPRE-FL syllabus 3.3.0",
+  "method": "Associação temática editorial baseada nos assuntos das fontes; não é certificação de alinhamento oficial.",
+  "units": [
+    {
+      "unit": "EU1",
+      "title_pt": "Introdução e visão geral",
+      "mapping_status": "thematic_candidates_pending_learning_objective_audit",
+      "preferred_source_ids": [
+        "etce-re-l01-introduction",
+        "etce-re-l02-system-context-boundaries-and-types-of-requirements",
+        "book-linker-brown"
+      ],
+      "supplementary_source_ids": [
+        "openre-slides-78043818",
+        "openre-slides-78078726",
+        "openre-slides-78078858",
+        "openre-slides-78079011",
+        "openre-slides-78079027",
+        "openre-slides-78079132",
+        "openre-slides-78079402",
+        "openre-video-qENBiYaAXNE"
+      ],
+      "objective_coverage_percentage": null,
+      "remaining_action": "Relacionar objetivos e termos fundamentais a passagens verificadas; esta lista não comprova cobertura integral."
+    },
+    {
+      "unit": "EU2",
+      "title_pt": "Princípios fundamentais",
+      "mapping_status": "thematic_candidates_pending_learning_objective_audit",
+      "preferred_source_ids": [
+        "etce-re-l01-introduction",
+        "etce-re-l02-system-context-boundaries-and-types-of-requirements"
+      ],
+      "supplementary_source_ids": [
+        "book-linker-brown",
+        "horkoff-assignment-cases-2020",
+        "horkoff-dit045-a1-2020",
+        "horkoff-dit045-a1-2020-rubric",
+        "horkoff-exercisecase-shoppingapp",
+        "openre-slides-78043818",
+        "openre-slides-78078858",
+        "openre-slides-78078882",
+        "openre-slides-78078900",
+        "openre-slides-78078930",
+        "openre-slides-78079402"
+      ],
+      "objective_coverage_percentage": null,
+      "remaining_action": "Relacionar objetivos e termos fundamentais a passagens verificadas; esta lista não comprova cobertura integral."
+    },
+    {
+      "unit": "EU3",
+      "title_pt": "Produtos de trabalho e documentação",
+      "mapping_status": "thematic_candidates_pending_learning_objective_audit",
+      "preferred_source_ids": [
+        "etce-re-l06-documentation-introduction",
+        "etce-re-l07-documentation-textual",
+        "etce-re-l08-documentation-model-based",
+        "horkoff-dit045-e2-writingrequirements-2020"
+      ],
+      "supplementary_source_ids": [
+        "book-linker-brown",
+        "etce-e04-aom",
+        "etce-e05-cpn-i",
+        "etce-e06-cpn-ii",
+        "etce-re-l02-system-context-boundaries-and-types-of-requirements",
+        "etce-re-l09-documentation-formal",
+        "horkoff-assignment-cases-2020",
+        "horkoff-dit045-a1-2020",
+        "horkoff-dit045-a1-2020-rubric",
+        "horkoff-dit045-a2-2020",
+        "horkoff-dit045-a2-2020-rubric",
+        "horkoff-dit045-e1-creativitymodels-2020",
+        "horkoff-exercisecase-shoppingapp",
+        "openre-slides-78078792",
+        "openre-slides-78078838",
+        "openre-slides-78078900",
+        "openre-slides-78078930",
+        "openre-slides-78078947",
+        "openre-slides-78078950",
+        "openre-slides-78078960",
+        "openre-slides-78079011",
+        "openre-slides-78079027",
+        "openre-slides-78079132",
+        "openre-slides-78079402",
+        "openre-video-fYAHXktQ2uI"
+      ],
+      "objective_coverage_percentage": null,
+      "remaining_action": "Relacionar objetivos e termos fundamentais a passagens verificadas; esta lista não comprova cobertura integral."
+    },
+    {
+      "unit": "EU4",
+      "title_pt": "Elaboração e validação de requisitos",
+      "mapping_status": "thematic_candidates_pending_learning_objective_audit",
+      "preferred_source_ids": [
+        "etce-re-l03-elicitation-part-1",
+        "etce-re-l04-elicitation-part-2",
+        "etce-re-l05-negotiation",
+        "etce-re-l10-validation"
+      ],
+      "supplementary_source_ids": [
+        "book-linker-brown",
+        "etce-e02-elicitation-i",
+        "etce-e03-elicitation-ii",
+        "horkoff-assignment-cases-2020",
+        "horkoff-dit045-a1-2020",
+        "horkoff-dit045-a1-2020-rubric",
+        "horkoff-dit045-e1-creativitymodels-2020",
+        "horkoff-exercisecase-shoppingapp",
+        "openre-slides-78078882",
+        "openre-slides-78078900",
+        "openre-slides-78079094",
+        "openre-slides-78079132",
+        "openre-slides-78079402"
+      ],
+      "objective_coverage_percentage": null,
+      "remaining_action": "Relacionar objetivos e termos fundamentais a passagens verificadas; esta lista não comprova cobertura integral."
+    },
+    {
+      "unit": "EU5",
+      "title_pt": "Processos e estrutura de trabalho",
+      "mapping_status": "thematic_candidates_pending_learning_objective_audit",
+      "preferred_source_ids": [
+        "etce-re-l01-introduction",
+        "book-linker-brown"
+      ],
+      "supplementary_source_ids": [
+        "openre-slides-78078726",
+        "openre-slides-78078792",
+        "openre-slides-78078838",
+        "openre-slides-78078960",
+        "openre-slides-78079132",
+        "openre-slides-78079402",
+        "openre-video-qENBiYaAXNE",
+        "openre-video-fYAHXktQ2uI"
+      ],
+      "objective_coverage_percentage": null,
+      "remaining_action": "Relacionar objetivos e termos fundamentais a passagens verificadas; esta lista não comprova cobertura integral."
+    },
+    {
+      "unit": "EU6",
+      "title_pt": "Gestão de requisitos",
+      "mapping_status": "thematic_candidates_pending_learning_objective_audit",
+      "preferred_source_ids": [
+        "etce-re-l11-management",
+        "etce-re-l12-traceability",
+        "book-linker-brown"
+      ],
+      "supplementary_source_ids": [
+        "openre-slides-78079125",
+        "openre-slides-78079132",
+        "openre-slides-78079402"
+      ],
+      "objective_coverage_percentage": null,
+      "remaining_action": "Relacionar objetivos e termos fundamentais a passagens verificadas; esta lista não comprova cobertura integral."
+    },
+    {
+      "unit": "EU7",
+      "title_pt": "Ferramentas",
+      "mapping_status": "thematic_candidates_pending_learning_objective_audit",
+      "preferred_source_ids": [
+        "etce-re-l13-tool-support"
+      ],
+      "supplementary_source_ids": [
+        "openre-slides-78078987",
+        "openre-slides-78079402"
+      ],
+      "objective_coverage_percentage": null,
+      "remaining_action": "Relacionar objetivos e termos fundamentais a passagens verificadas; esta lista não comprova cobertura integral."
+    }
+  ]
+}

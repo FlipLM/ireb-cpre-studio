@@ -1,14 +1,16 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { DEFAULT_APP_SETTINGS } from '@/lib/db';
-import { computeMasteryLevel, computeNextSpacedReview, evaluateAnswer } from '@/lib/evaluation';
-import { generateWithFreeCascade, isAnyFreeAIConfigured } from '@/lib/ai-provider';
-import { retrieveOfficialIrebKnowledge } from '@/lib/ireb-knowledge';
+import { computeMasteryLevel, computeNextSpacedReview, evaluateAnswer, normalizeAnswerSet } from '@/lib/evaluation';
+import { runTutorGraph } from '@/lib/ai/graphs/tutor-graph';
+import { sanitizeSegmentFallback } from '@/lib/obsidian/helpers';
+import { ensureTrackVaultScaffold } from '@/lib/obsidian/vault-sync';
 import { DEFAULT_QUESTION_TOPIC_MAP, DEFAULT_TOPICS } from '@/lib/taxonomy';
-import { normalizeAnswerSet } from '@/lib/evaluation';
 import type {
   AIExplanationRecord,
+  AIExplanationWithTrace,
   AppSettings,
   AttemptRecord,
   DifficultyRating,
@@ -23,8 +25,11 @@ import type {
   SourceQuestion,
   SpacedRepetitionRecord,
   StudyRecommendation,
+  StudyTrack,
+  RagConfig,
   Topic,
   TopicPerformance,
+  TrackCategory,
 } from '@/types/domain';
 
 let cachedSourceQuestions: SourceQuestion[] | null = null;
@@ -63,6 +68,9 @@ export function loadStaticSourceQuestions(): SourceQuestion[] {
     const img = resolveStaticImageUrl(q.codigo, q.imagem);
     return {
       ...q,
+      trackId: 'ireb-cpre-fl',
+      sourceOrigin: 'builtin',
+      topicId: DEFAULT_QUESTION_TOPIC_MAP[q.codigo] ?? null,
       managedImageUrl: img.managedImageUrl,
       imageMissing: img.imageMissing,
       adminMinSelections: null,
@@ -73,7 +81,497 @@ export function loadStaticSourceQuestions(): SourceQuestion[] {
 }
 
 export function getStaticTopics(): Topic[] {
-  return DEFAULT_TOPICS;
+  return DEFAULT_TOPICS.map((t) => ({ ...t, trackId: 'ireb-cpre-fl' }));
+}
+
+export const DEFAULT_RAG_CONFIG: RagConfig = {
+  strategy: 'hybrid_rrf',
+  topK: 5,
+  chunkSize: 1000,
+  chunkOverlap: 150,
+  autoSelected: false,
+  lastOptimizedAt: null,
+  winnerScore: null,
+};
+
+export const BUILTIN_IREB_TRACK: StudyTrack = {
+  id: 'ireb-cpre-fl',
+  userId: null,
+  slug: 'ireb-cpre-fl',
+  title: 'IREB CPRE-FL',
+  category: 'certificacao',
+  description:
+    'Certificação internacional IREB Certified Professional for Requirements Engineering — Foundation Level (Syllabus v3.2).',
+  accentColor: '#4f46e5',
+  icon: 'GraduationCap',
+  vaultFolder: '10-Trilhas/ireb-cpre-fl',
+  tutorPersona:
+    'Professor especialista em Engenharia de Requisitos (IREB CPRE-FL), didático, socrático e fiel à terminologia oficial do Syllabus.',
+  examRules:
+    'Certificação internacional IREB CPRE Foundation Level (Syllabus v3.2). Questões objetivas de resposta única e múltipla escolha com rigor terminológico.',
+  isBuiltin: true,
+  activeRagConfig: DEFAULT_RAG_CONFIG,
+  createdAt: '2026-11-23T00:00:00.000Z',
+  updatedAt: '2026-11-23T00:00:00.000Z',
+};
+
+function mapTrackRow(row: Record<string, unknown>): StudyTrack {
+  const rawCfg = (row.active_rag_config as Partial<RagConfig> | null) ?? null;
+  const activeRagConfig: RagConfig = {
+    strategy: rawCfg?.strategy ?? 'hybrid_rrf',
+    topK: Number(rawCfg?.topK ?? 5),
+    chunkSize: Number(rawCfg?.chunkSize ?? 1000),
+    chunkOverlap: Number(rawCfg?.chunkOverlap ?? 150),
+    autoSelected: Boolean(rawCfg?.autoSelected),
+    lastOptimizedAt: rawCfg?.lastOptimizedAt ?? null,
+    winnerScore: rawCfg?.winnerScore ?? null,
+  };
+  return {
+    id: String(row.id),
+    userId: row.user_id ? String(row.user_id) : null,
+    slug: String(row.slug),
+    title: String(row.title),
+    category: (row.category as TrackCategory) || 'outro',
+    description: String(row.description ?? ''),
+    accentColor: String(row.accent_color ?? '#4f46e5'),
+    icon: String(row.icon ?? 'GraduationCap'),
+    vaultFolder: String(row.vault_folder ?? `10-Trilhas/${String(row.slug)}`),
+    tutorPersona: String(row.tutor_persona ?? ''),
+    examRules: String(row.exam_rules ?? ''),
+    isBuiltin: Boolean(row.is_builtin),
+    activeRagConfig,
+    createdAt: String(row.created_at ?? new Date().toISOString()),
+    updatedAt: String(row.updated_at ?? new Date().toISOString()),
+  };
+}
+
+export async function cloudListTracks(
+  supabase: SupabaseClient,
+  options: { withStats?: boolean } = {}
+): Promise<StudyTrack[]> {
+  let tracks: StudyTrack[] = [BUILTIN_IREB_TRACK];
+  try {
+    const { data, error } = await supabase
+      .from('study_tracks')
+      .select('*')
+      .order('is_builtin', { ascending: false })
+      .order('created_at', { ascending: true });
+
+    if (!error && Array.isArray(data) && data.length > 0) {
+      const mapped = data.map((r) => mapTrackRow(r as Record<string, unknown>));
+      if (!mapped.some((t) => t.id === 'ireb-cpre-fl')) {
+        tracks = [BUILTIN_IREB_TRACK, ...mapped];
+      } else {
+        tracks = mapped;
+      }
+    }
+  } catch {
+    tracks = [BUILTIN_IREB_TRACK];
+  }
+
+  if (!options.withStats) return tracks;
+
+  const [allQuestions, attemptsRes, docsRes] = await Promise.all([
+    cloudLoadAllSourceQuestions(supabase),
+    supabase.from('user_attempts').select('question_codigo, is_correct'),
+    supabase.from('knowledge_documents').select('id, track_id, doc_type'),
+  ]);
+
+  const attempts = (attemptsRes.data ?? []) as Array<{
+    question_codigo: string;
+    is_correct: boolean;
+  }>;
+
+  const docsCountByTrack = new Map<string, number>();
+  const contentDocsCountByTrack = new Map<string, number>();
+  for (const d of (docsRes.data ?? []) as Array<{ track_id: string; doc_type?: string }>) {
+    docsCountByTrack.set(d.track_id, (docsCountByTrack.get(d.track_id) ?? 0) + 1);
+    if (d.doc_type !== 'moc') {
+      contentDocsCountByTrack.set(
+        d.track_id,
+        (contentDocsCountByTrack.get(d.track_id) ?? 0) + 1
+      );
+    }
+  }
+
+  const questionTrackMap = new Map<string, string>();
+  const totalByTrack = new Map<string, number>();
+  for (const q of allQuestions) {
+    const tId = q.trackId || 'ireb-cpre-fl';
+    questionTrackMap.set(q.codigo, tId);
+    totalByTrack.set(tId, (totalByTrack.get(tId) ?? 0) + 1);
+  }
+
+  const answeredByTrack = new Map<string, Set<string>>();
+  const attemptCountsByTrack = new Map<string, { total: number; correct: number }>();
+  for (const a of attempts) {
+    const tId = questionTrackMap.get(a.question_codigo) ?? 'ireb-cpre-fl';
+    const set = answeredByTrack.get(tId) ?? new Set<string>();
+    set.add(a.question_codigo);
+    answeredByTrack.set(tId, set);
+
+    const cur = attemptCountsByTrack.get(tId) ?? { total: 0, correct: 0 };
+    cur.total += 1;
+    if (a.is_correct) cur.correct += 1;
+    attemptCountsByTrack.set(tId, cur);
+  }
+
+  return tracks.map((t) => {
+    const att = attemptCountsByTrack.get(t.id);
+    const contentCount = contentDocsCountByTrack.get(t.id) ?? 0;
+    return {
+      ...t,
+      stats: {
+        totalQuestions: totalByTrack.get(t.id) ?? 0,
+        answeredUnique: answeredByTrack.get(t.id)?.size ?? 0,
+        accuracyPercent:
+          att && att.total > 0 ? Number(((att.correct / att.total) * 100).toFixed(1)) : null,
+        notesCount: docsCountByTrack.get(t.id) ?? 0,
+        hasKnowledgeBase: t.id === 'ireb-cpre-fl' || contentCount > 0,
+      },
+    };
+  });
+}
+
+export async function cloudTrackHasKnowledgeBase(
+  supabase: SupabaseClient,
+  userId: string,
+  trackId: string
+): Promise<{ hasBase: boolean; contentNotesCount: number }> {
+  if (!trackId || trackId === 'ireb-cpre-fl') {
+    return { hasBase: true, contentNotesCount: 18 };
+  }
+  try {
+    const { count, error } = await supabase
+      .from('knowledge_documents')
+      .select('id', { count: 'exact', head: true })
+      .eq('user_id', userId)
+      .eq('track_id', trackId)
+      .neq('doc_type', 'moc');
+
+    if (error) return { hasBase: false, contentNotesCount: 0 };
+    const n = Number(count ?? 0);
+    return { hasBase: n > 0, contentNotesCount: n };
+  } catch {
+    return { hasBase: false, contentNotesCount: 0 };
+  }
+}
+
+export async function cloudGetTrackById(
+  supabase: SupabaseClient,
+  trackId?: string | null
+): Promise<StudyTrack> {
+  if (!trackId || trackId === 'all' || trackId === 'ireb-cpre-fl') {
+    return BUILTIN_IREB_TRACK;
+  }
+  const tracks = await cloudListTracks(supabase);
+  return tracks.find((t) => t.id === trackId) ?? BUILTIN_IREB_TRACK;
+}
+
+export async function cloudCreateTrack(
+  supabase: SupabaseClient,
+  userId: string,
+  input: {
+    title: string;
+    category: TrackCategory;
+    description?: string;
+    accentColor?: string;
+    icon?: string;
+    tutorPersona?: string;
+    examRules?: string;
+    topics?: string[];
+  }
+): Promise<StudyTrack> {
+  const baseSlug = sanitizeSegmentFallback(input.title);
+  const uniqueSuffix = crypto.randomBytes(2).toString('hex');
+  const id = `${baseSlug}-${uniqueSuffix}`;
+  const slug = id;
+  const vaultFolder = `10-Trilhas/${slug}`;
+  const now = new Date().toISOString();
+
+  const payload = {
+    id,
+    user_id: userId,
+    slug,
+    title: input.title.trim(),
+    category: input.category,
+    description: (input.description ?? '').trim(),
+    accent_color: input.accentColor ?? '#0f766e',
+    icon: input.icon ?? 'Compass',
+    vault_folder: vaultFolder,
+    tutor_persona:
+      (input.tutorPersona ?? '').trim() ||
+      `Mentor especialista em ${input.title.trim()}, didático, direto e focado em aprovação e domínio prático.`,
+    exam_rules:
+      (input.examRules ?? '').trim() ||
+      `Avaliação objetiva rigorosa sobre ${input.title.trim()}.`,
+    is_builtin: false,
+    created_at: now,
+    updated_at: now,
+  };
+
+  const { data, error } = await supabase
+    .from('study_tracks')
+    .insert(payload)
+    .select('*')
+    .single();
+
+  if (error || !data) {
+    throw new Error(error?.message || 'Erro ao criar trilha de estudos.');
+  }
+
+  const topicNames = (input.topics ?? [])
+    .map((t) => t.trim())
+    .filter(Boolean);
+  const finalTopics = topicNames.length > 0 ? topicNames : ['Fundamentos', 'Prática & Revisão'];
+
+  const topicRows = finalTopics.map((name, idx) => ({
+    id: `${id}--${sanitizeSegmentFallback(name)}-${idx + 1}`,
+    track_id: id,
+    user_id: userId,
+    name,
+    slug: `${slug}-${sanitizeSegmentFallback(name)}-${idx + 1}`,
+    description: '',
+    sort_order: idx + 1,
+  }));
+
+  await supabase.from('track_topics').insert(topicRows);
+
+  const track = mapTrackRow(data as Record<string, unknown>);
+  ensureTrackVaultScaffold({
+    id: track.id,
+    slug: track.slug,
+    title: track.title,
+    category: track.category,
+    description: track.description,
+    vaultFolder: track.vaultFolder,
+  });
+
+  return track;
+}
+
+export async function cloudUpdateTrack(
+  supabase: SupabaseClient,
+  trackId: string,
+  patch: Partial<{
+    title: string;
+    category: TrackCategory;
+    description: string;
+    accentColor: string;
+    icon: string;
+    tutorPersona: string;
+    examRules: string;
+  }>
+): Promise<StudyTrack> {
+  if (trackId === 'ireb-cpre-fl') {
+    throw new Error('A trilha built-in IREB CPRE-FL não pode ser removida ou renomeada.');
+  }
+  const updateBody: Record<string, unknown> = { updated_at: new Date().toISOString() };
+  if (patch.title !== undefined) updateBody.title = patch.title.trim();
+  if (patch.category !== undefined) updateBody.category = patch.category;
+  if (patch.description !== undefined) updateBody.description = patch.description;
+  if (patch.accentColor !== undefined) updateBody.accent_color = patch.accentColor;
+  if (patch.icon !== undefined) updateBody.icon = patch.icon;
+  if (patch.tutorPersona !== undefined) updateBody.tutor_persona = patch.tutorPersona;
+  if (patch.examRules !== undefined) updateBody.exam_rules = patch.examRules;
+
+  const { data, error } = await supabase
+    .from('study_tracks')
+    .update(updateBody)
+    .eq('id', trackId)
+    .select('*')
+    .single();
+  if (error || !data) throw new Error(error?.message || 'Erro ao atualizar trilha.');
+  return mapTrackRow(data as Record<string, unknown>);
+}
+
+export async function cloudDeleteTrack(supabase: SupabaseClient, trackId: string): Promise<void> {
+  if (trackId === 'ireb-cpre-fl') {
+    throw new Error('A trilha built-in IREB CPRE-FL não pode ser excluída.');
+  }
+  const { error } = await supabase.from('study_tracks').delete().eq('id', trackId);
+  if (error) throw new Error(error.message);
+}
+
+export async function cloudListTopicsForTrack(
+  supabase: SupabaseClient,
+  trackId?: string | null
+): Promise<Topic[]> {
+  const staticTopics = getStaticTopics();
+  let customTopics: Topic[] = [];
+
+  try {
+    let query = supabase
+      .from('track_topics')
+      .select('*')
+      .order('sort_order', { ascending: true });
+    if (trackId && trackId !== 'all') {
+      query = query.eq('track_id', trackId);
+    }
+    const { data, error } = await query;
+    if (!error && Array.isArray(data)) {
+      customTopics = data.map((r) => ({
+        id: String(r.id),
+        trackId: String(r.track_id),
+        name: String(r.name),
+        slug: String(r.slug),
+        description: String(r.description ?? ''),
+        sortOrder: Number(r.sort_order ?? 0),
+      }));
+    }
+  } catch {
+    customTopics = [];
+  }
+
+  if (!trackId || trackId === 'all') {
+    return [...staticTopics, ...customTopics];
+  }
+  if (trackId === 'ireb-cpre-fl') {
+    return [...staticTopics, ...customTopics];
+  }
+  return customTopics;
+}
+
+export async function cloudLoadAllSourceQuestions(
+  supabase: SupabaseClient,
+  trackId?: string | null
+): Promise<SourceQuestion[]> {
+  const staticQuestions =
+    !trackId || trackId === 'all' || trackId === 'ireb-cpre-fl'
+      ? loadStaticSourceQuestions()
+      : [];
+
+  let dynamicQuestions: SourceQuestion[] = [];
+  try {
+    let query = supabase
+      .from('track_questions')
+      .select('*')
+      .order('numero', { ascending: true });
+    if (trackId && trackId !== 'all') {
+      query = query.eq('track_id', trackId);
+    }
+    const { data, error } = await query;
+    if (!error && Array.isArray(data)) {
+      dynamicQuestions = data.map((r) => ({
+        numero: Number(r.numero),
+        codigo: String(r.codigo),
+        trackId: String(r.track_id),
+        sourceOrigin: (r.source_origin as SourceQuestion['sourceOrigin']) ?? 'manual',
+        topicId: r.topic_id ? String(r.topic_id) : null,
+        enunciado: String(r.enunciado),
+        tipo: (r.tipo as QuestionType) === 'multipla' ? 'multipla' : 'unica',
+        quantidade_respostas: String(r.quantidade_respostas ?? '1 resposta'),
+        alternativas: (r.alternativas as Record<string, string>) ?? {},
+        resposta_correta: r.resposta_correta as string | string[],
+        explicacao: String(r.explicacao ?? ''),
+        imagem: r.imagem ? String(r.imagem) : null,
+        print: r.print ? String(r.print) : null,
+        managedImageUrl: null,
+        imageMissing: false,
+        adminMinSelections: null,
+        adminMaxSelections: null,
+      }));
+    }
+  } catch {
+    dynamicQuestions = [];
+  }
+
+  return [...staticQuestions, ...dynamicQuestions];
+}
+
+export async function cloudCreateTrackQuestions(
+  supabase: SupabaseClient,
+  userId: string,
+  trackId: string,
+  items: Array<{
+    codigo?: string;
+    enunciado: string;
+    tipo: QuestionType;
+    alternativas: Record<string, string>;
+    respostaCorreta: string | string[];
+    explicacao?: string;
+    topicId?: string | null;
+    sourceOrigin?: 'manual' | 'import_json' | 'ai_generated' | 'obsidian';
+    sourceDocId?: string | null;
+  }>
+): Promise<SourceQuestion[]> {
+  if (items.length === 0) return [];
+
+  const existing = await cloudLoadAllSourceQuestions(supabase, trackId);
+  let nextNum = existing.reduce((max, q) => Math.max(max, q.numero), 0) + 1;
+  const now = new Date().toISOString();
+  const prefix = trackId.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) || 'TRK';
+
+  const rows = items.map((item) => {
+    const numero = nextNum++;
+    const codigo =
+      item.codigo?.trim() ||
+      `${prefix}-${String(numero).padStart(3, '0')}-${crypto.randomBytes(2).toString('hex').toUpperCase()}`;
+    const ansArray = Array.isArray(item.respostaCorreta)
+      ? item.respostaCorreta
+      : [item.respostaCorreta];
+    const quantidadeRespostas =
+      item.tipo === 'multipla'
+        ? `${ansArray.length} respostas`
+        : '1 resposta';
+
+    return {
+      codigo,
+      track_id: trackId,
+      user_id: userId,
+      numero,
+      enunciado: item.enunciado.trim(),
+      tipo: item.tipo,
+      quantidade_respostas: quantidadeRespostas,
+      alternativas: item.alternativas,
+      resposta_correta: item.tipo === 'multipla' ? ansArray : ansArray[0] ?? 'A',
+      explicacao: (item.explicacao ?? '').trim(),
+      topic_id: item.topicId ?? null,
+      source_origin: item.sourceOrigin ?? 'manual',
+      source_doc_id: item.sourceDocId ?? null,
+      created_at: now,
+      updated_at: now,
+    };
+  });
+
+  const allSaved: Array<Record<string, unknown>> = [];
+  for (let i = 0; i < rows.length; i += 100) {
+    const chunk = rows.slice(i, i + 100);
+    const { data, error } = await supabase
+      .from('track_questions')
+      .upsert(chunk, { onConflict: 'codigo' })
+      .select('*');
+    if (error) throw new Error(error.message);
+    if (Array.isArray(data)) allSaved.push(...(data as Array<Record<string, unknown>>));
+  }
+
+  return allSaved.map((r) => ({
+    numero: Number(r.numero),
+    codigo: String(r.codigo),
+    trackId: String(r.track_id),
+    sourceOrigin: (r.source_origin as SourceQuestion['sourceOrigin']) ?? 'manual',
+    topicId: r.topic_id ? String(r.topic_id) : null,
+    enunciado: String(r.enunciado),
+    tipo: (r.tipo as QuestionType) === 'multipla' ? 'multipla' : 'unica',
+    quantidade_respostas: String(r.quantidade_respostas ?? '1 resposta'),
+    alternativas: (r.alternativas as Record<string, string>) ?? {},
+    resposta_correta: r.resposta_correta as string | string[],
+    explicacao: String(r.explicacao ?? ''),
+    imagem: null,
+    print: null,
+    managedImageUrl: null,
+    imageMissing: false,
+    adminMinSelections: null,
+    adminMaxSelections: null,
+  }));
+}
+
+export async function cloudDeleteTrackQuestion(
+  supabase: SupabaseClient,
+  codigo: string
+): Promise<void> {
+  const { error } = await supabase.from('track_questions').delete().eq('codigo', codigo);
+  if (error) throw new Error(error.message);
 }
 
 export async function cloudGetAppSettings(supabase: SupabaseClient): Promise<AppSettings> {
@@ -102,6 +600,7 @@ export async function cloudUpdateAppSettings(
 }
 
 export interface CloudQuestionFilterParams {
+  trackId?: string;
   search?: string;
   tipo?: QuestionType | 'all';
   status?: 'all' | 'answered' | 'unanswered' | 'correct' | 'incorrect' | 'error_review';
@@ -114,8 +613,11 @@ export async function cloudListQuestionsWithProgress(
   supabase: SupabaseClient,
   filters: CloudQuestionFilterParams = {}
 ): Promise<QuestionWithProgress[]> {
-  const sourceQuestions = loadStaticSourceQuestions();
-  const topicNameById = new Map(DEFAULT_TOPICS.map((t) => [t.id, t.name]));
+  const [sourceQuestions, allTopics] = await Promise.all([
+    cloudLoadAllSourceQuestions(supabase, filters.trackId),
+    cloudListTopicsForTrack(supabase, filters.trackId),
+  ]);
+  const topicNameById = new Map(allTopics.map((t) => [t.id, t.name]));
 
   const [settings, attemptsRes, favsRes, notesRes, srRes, topicsRes] = await Promise.all([
     cloudGetAppSettings(supabase),
@@ -217,7 +719,10 @@ export async function cloudListQuestionsWithProgress(
     const stat = statsMap.get(base.codigo);
     const sr = srMap.get(base.codigo) ?? null;
     const topicId =
-      customTopicMap.get(base.codigo) ?? DEFAULT_QUESTION_TOPIC_MAP[base.codigo] ?? null;
+      customTopicMap.get(base.codigo) ??
+      base.topicId ??
+      DEFAULT_QUESTION_TOPIC_MAP[base.codigo] ??
+      null;
     const topicName = topicId ? topicNameById.get(topicId) ?? null : null;
 
     const wrongCount = stat?.wrongCount ?? 0;
@@ -658,7 +1163,8 @@ export async function cloudGetExamSessionDetail(
     .eq('exam_session_id', examId)
     .order('position', { ascending: true });
 
-  const questionMap = new Map(loadStaticSourceQuestions().map((q) => [q.codigo, q]));
+  const allSource = await cloudLoadAllSourceQuestions(supabase);
+  const questionMap = new Map(allSource.map((q) => [q.codigo, q]));
   const shouldHide = Boolean(options.hideAnswersIfInProgress && row.status === 'in_progress');
 
   const items: (ExamSessionItem & { question: SourceQuestion })[] = (itemRows ?? [])
@@ -706,7 +1212,9 @@ export async function cloudCreateExamSession(
   userId: string,
   config: ExamConfig
 ): Promise<ExamSessionDetail> {
-  const allQuestions = await cloudListQuestionsWithProgress(supabase);
+  const allQuestions = await cloudListQuestionsWithProgress(supabase, {
+    trackId: config.trackId,
+  });
 
   let pool = allQuestions.filter((q) => {
     if (q.tipo === 'unica' && !config.includeUnica) return false;
@@ -735,7 +1243,7 @@ export async function cloudCreateExamSession(
   const now = new Date().toISOString();
   const title =
     config.title?.trim() ||
-    `Simulado IREB (${targetCount} ${targetCount === 1 ? 'questão' : 'questões'})`;
+    `Simulado ${config.trackId && config.trackId !== 'all' ? config.trackId.toUpperCase() : 'Cortex'} (${targetCount} ${targetCount === 1 ? 'questão' : 'questões'})`;
 
   const { data: sessionRow, error: sessionErr } = await supabase
     .from('user_exam_sessions')
@@ -867,7 +1375,8 @@ export async function cloudFinishExamSession(
     .select('*')
     .eq('exam_session_id', examId);
 
-  const questionMap = new Map(loadStaticSourceQuestions().map((q) => [q.codigo, q]));
+  const allSource = await cloudLoadAllSourceQuestions(supabase);
+  const questionMap = new Map(allSource.map((q) => [q.codigo, q]));
   const now = new Date().toISOString();
 
   let answeredCount = 0;
@@ -991,13 +1500,14 @@ function computeStudyStreak(datesIso: string[]): number {
 
 export async function cloudGetTopicPerformances(
   supabase: SupabaseClient,
-  periodDays?: number | null
+  periodDays?: number | null,
+  trackId?: string | null
 ): Promise<TopicPerformance[]> {
-  const [settings, questions] = await Promise.all([
+  const [settings, questions, topics] = await Promise.all([
     cloudGetAppSettings(supabase),
-    cloudListQuestionsWithProgress(supabase),
+    cloudListQuestionsWithProgress(supabase, { trackId: trackId ?? undefined }),
+    cloudListTopicsForTrack(supabase, trackId ?? undefined),
   ]);
-  const topics = getStaticTopics();
 
   const cutoffIso =
     periodDays && periodDays > 0
@@ -1096,9 +1606,17 @@ export async function cloudGetTopicPerformances(
   });
 }
 
-export async function cloudGetDashboardAnalytics(supabase: SupabaseClient) {
-  const sourceQuestions = loadStaticSourceQuestions();
-  const staticTopics = getStaticTopics();
+export async function cloudGetDashboardAnalytics(
+  supabase: SupabaseClient,
+  trackId?: string | null
+) {
+  const activeTrack = trackId && trackId !== 'all' ? trackId : undefined;
+  const [sourceQuestions, staticTopics] = await Promise.all([
+    cloudLoadAllSourceQuestions(supabase, activeTrack),
+    cloudListTopicsForTrack(supabase, activeTrack),
+  ]);
+
+  const validCodes = new Set(sourceQuestions.map((q) => q.codigo));
 
   // Uma única rodada paralela ao Supabase (6 queries mínimas, zero consultas duplicadas)
   const [settings, attemptsRes, favsRes, srRes, customTopicsRes, exams] = await Promise.all([
@@ -1115,13 +1633,20 @@ export async function cloudGetDashboardAnalytics(supabase: SupabaseClient) {
     cloudListExamSessions(supabase),
   ]);
 
-  const attempts = (attemptsRes.data ?? []) as Array<{
+  const allAttempts = (attemptsRes.data ?? []) as Array<{
     id: number;
     question_codigo: string;
     is_correct: boolean;
     time_spent_ms: number;
     created_at: string;
   }>;
+  const attempts = activeTrack
+    ? allAttempts.filter((a) => validCodes.has(a.question_codigo))
+    : allAttempts;
+
+  const filteredExamsList = activeTrack
+    ? exams.filter((e) => (e.config?.trackId ?? 'ireb-cpre-fl') === activeTrack)
+    : exams;
 
   const statsMap = new Map<
     string,
@@ -1192,7 +1717,10 @@ export async function cloudGetDashboardAnalytics(supabase: SupabaseClient) {
     if (favSet.has(base.codigo)) favoritesCount += 1;
 
     const topicId =
-      customTopicMap.get(base.codigo) ?? DEFAULT_QUESTION_TOPIC_MAP[base.codigo] ?? null;
+      customTopicMap.get(base.codigo) ??
+      base.topicId ??
+      DEFAULT_QUESTION_TOPIC_MAP[base.codigo] ??
+      null;
     if (topicId) {
       questionTopicMap.set(base.codigo, topicId);
       topicQuestionCounts.set(topicId, (topicQuestionCounts.get(topicId) ?? 0) + 1);
@@ -1274,8 +1802,8 @@ export async function cloudGetDashboardAnalytics(supabase: SupabaseClient) {
   const overallAccuracy =
     totalAttempts > 0 ? Number(((totalCorrect / totalAttempts) * 100).toFixed(1)) : null;
 
-  const completedExams = exams.filter((e) => e.status === 'completed');
-  const inProgressExam = exams.find((e) => e.status === 'in_progress') ?? null;
+  const completedExams = filteredExamsList.filter((e) => e.status === 'completed');
+  const inProgressExam = filteredExamsList.find((e) => e.status === 'in_progress') ?? null;
 
   const bestExamScore =
     completedExams.length > 0
@@ -1402,14 +1930,19 @@ export async function cloudGetDashboardAnalytics(supabase: SupabaseClient) {
 
 export async function cloudGetDetailedReports(
   supabase: SupabaseClient,
-  periodDays?: number | null
+  periodDays?: number | null,
+  trackId?: string | null
 ) {
+  const activeTrack = trackId && trackId !== 'all' ? trackId : undefined;
   const [questions, allExams, topics] = await Promise.all([
-    cloudListQuestionsWithProgress(supabase),
+    cloudListQuestionsWithProgress(supabase, { trackId: activeTrack }),
     cloudListExamSessions(supabase),
-    cloudGetTopicPerformances(supabase, periodDays),
+    cloudGetTopicPerformances(supabase, periodDays, activeTrack),
   ]);
-  const exams = allExams.filter((e) => e.status === 'completed');
+  const validCodes = new Set(questions.map((item) => item.codigo));
+  const exams = allExams.filter(
+    (e) => e.status === 'completed' && (!activeTrack || (e.config?.trackId ?? 'ireb-cpre-fl') === activeTrack)
+  );
 
   const cutoffIso =
     periodDays && periodDays > 0
@@ -1423,7 +1956,7 @@ export async function cloudGetDetailedReports(
   if (cutoffIso) q = q.gte('created_at', cutoffIso);
   const { data: attemptsData } = await q;
 
-  const attempts = (attemptsData ?? []) as Array<{
+  const rawAttempts = (attemptsData ?? []) as Array<{
     id: number;
     question_codigo: string;
     mode: string;
@@ -1431,6 +1964,9 @@ export async function cloudGetDetailedReports(
     time_spent_ms: number;
     created_at: string;
   }>;
+  const attempts = activeTrack
+    ? rawAttempts.filter((a) => validCodes.has(a.question_codigo))
+    : rawAttempts;
 
   const dailyMap = new Map<
     string,
@@ -1548,75 +2084,28 @@ export async function cloudGenerateComplementaryExplanation(
   userId: string,
   questionCodigo: string,
   options: { forceRegenerate?: boolean } = {}
-): Promise<AIExplanationRecord> {
+): Promise<AIExplanationWithTrace> {
   const detail = await cloudGetQuestionDetail(supabase, questionCodigo);
   if (!detail) throw new Error(`Questão ${questionCodigo} não encontrada.`);
   if (detail.aiExplanation && !options.forceRegenerate) return detail.aiExplanation;
 
   const q = detail.question;
-  const correctKeys = normalizeAnswerSet(q.resposta_correta);
-  const altEntries = Object.entries(q.alternativas);
-  const correctTexts = altEntries
-    .filter(([k]) => correctKeys.includes(k))
-    .map(([k, v]) => `(${k}) ${v}`);
-  const wrongEntries = altEntries.filter(([k]) => !correctKeys.includes(k));
+  const track = await cloudGetTrackById(supabase, q.trackId ?? 'ireb-cpre-fl');
+  const graphResult = await runTutorGraph({
+    question: q,
+    track,
+    supabase,
+    userId,
+  });
 
-  let payload = {
+  const payload = {
     questionCodigo: q.codigo,
-    provider: 'tutor-estruturado-local',
-    conceptSummary: `Tema: ${q.progress.topicName ?? 'IREB CPRE-FL'}.\n\nGabarito fornecido: ${correctTexts.join(' | ')}.`,
-    distractorsAnalysis: wrongEntries
-      .map(([k, v]) => `• Alternativa ${k}: "${v}" — Não compõe o gabarito oficial.`)
-      .join('\n'),
-    memoryTip: 'Compare os termos exatos do enunciado com os conceitos fundamentais do IREB CPRE-FL.',
-    practicalExample: 'Tente explicar em voz alta por que a alternativa correta se aplica a um projeto real.',
+    provider: graphResult.provider,
+    conceptSummary: graphResult.conceptSummary,
+    distractorsAnalysis: graphResult.distractorsAnalysis,
+    memoryTip: graphResult.memoryTip,
+    practicalExample: graphResult.practicalExample,
   };
-
-  if (isAnyFreeAIConfigured()) {
-    try {
-      const knowledge = await retrieveOfficialIrebKnowledge({
-        supabase,
-        topicId: q.progress.topicId,
-        questionText: `${q.enunciado} ${Object.values(q.alternativas).join(' ')}`,
-        maxChunks: 3,
-      });
-
-      const prompt = [
-        'Você é um tutor didático de Engenharia de Requisitos (IREB CPRE-FL).',
-        'Consulte PRIMEIRO a base oficial IREB CPRE-FL abaixo como fonte primária de verdade.',
-        'Responda estritamente em JSON com as chaves: conceptSummary, distractorsAnalysis, memoryTip, practicalExample.',
-        '',
-        knowledge.promptBlock,
-        '',
-        `Código: ${q.codigo}`,
-        `Enunciado: ${q.enunciado}`,
-        `Alternativas: ${JSON.stringify(q.alternativas)}`,
-        `Gabarito fornecido: ${JSON.stringify(q.resposta_correta)}`,
-        `Explicação original: ${q.explicacao}`,
-      ].join('\n');
-
-      const res = await generateWithFreeCascade({
-        systemInstruction: 'Responda estritamente em JSON válido em português.',
-        messages: [{ role: 'user', text: prompt }],
-        temperature: 0.3,
-        maxOutputTokens: 1600,
-        responseMimeType: 'application/json',
-      });
-      const parsed = JSON.parse(res.text) as Partial<typeof payload>;
-      if (parsed.conceptSummary && parsed.distractorsAnalysis) {
-        payload = {
-          questionCodigo: q.codigo,
-          provider: `${res.provider}:${res.model}`,
-          conceptSummary: String(parsed.conceptSummary),
-          distractorsAnalysis: String(parsed.distractorsAnalysis),
-          memoryTip: String(parsed.memoryTip ?? payload.memoryTip),
-          practicalExample: String(parsed.practicalExample ?? payload.practicalExample),
-        };
-      }
-    } catch {
-      // mantém fallback estruturado
-    }
-  }
 
   const now = new Date().toISOString();
   const { data, error } = await supabase
@@ -1639,6 +2128,9 @@ export async function cloudGenerateComplementaryExplanation(
     id: Number(data.id),
     ...payload,
     createdAt: now,
+    trace: graphResult.trace,
+    sources: graphResult.sources,
+    diagnosis: graphResult.diagnosis,
   };
 }
 

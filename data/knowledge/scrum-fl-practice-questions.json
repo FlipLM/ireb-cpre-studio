@@ -1,0 +1,456 @@
+[
+  {
+    "numero": 1,
+    "codigo": "SCRUM-001",
+    "topicId": "scrum-teoria-valores",
+    "tipo": "unica",
+    "enunciado": "O Scrum baseia-se no empirismo e no Lean Thinking. Quais são os três pilares que sustentam toda implementação de controle empírico de processo no Scrum?",
+    "alternativas": {
+      "A": "Planejamento, Execução e Entrega Contínua",
+      "B": "Transparência, Inspeção e Adaptação",
+      "C": "Coragem, Foco e Comprometimento",
+      "D": "Velocidade, Previsibilidade e Escopo Fixo"
+    },
+    "resposta_correta": "B",
+    "explicacao": "Segundo o Guia do Scrum 2020, o Scrum fundamenta-se no empirismo por meio de três pilares: Transparência (visibilidade comum do processo e do trabalho), Inspeção (verificar artefatos e progresso rumo às metas) e Adaptação (ajustar rapidamente desvios). Coragem, Foco e Comprometimento são Valores do Scrum, não pilares."
+  },
+  {
+    "numero": 2,
+    "codigo": "SCRUM-002",
+    "topicId": "scrum-teoria-valores",
+    "tipo": "multipla",
+    "enunciado": "Sobre os 5 Valores do Scrum definidos no Scrum Guide 2020, assinale os itens que pertencem oficialmente a esse conjunto:",
+    "alternativas": {
+      "A": "Comprometimento (Commitment)",
+      "B": "Transparência (Transparency)",
+      "C": "Foco (Focus)",
+      "D": "Coragem (Courage)",
+      "E": "Velocidade (Velocity)"
+    },
+    "resposta_correta": ["A", "C", "D"],
+    "explicacao": "Os 5 Valores do Scrum são: Comprometimento, Foco, Abertura, Respeito e Coragem. Transparência é um dos três pilares do empirismo, e Velocidade é uma prática complementar externa ao Guia do Scrum."
+  },
+  {
+    "numero": 3,
+    "codigo": "SCRUM-003",
+    "topicId": "scrum-teoria-valores",
+    "tipo": "unica",
+    "enunciado": "De acordo com o Manifesto Ágil (2001), cobrado em certificações fundamentais como a SFPC, o que os criadores afirmam sobre os itens à direita (processos e ferramentas, documentação abrangente, negociação de contratos e seguir um plano)?",
+    "alternativas": {
+      "A": "Devem ser completamente proibidos e eliminados em qualquer projeto ágil.",
+      "B": "São equivalentes aos itens da esquerda, tendo exatamente o mesmo peso.",
+      "C": "Possuem valor, mas valorizam-se mais os itens à esquerda (indivíduos e interações, software funcionando, colaboração e resposta a mudanças).",
+      "D": "Só se aplicam quando a equipe adota Scrum com múltiplos times."
+    },
+    "resposta_correta": "C",
+    "explicacao": "A declaração oficial do Manifesto Ágil conclui explicitamente: 'ou seja, mesmo havendo valor nos itens à direita, valorizamos mais os itens à esquerda'. O ágil não proíbe documentação ou planos; apenas prioriza pessoas, entrega funcional, colaboração e adaptabilidade."
+  },
+  {
+    "numero": 4,
+    "codigo": "SCRUM-004",
+    "topicId": "scrum-papeis-time",
+    "tipo": "unica",
+    "enunciado": "No Scrum Guide 2020, qual é o tamanho recomendado para um Scrum Team permanecer ágil e, ao mesmo tempo, concluir trabalho significativo dentro de uma Sprint?",
+    "alternativas": {
+      "A": "Exatamente 7 pessoas (mais ou menos 2)",
+      "B": "Entre 12 e 20 pessoas divididas em sub-times de QA e Dev",
+      "C": "10 ou menos pessoas no total",
+      "D": "Sem qualquer limite recomendado no Guia do Scrum"
+    },
+    "resposta_correta": "C",
+    "explicacao": "Na revisão de 2020 do Scrum Guide, a recomendação explícita passou a ser um Scrum Team pequeno, normalmente de 10 ou menos pessoas no total (incluindo Scrum Master, Product Owner e Developers), sem sub-times ou hierarquias."
+  },
+  {
+    "numero": 5,
+    "codigo": "SCRUM-005",
+    "topicId": "scrum-papeis-time",
+    "tipo": "unica",
+    "enunciado": "Quem tem a autoridade final e única para cancelar uma Sprint em andamento caso a Meta da Sprint se torne obsoleta?",
+    "alternativas": {
+      "A": "O Scrum Master, após consenso com os Developers",
+      "B": "Os Developers, por serem autogerenciáveis",
+      "C": "O Product Owner",
+      "D": "Qualquer stakeholder estratégico ou o Gerente de Projetos"
+    },
+    "resposta_correta": "C",
+    "explicacao": "Uma Sprint só deve ser cancelada se a Meta da Sprint (Sprint Goal) se tornar obsoleta, e APENAS o Product Owner tem autoridade para cancelar a Sprint."
+  },
+  {
+    "numero": 6,
+    "codigo": "SCRUM-006",
+    "topicId": "scrum-papeis-time",
+    "tipo": "unica",
+    "enunciado": "Um Product Owner está sobrecarregado e pede que um Developer escreva novos itens no Product Backlog e faça a priorização inicial. Segundo o Scrum Guide 2020, isso é permitido?",
+    "alternativas": {
+      "A": "Não, nenhuma tarefa de gestão do Product Backlog pode ser delegada.",
+      "B": "Sim, o Product Owner pode delegar a execução do trabalho, mas permanece sempre como o único responsável (accountable).",
+      "C": "Sim, e a partir da delegação a responsabilidade formal passa para o Scrum Master.",
+      "D": "Não, apenas um comitê de Product Owners pode executar essas tarefas."
+    },
+    "resposta_correta": "B",
+    "explicacao": "No Scrum Guide 2020, o Product Owner é uma pessoa (não um comitê) responsável por maximizar o valor e gerir o Product Backlog. Ele pode fazer esse trabalho diretamente ou delegá-lo a outros, porém permanece sempre responsável (accountable)."
+  },
+  {
+    "numero": 7,
+    "codigo": "SCRUM-007",
+    "topicId": "scrum-papeis-time",
+    "tipo": "multipla",
+    "enunciado": "Quais responsabilidades pertencem diretamente aos Developers dentro de um Scrum Team segundo o Guia do Scrum 2020?",
+    "alternativas": {
+      "A": "Criar um plano para a Sprint (o Sprint Backlog).",
+      "B": "Instilar qualidade aderindo a uma Definição de Pronto (Definition of Done).",
+      "C": "Ordenar todo o Product Backlog com foco em ROI de mercado.",
+      "D": "Adaptar seu plano diariamente em direção à Meta da Sprint.",
+      "E": "Aprovar e assinar o encerramento contratual com os stakeholders na Sprint Review."
+    },
+    "resposta_correta": ["A", "B", "D"],
+    "explicacao": "As 4 accountabilities dos Developers no Scrum Guide 2020 são: criar o Sprint Backlog, instilar qualidade pela DoD, adaptar o plano diariamente para atingir a Meta da Sprint e responsabilizar uns aos outros como profissionais. Ordenar o Product Backlog cabe ao Product Owner."
+  },
+  {
+    "numero": 8,
+    "codigo": "SCRUM-008",
+    "topicId": "scrum-papeis-time",
+    "tipo": "unica",
+    "enunciado": "Como o Scrum Master deve atuar quando o Product Owner enfrenta dificuldades para ordenar o Product Backlog em um ambiente complexo e empírico?",
+    "alternativas": {
+      "A": "Assumir a posse do Product Backlog e repriorizar os itens no lugar do PO.",
+      "B": "Ajudar o PO a encontrar técnicas para definição eficaz da Meta do Produto, gestão empírica do backlog e colaboração com stakeholders.",
+      "C": "Escalar o Product Owner para a diretoria para substituí-lo imediatamente.",
+      "D": "Pedir aos Developers que ignorem o Product Backlog e trabalhem apenas em melhorias técnicas."
+    },
+    "resposta_correta": "B",
+    "explicacao": "O Scrum Master serve ao Product Owner ajudando a encontrar técnicas eficazes de Meta do Produto e gestão do Product Backlog, promovendo planejamento empírico e facilitando a colaboração com stakeholders — sem assumir o papel do PO."
+  },
+  {
+    "numero": 9,
+    "codigo": "SCRUM-009",
+    "topicId": "scrum-papeis-time",
+    "tipo": "unica",
+    "enunciado": "No Scrum Guide 2020, o termo que descreve a autonomia interna do Scrum Team para decidir quem faz o quê, quando e como foi atualizado de 'auto-organizado' para:",
+    "alternativas": {
+      "A": "Autogerenciável (Self-managing)",
+      "B": "Autocratizado",
+      "C": "Altamente supervisionado",
+      "D": "Multidepartamental"
+    },
+    "resposta_correta": "A",
+    "explicacao": "Na versão 2020 do Scrum Guide, os criadores atualizaram o termo de 'self-organizing' (escolher quem e como fazer) para 'self-managing' (autogerenciável: decidir quem, como e o quê fazer internamente para atingir as metas)."
+  },
+  {
+    "numero": 10,
+    "codigo": "SCRUM-010",
+    "topicId": "scrum-eventos-timebox",
+    "tipo": "unica",
+    "enunciado": "Qual é a duração máxima (timebox) da Sprint Planning para uma Sprint de um mês?",
+    "alternativas": {
+      "A": "2 horas",
+      "B": "4 horas",
+      "C": "8 horas",
+      "D": "16 horas"
+    },
+    "resposta_correta": "C",
+    "explicacao": "A Sprint Planning tem timebox máxima de 8 horas para uma Sprint de um mês. Para Sprints mais curtas (ex.: 2 semanas), o evento costuma ser mais curto."
+  },
+  {
+    "numero": 11,
+    "codigo": "SCRUM-011",
+    "topicId": "scrum-eventos-timebox",
+    "tipo": "unica",
+    "enunciado": "Em relação ao Scrum Guide 2020, qual das afirmações sobre a Sprint Planning está correta?",
+    "alternativas": {
+      "A": "Ela responde apenas a duas perguntas: O quê será entregue e Como será construído.",
+      "B": "Ela aborda três tópicos: Por quê esta Sprint é valiosa (Meta da Sprint), O quê pode ser 'Pronto' e Como o trabalho será realizado.",
+      "C": "A Meta da Sprint deve ser definida exclusivamente pelo Scrum Master antes da reunião começar.",
+      "D": "Somente o Product Owner e o Scrum Master participam da Sprint Planning."
+    },
+    "resposta_correta": "B",
+    "explicacao": "Uma das principais novidades do Scrum Guide 2020 foi acrescentar o tópico 'Por quê esta Sprint é valiosa?' antes de 'O quê?' e 'Como?', garantindo que todo o Scrum Team colabore para definir a Meta da Sprint durante a Sprint Planning."
+  },
+  {
+    "numero": 12,
+    "codigo": "SCRUM-012",
+    "topicId": "scrum-eventos-timebox",
+    "tipo": "unica",
+    "enunciado": "Sobre a Daily Scrum segundo o Guia do Scrum 2020, assinale a afirmação verdadeira:",
+    "alternativas": {
+      "A": "Os Developers são obrigados a responder literalmente às 3 perguntas clássicas ('O que fiz ontem?', 'O que farei hoje?', 'Algum impedimento?').",
+      "B": "É um evento de 15 minutos dos Developers para inspecionar o progresso em direção à Meta da Sprint e adaptar o Sprint Backlog, usando qualquer formato que preferirem.",
+      "C": "Tem duração de 15 minutos para Sprints de 2 semanas e de 30 minutos para Sprints de 1 mês.",
+      "D": "Tem como objetivo principal prestar contas diárias de horas trabalhadas ao Scrum Master."
+    },
+    "resposta_correta": "B",
+    "explicacao": "No Scrum Guide 2020, a Daily Scrum continua com 15 minutos de timebox (independentemente da duração da Sprint), realizada pelos Developers, mas as 3 perguntas não são mais obrigatórias — qualquer estrutura que foque no progresso rumo à Meta da Sprint e adapte o plano para as próximas 24h é válida."
+  },
+  {
+    "numero": 13,
+    "codigo": "SCRUM-013",
+    "topicId": "scrum-eventos-timebox",
+    "tipo": "unica",
+    "enunciado": "Se os Developers encerram a Daily Scrum em 8 minutos após ajustar o Sprint Backlog para as próximas 24 horas, o que eles devem fazer?",
+    "alternativas": {
+      "A": "Permanecer na sala por mais 7 minutos em silêncio para cumprir a timebox obrigatória.",
+      "B": "Encerrar a reunião imediatamente e retomar o trabalho, pois 15 minutos é o limite máximo.",
+      "C": "Chamar o Product Owner para refinar o Product Backlog nos 7 minutos restantes.",
+      "D": "Cancelar a Daily Scrum do dia seguinte."
+    },
+    "resposta_correta": "B",
+    "explicacao": "Toda timebox no Scrum define a duração MÁXIMA do evento, nunca mínima. Quando o propósito do evento foi atingido antes do limite, o evento termina e o time segue o trabalho."
+  },
+  {
+    "numero": 14,
+    "codigo": "SCRUM-014",
+    "topicId": "scrum-eventos-timebox",
+    "tipo": "unica",
+    "enunciado": "Qual evento tem duração máxima de 4 horas em uma Sprint de um mês e serve para o Scrum Team e os principais stakeholders inspecionarem o resultado da Sprint e adaptarem o Product Backlog?",
+    "alternativas": {
+      "A": "Sprint Planning",
+      "B": "Sprint Retrospective",
+      "C": "Sprint Review",
+      "D": "Daily Scrum"
+    },
+    "resposta_correta": "C",
+    "explicacao": "A Sprint Review tem timebox máxima de 4 horas para uma Sprint de 1 mês, reúne Scrum Team e stakeholders para inspecionar o Incremento/progresso rumo à Meta do Produto e adaptar colaborativamente o Product Backlog. A Sprint Retrospective dura no máximo 3 horas."
+  },
+  {
+    "numero": 15,
+    "codigo": "SCRUM-015",
+    "topicId": "scrum-eventos-timebox",
+    "tipo": "unica",
+    "enunciado": "Durante a Sprint Retrospective (timebox máxima de 3 horas para Sprint de 1 mês), o Scrum Team inspeciona:",
+    "alternativas": {
+      "A": "Exclusivamente o código-fonte entregue e a velocidade da equipe em story points.",
+      "B": "Como a última Sprint transcorreu em relação a indivíduos, interações, processos, ferramentas e sua Definição de Pronto (DoD).",
+      "C": "As metas comerciais do próximo trimestre junto a clientes externos.",
+      "D": "O desempenho individual de cada desenvolvedor para fins de avaliação salarial."
+    },
+    "resposta_correta": "B",
+    "explicacao": "A Sprint Retrospective tem o propósito de aumentar qualidade e eficácia, inspecionando como a última Sprint foi em termos de indivíduos, interações, processos, ferramentas e Definição de Pronto (DoD), identificando melhorias acionáveis para a próxima Sprint."
+  },
+  {
+    "numero": 16,
+    "codigo": "SCRUM-016",
+    "topicId": "scrum-eventos-timebox",
+    "tipo": "unica",
+    "enunciado": "Qual é a duração máxima permitida de uma Sprint segundo o Scrum Guide 2020 e quando começa a Sprint seguinte?",
+    "alternativas": {
+      "A": "Máximo de 2 meses, começando após 1 semana de intervalo para planejamento.",
+      "B": "Máximo de 1 mês, e uma nova Sprint começa imediatamente após a conclusão da Sprint anterior.",
+      "C": "Sempre exatamente 2 semanas fixas, sem exceção.",
+      "D": "Máximo de 6 semanas, seguidas por uma Sprint de testes (Hardening Sprint)."
+    },
+    "resposta_correta": "B",
+    "explicacao": "As Sprints têm duração fixa de 1 mês ou menos para manter consistência e limitar risco. Não há intervalos entre Sprints: uma nova Sprint começa imediatamente após o término da anterior (e não existe Hardening Sprint no Scrum)."
+  },
+  {
+    "numero": 17,
+    "codigo": "SCRUM-017",
+    "topicId": "scrum-artefatos-compromissos",
+    "tipo": "unica",
+    "enunciado": "No Scrum Guide 2020, cada um dos três artefatos possui um compromisso associado para garantir transparência e foco. Qual associação está CORRETA?",
+    "alternativas": {
+      "A": "Product Backlog → Meta da Sprint | Sprint Backlog → Definição de Pronto | Incremento → Meta do Produto",
+      "B": "Product Backlog → Meta do Produto | Sprint Backlog → Meta da Sprint | Incremento → Definição de Pronto",
+      "C": "Product Backlog → Contrato | Sprint Backlog → Burndown | Incremento → Critérios de Aceitação",
+      "D": "Product Backlog → Velocity | Sprint Backlog → User Stories | Incremento → Release Notes"
+    },
+    "resposta_correta": "B",
+    "explicacao": "Os três pares oficiais Artefato → Compromisso no Scrum Guide 2020 são: Product Backlog → Meta do Produto (Product Goal); Sprint Backlog → Meta da Sprint (Sprint Goal); Incremento → Definição de Pronto (Definition of Done - DoD)."
+  },
+  {
+    "numero": 18,
+    "codigo": "SCRUM-018",
+    "topicId": "scrum-artefatos-compromissos",
+    "tipo": "unica",
+    "enunciado": "Um Developer concluiu um item na metade da Sprint, e o item já atende integralmente à Definição de Pronto (Definition of Done). O Product Owner precisa esperar a Sprint Review para liberá-lo aos usuários?",
+    "alternativas": {
+      "A": "Sim, um Incremento só pode ser liberado após o encerramento da Sprint Review.",
+      "B": "Não; múltiplos Incrementos podem ser criados na Sprint e entregues aos stakeholders antes mesmo da Sprint Review, pois esta nunca é um portão de entrega.",
+      "C": "Sim, pois só pode existir exatamente 1 Incremento por Sprint.",
+      "D": "Não, desde que o Scrum Master assine uma exceção à Definição de Pronto."
+    },
+    "resposta_correta": "B",
+    "explicacao": "Segundo o Scrum Guide 2020, múltiplos Incrementos podem ser criados em uma única Sprint e um Incremento pode ser entregue aos stakeholders antes do fim da Sprint; a Sprint Review serve para inspeção e adaptação, nunca como um 'portão' bloqueando valor."
+  },
+  {
+    "numero": 19,
+    "codigo": "SCRUM-019",
+    "topicId": "scrum-artefatos-compromissos",
+    "tipo": "unica",
+    "enunciado": "O que acontece no Scrum se um item selecionado para a Sprint NÃO atender à Definição de Pronto (Definition of Done) ao término da Sprint?",
+    "alternativas": {
+      "A": "Ele é apresentado normalmente na Sprint Review como '90% pronto' e contabilizado na velocidade.",
+      "B": "A Sprint é estendida por mais alguns dias até que o item fique pronto.",
+      "C": "O item não pode ser liberado nem apresentado na Sprint Review; retorna ao Product Backlog para consideração futura.",
+      "D": "O Scrum Master reduz a Definição de Pronto retrospectivamente para aprovar o item."
+    },
+    "resposta_correta": "C",
+    "explicacao": "A qualidade/DoD nunca diminui durante a Sprint e a Sprint nunca é prorrogada. Se um item do Product Backlog não atende à Definition of Done, ele não nasce como Incremento, não é entregue nem apresentado na Sprint Review, retornando ao Product Backlog."
+  },
+  {
+    "numero": 20,
+    "codigo": "SCRUM-020",
+    "topicId": "scrum-artefatos-compromissos",
+    "tipo": "unica",
+    "enunciado": "Qual a diferença fundamental entre Definição de Pronto (Definition of Done - DoD) e Critérios de Aceitação (Acceptance Criteria)?",
+    "alternativas": {
+      "A": "Não há diferença; ambos são sinônimos oficiais no Guia do Scrum 2020.",
+      "B": "A DoD define medidas globais de qualidade aplicadas a todo Incremento/produto, enquanto Critérios de Aceitação são condições específicas de um item individual do Product Backlog.",
+      "C": "Critérios de Aceitação são obrigatórios em todos os eventos e a DoD aplica-se somente ao Product Owner.",
+      "D": "A DoD é definida pelos stakeholders na Sprint Review e os Critérios de Aceitação pelo Scrum Master."
+    },
+    "resposta_correta": "B",
+    "explicacao": "A Definição de Pronto é o compromisso formal com a qualidade do Incremento como um todo (válida para todo trabalho entregue), enquanto Critérios de Aceitação descrevem comportamentos/regras específicas de um item individual do backlog."
+  },
+  {
+    "numero": 21,
+    "codigo": "SCRUM-021",
+    "topicId": "scrum-artefatos-compromissos",
+    "tipo": "unica",
+    "enunciado": "Sobre o Refinamento do Product Backlog (Product Backlog Refinement), qual afirmação está correta segundo o Scrum Guide 2020?",
+    "alternativas": {
+      "A": "É o sexto evento formal obrigatório do Scrum com timebox fixa de 2 horas semanais.",
+      "B": "É uma atividade contínua de quebrar e detalhar itens (descrição, ordem e tamanho), na qual os Developers são responsáveis pelo dimensionamento.",
+      "C": "Deve ser executado exclusivamente pelo Product Owner sem participação dos Developers.",
+      "D": "O Product Owner é quem estima o tamanho técnico final de cada item."
+    },
+    "resposta_correta": "B",
+    "explicacao": "Refinamento é uma atividade contínua (NÃO é um evento formal do Scrum). O Scrum Team colabora para deixar itens prontos para a Sprint Planning, cabendo aos Developers o dimensionamento/estimativa do trabalho."
+  },
+  {
+    "numero": 22,
+    "codigo": "SCRUM-022",
+    "topicId": "scrum-artefatos-compromissos",
+    "tipo": "multipla",
+    "enunciado": "Quais são os três componentes que formam oficialmente o artefato Sprint Backlog no Scrum Guide 2020?",
+    "alternativas": {
+      "A": "A Meta da Sprint (Por quê)",
+      "B": "O gráfico Burndown atualizado pelo Scrum Master",
+      "C": "O conjunto de itens do Product Backlog selecionados para a Sprint (O quê)",
+      "D": "Um plano acionável para entregar o Incremento (Como)",
+      "E": "A ata formal assinada de aprovação de orçamento"
+    },
+    "resposta_correta": ["A", "C", "D"],
+    "explicacao": "Pelo Scrum Guide 2020, o Sprint Backlog é composto pela Meta da Sprint (por quê), pelos itens do Product Backlog selecionados para a Sprint (o quê) e pelo plano acionável dos Developers para entregar o Incremento (como). Burndown é prática complementar externa."
+  },
+  {
+    "numero": 23,
+    "codigo": "SCRUM-023",
+    "topicId": "scrum-escala-praticas",
+    "tipo": "unica",
+    "enunciado": "Três Scrum Teams passam a trabalhar juntos no desenvolvimento do mesmo produto. Quantos Product Backlogs e quantos Product Owners devem existir segundo o Guia do Scrum 2020?",
+    "alternativas": {
+      "A": "3 Product Backlogs (um por equipe) e 1 Chief Product Owner coordenando 3 POs.",
+      "B": "1 único Product Backlog e 1 único Product Owner compartilhando a mesma Meta do Produto.",
+      "C": "3 Product Backlogs e 1 Scrum of Scrums obrigatório no Guia do Scrum.",
+      "D": "1 Product Backlog sem Product Owner, gerenciado pelo Scrum Master."
+    },
+    "resposta_correta": "B",
+    "explicacao": "Mesmo quando múltiplos Scrum Teams trabalham no mesmo produto, o Scrum Guide 2020 determina que todos compartilham a mesma Meta do Produto, o mesmo Product Backlog único e o mesmo Product Owner único. Cargos como 'Chief PO' não existem no Guia."
+  },
+  {
+    "numero": 24,
+    "codigo": "SCRUM-024",
+    "topicId": "scrum-escala-praticas",
+    "tipo": "unica",
+    "enunciado": "Quando vários Scrum Teams trabalham simultaneamente no mesmo produto, o que o Scrum Guide 2020 exige sobre a Definição de Pronto (Definition of Done)?",
+    "alternativas": {
+      "A": "Cada time deve criar uma DoD completamente diferente conforme sua velocidade.",
+      "B": "Apenas o time de testes precisa possuir uma Definição de Pronto.",
+      "C": "Os times devem definir e cumprir em conjunto a mesma Definição de Pronto (ou garantir compatibilidade integrada para o Incremento único).",
+      "D": "A DoD deixa de existir em cenários com mais de um time."
+    },
+    "resposta_correta": "C",
+    "explicacao": "Se existirem vários Scrum Teams trabalhando juntos em um produto, eles devem definir e aderir mutuamente à mesma Definição de Pronto para que o trabalho combinado forme um Incremento integrado e utilizável."
+  },
+  {
+    "numero": 25,
+    "codigo": "SCRUM-025",
+    "topicId": "scrum-escala-praticas",
+    "tipo": "multipla",
+    "enunciado": "Quais dos elementos abaixo são práticas complementares comuns no mercado, porém NÃO são definidos nem exigidos pelo Guia do Scrum 2020?",
+    "alternativas": {
+      "A": "Gráficos Burndown e Burnup",
+      "B": "User Stories e Story Points (Planning Poker)",
+      "C": "Sprint Planning e Sprint Retrospective",
+      "D": "Velocity e 'Sprint Zero'",
+      "E": "Meta do Produto (Product Goal)"
+    },
+    "resposta_correta": ["A", "B", "D"],
+    "explicacao": "Burndown/Burnup, User Stories, Story Points, Planning Poker e Velocity são técnicas complementares úteis, mas NÃO são obrigatórias nem descritas no Scrum Guide 2020 (e 'Sprint Zero' não existe no Scrum). Já Sprint Planning, Retrospective e Product Goal são oficiais do Guia."
+  },
+  {
+    "numero": 26,
+    "codigo": "SCRUM-026",
+    "topicId": "scrum-eventos-timebox",
+    "tipo": "unica",
+    "enunciado": "Durante uma Sprint já em andamento, os Developers percebem que o trabalho técnico para entregar um item será maior que o previsto e não conseguirão entregar tudo sem sacrificar testes. O que deve acontecer?",
+    "alternativas": {
+      "A": "Desligar os testes automatizados para entregar todos os itens mesmo sem cumprir a DoD.",
+      "B": "Estender a duração da Sprint em 1 semana até concluir tudo.",
+      "C": "Colaborar e renegociar o escopo com o Product Owner dentro da Sprint sem comprometer a Meta da Sprint nem diminuir a qualidade (DoD).",
+      "D": "O Scrum Master remove os Developers mais lentos do time imediatamente."
+    },
+    "resposta_correta": "C",
+    "explicacao": "No Scrum, a cadência da Sprint é fixa e a qualidade (DoD) nunca diminui. Como o foco está na Meta da Sprint, o escopo pode ser esclarecido e renegociado com o Product Owner conforme o time aprende mais durante a Sprint."
+  },
+  {
+    "numero": 27,
+    "codigo": "SCRUM-027",
+    "topicId": "scrum-papeis-time",
+    "tipo": "unica",
+    "enunciado": "Uma diretora entra na Daily Scrum e começa a cobrar prazos individuais e atribuir tarefas aos Developers. Como o Scrum Master deve agir?",
+    "alternativas": {
+      "A": "Incentivar a diretora, pois ela representa a organização financiadora.",
+      "B": "Explicar com respeito o propósito da Daily Scrum (evento dos Developers autogerenciáveis) e ajudar a organização/stakeholders a respeitar os limites do framework.",
+      "C": "Transformar a Daily Scrum em uma reunião executiva semanal de status.",
+      "D": "Pedir à diretora para atualizar ela mesma o Sprint Backlog."
+    },
+    "resposta_correta": "B",
+    "explicacao": "O Scrum Master serve à organização e ao Scrum Team educando stakeholders sobre as regras do Scrum, protegendo o autogerenciamento dos Developers e garantindo que a Daily Scrum permaneça produtiva e com foco na Meta da Sprint."
+  },
+  {
+    "numero": 28,
+    "codigo": "SCRUM-028",
+    "topicId": "scrum-artefatos-compromissos",
+    "tipo": "unica",
+    "enunciado": "Quando um Sprint está sendo cancelado pelo Product Owner por obsolescência da Meta da Sprint, o que é feito com os itens já concluídos e com os itens incompletos?",
+    "alternativas": {
+      "A": "Todos os itens — inclusive os já prontos — são descartados do produto.",
+      "B": "Os itens concluídos e 'Prontos' (Done) são revisados e possivelmente aceitos; os itens incompletos são reestimados e recolocados no Product Backlog.",
+      "C": "Todos os itens passam automaticamente para a próxima Sprint sem reavaliação pelo PO.",
+      "D": "Os Developers são obrigados a finalizar os itens incompletos fora do horário."
+    },
+    "resposta_correta": "B",
+    "explicacao": "Se uma Sprint é cancelada, quaisquer itens do Product Backlog concluídos e 'Prontos' (que atendam à DoD) são revisados; se parte do trabalho for utilizável, o PO normalmente o aceita. Todos os itens incompletos são reestimados e retornam ao Product Backlog."
+  },
+  {
+    "numero": 29,
+    "codigo": "SCRUM-029",
+    "topicId": "scrum-teoria-valores",
+    "tipo": "unica",
+    "enunciado": "No pilar de Inspeção do Scrum Guide 2020, por que os eventos formais do Scrum são projetados exatamente para provocar mudança?",
+    "alternativas": {
+      "A": "Porque inspeção sem adaptação é considerada inútil.",
+      "B": "Porque os eventos substituem completamente a necessidade de transparência nos artefatos.",
+      "C": "Para garantir que nenhum item do Product Backlog seja jamais alterado após criado.",
+      "D": "Para aumentar o número de reuniões burocráticas exigidas pela auditoria."
+    },
+    "resposta_correta": "A",
+    "explicacao": "O Guia do Scrum afirma explicitamente: a inspeção possibilita a adaptação, e inspeção sem adaptação é considerada inútil. Os eventos Scrum existem justamente para habilitar inspeção e adaptação regulares nos artefatos e no trabalho do time."
+  },
+  {
+    "numero": 30,
+    "codigo": "SCRUM-030",
+    "topicId": "scrum-escala-praticas",
+    "tipo": "unica",
+    "enunciado": "Comparando as certificações fundamentais de Scrum (como CertiProf SFPC e Scrum.org PSM I), qual postura garante maior índice de aprovação em questões situacionais?",
+    "alternativas": {
+      "A": "Responder com base no que empresas tradicionais costumam improvisar como 'ScrumBut', ignorando os limites dos papéis.",
+      "B": "Dominar fielmente as definições, responsabilidades (accountabilities), timeboxes, artefatos e compromissos descritos no Scrum Guide 2020 oficial.",
+      "C": "Memorizar apenas gráficos de Gantt e fórmulas de caminho crítico do PMBOK.",
+      "D": "Assumir que o Scrum Master gerencia escopo e orçamento no lugar do Product Owner."
+    },
+    "resposta_correta": "B",
+    "explicacao": "Tanto a SFPC (CertiProf) quanto a PSM I (Scrum.org) avaliam estritamente as regras oficiais do Scrum Guide 2020. Práticas informais do mercado que violam autogestão dos Developers, unicidade do PO/Product Backlog ou a Definição de Pronto são armadilhas comuns."
+  }
+]

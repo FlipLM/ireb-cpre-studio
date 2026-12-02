@@ -6,9 +6,11 @@ import {
   AlertTriangle,
   ArrowRight,
   BookOpen,
+  Brain,
   CheckCircle2,
   ClipboardCheck,
   Clock,
+  Compass,
   Flame,
   Play,
   RefreshCw,
@@ -16,6 +18,7 @@ import {
   Target,
   TrendingUp,
 } from 'lucide-react';
+import { useTrack } from '@/components/TrackContext';
 import { cn, formatStudyTime, MASTERY_META } from '@/lib/utils';
 import type { StudyRecommendation, TopicPerformance } from '@/types/domain';
 
@@ -82,27 +85,32 @@ function writeCachedDashboard(data: DashboardData) {
 }
 
 export default function DashboardPage() {
+  const { activeTrackId, activeTrack } = useTrack();
   const [data, setData] = useState<DashboardData | null>(() => memoryDashboardCache);
   const [syncing, setSyncing] = useState(true);
 
   useEffect(() => {
     let active = true;
+    setSyncing(true);
 
     // 1. Hidratação instantânea do localStorage (Stale-While-Revalidate)
-    const cached = readCachedDashboard();
-    if (cached && active) {
-      setData(cached);
+    if (activeTrackId === 'ireb-cpre-fl') {
+      const cached = readCachedDashboard();
+      if (cached && active) {
+        setData(cached);
+      }
     }
 
-    // 2. Revalidação silenciosa no Supabase em segundo plano após a tela abrir
-    fetch('/api/dashboard', { cache: 'no-store' })
+    // 2. Revalidação silenciosa no Supabase filtrando pela Trilha Ativa
+    const qs = activeTrackId && activeTrackId !== 'all' ? `?trackId=${encodeURIComponent(activeTrackId)}` : '';
+    fetch(`/api/dashboard${qs}`, { cache: 'no-store' })
       .then(async (r) => {
         if (!r.ok) return null;
         return (await r.json()) as DashboardData;
       })
       .then((fresh) => {
         if (active && fresh && fresh.summary) {
-          writeCachedDashboard(fresh);
+          if (activeTrackId === 'ireb-cpre-fl') writeCachedDashboard(fresh);
           setData(fresh);
         }
       })
@@ -116,7 +124,7 @@ export default function DashboardPage() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [activeTrackId]);
 
   const summary = data?.summary ?? null;
   const continueActivity = data?.continueActivity ?? null;
@@ -148,10 +156,33 @@ export default function DashboardPage() {
             )}
           </div>
           <p className="text-sm text-zinc-500 mt-1">
-            Acompanhamento real da sua preparação para o IREB CPRE Foundation Level.
+            {activeTrack
+              ? `Trilha focada: ${activeTrack.title} (${activeTrack.category}).`
+              : 'Visão consolidada de todas as suas trilhas de estudo.'}
           </p>
         </div>
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Link
+            href="/cerebro"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-violet-200 bg-violet-50/70 text-violet-800 text-sm font-medium hover:bg-violet-100 transition-colors"
+          >
+            <Brain className="w-4 h-4" />
+            Obsidian
+          </Link>
+          <Link
+            href="/gerador"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-indigo-200 bg-indigo-50/70 text-indigo-800 text-sm font-medium hover:bg-indigo-100 transition-colors"
+          >
+            <Sparkles className="w-4 h-4" />
+            Gerar IA
+          </Link>
+          <Link
+            href="/trilhas"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-zinc-200 bg-white text-zinc-800 text-sm font-medium hover:bg-zinc-50 transition-colors"
+          >
+            <Compass className="w-4 h-4" />
+            Trilhas
+          </Link>
           <Link
             href="/estudar"
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 text-white text-sm font-medium hover:bg-zinc-800 transition-colors shadow-xs"

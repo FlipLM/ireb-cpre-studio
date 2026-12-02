@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { AppShell } from '@/components/AppShell';
 import { ServiceWorkerRegistrar } from '@/components/ServiceWorkerRegistrar';
+import { TrackProvider } from '@/components/TrackContext';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -25,13 +26,13 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'CPRE Studio — Plataforma de Estudos IREB CPRE-FL',
+  title: 'Cortex Studio — Plataforma Universal de Estudos & Segundo Cérebro',
   description:
-    'Ambiente inteligente de estudos, simulados e análise de desempenho para a certificação IREB CPRE Foundation Level.',
+    'Plataforma de estudos multi-trilhas para certificações, concursos e tecnologias com Obsidian (Segundo Cérebro) e agentes LangChain + LangGraph.',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
-    title: 'CPRE Studio',
+    title: 'Cortex Studio',
   },
   icons: {
     icon: '/icons/icon-192.png',
@@ -48,7 +49,9 @@ export default function RootLayout({
     <html lang="pt-BR" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body className="font-sans bg-zinc-50 text-zinc-950 antialiased selection:bg-indigo-100 selection:text-indigo-900">
         <ServiceWorkerRegistrar />
-        <AppShell>{children}</AppShell>
+        <TrackProvider>
+          <AppShell>{children}</AppShell>
+        </TrackProvider>
       </body>
     </html>
   );

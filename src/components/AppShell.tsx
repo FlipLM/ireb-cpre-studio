@@ -6,14 +6,19 @@ import { useEffect, useState } from 'react';
 import {
   BarChart3,
   BookOpen,
+  Brain,
   ClipboardCheck,
+  Compass,
   Database,
-  GraduationCap,
+  Gauge,
+  Layers,
   LayoutDashboard,
   LogOut,
   Menu,
+  Plus,
   RotateCcw,
   Settings,
+  Sparkles,
   Star,
   Swords,
   Volume2,
@@ -24,37 +29,105 @@ import { cn } from '@/lib/utils';
 import { isSoundEnabled, playSound, setSoundEnabled } from '@/lib/sounds';
 import { isRpgModuleEnabled } from '@/lib/rpg/feature-flag';
 import { AmbientMusicPlayer } from '@/components/AmbientMusicPlayer';
+import { useTrack } from '@/components/TrackContext';
 import { createSupabaseBrowserClient } from '@/lib/supabase/client';
 
-const BASE_NAV_ITEMS = [
-  { href: '/', label: 'Visão geral', icon: LayoutDashboard },
-  { href: '/estudar', label: 'Estudar', icon: BookOpen },
-  { href: '/simulados', label: 'Simulados', icon: ClipboardCheck },
-  { href: '/questoes', label: 'Questões', icon: Database },
-  { href: '/revisao', label: 'Revisão de erros', icon: RotateCcw },
-  { href: '/favoritas', label: 'Favoritas', icon: Star },
-  { href: '/relatorios', label: 'Relatórios', icon: BarChart3 },
-  { href: '/configuracoes', label: 'Configurações', icon: Settings },
-];
+interface NavSection {
+  title: string;
+  items: Array<{ href: string; label: string; icon: React.ComponentType<{ className?: string }> }>;
+}
 
-const NAV_ITEMS = isRpgModuleEnabled()
-  ? [
-      ...BASE_NAV_ITEMS.slice(0, 3),
-      { href: '/rpg', label: 'Jornada do Herói (RPG)', icon: Swords },
-      ...BASE_NAV_ITEMS.slice(3),
-    ]
-  : BASE_NAV_ITEMS;
+const NAV_SECTIONS: NavSection[] = [
+  {
+    title: 'Estudo',
+    items: [
+      { href: '/', label: 'Visão geral', icon: LayoutDashboard },
+      { href: '/estudar', label: 'Estudar', icon: BookOpen },
+      { href: '/simulados', label: 'Simulados', icon: ClipboardCheck },
+      { href: '/revisao', label: 'Revisão de erros', icon: RotateCcw },
+      ...(isRpgModuleEnabled()
+        ? [{ href: '/rpg', label: 'Jornada RPG', icon: Swords }]
+        : []),
+    ],
+  },
+  {
+    title: 'Conhecimento & IA',
+    items: [
+      { href: '/trilhas', label: 'Trilhas (Mundos)', icon: Compass },
+      { href: '/cerebro', label: 'Segundo Cérebro', icon: Brain },
+      { href: '/gerador', label: 'Estúdio IA & Grafos', icon: Sparkles },
+      { href: '/rag-lab', label: 'RAG BI & Otimizador', icon: Gauge },
+      { href: '/questoes', label: 'Banco de Questões', icon: Database },
+    ],
+  },
+  {
+    title: 'Gestão',
+    items: [
+      { href: '/favoritas', label: 'Favoritas', icon: Star },
+      { href: '/relatorios', label: 'Relatórios', icon: BarChart3 },
+      { href: '/configuracoes', label: 'Configurações', icon: Settings },
+    ],
+  },
+];
 
 const MOBILE_TABS = [
   { href: '/', label: 'Início', icon: LayoutDashboard },
   { href: '/estudar', label: 'Estudar', icon: BookOpen },
-  { href: '/simulados', label: 'Simulados', icon: ClipboardCheck },
-  { href: '/revisao', label: 'Revisão', icon: RotateCcw },
+  { href: '/cerebro', label: 'Cérebro', icon: Brain },
+  { href: '/gerador', label: 'IA', icon: Sparkles },
 ];
+
+function TrackSwitcher({ compact = false }: { compact?: boolean }) {
+  const { tracks, activeTrackId, setActiveTrackId, activeTrack } = useTrack();
+
+  return (
+    <div className={cn(compact ? 'flex items-center gap-1.5' : 'space-y-1.5')}>
+      {!compact && (
+        <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-zinc-400 px-1">
+          <span className="flex items-center gap-1">
+            <Layers className="w-3 h-3" />
+            Trilha ativa
+          </span>
+          <Link
+            href="/trilhas"
+            className="inline-flex items-center gap-0.5 text-indigo-600 hover:text-indigo-800 normal-case font-semibold"
+          >
+            <Plus className="w-3 h-3" />
+            Nova
+          </Link>
+        </div>
+      )}
+      <div className="relative">
+        <select
+          aria-label="Selecionar trilha de estudos"
+          value={activeTrackId}
+          onChange={(e) => setActiveTrackId(e.target.value)}
+          style={
+            activeTrack?.accentColor
+              ? { borderLeftColor: activeTrack.accentColor, borderLeftWidth: 3 }
+              : undefined
+          }
+          className={cn(
+            'w-full rounded-lg border border-zinc-200 bg-zinc-50/90 text-xs font-semibold text-zinc-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/30',
+            compact ? 'px-2 py-1.5 max-w-[155px]' : 'px-2.5 py-2'
+          )}
+        >
+          <option value="all">Todas as Trilhas</option>
+          {tracks.map((t) => (
+            <option key={t.id} value={t.id}>
+              {t.title}
+            </option>
+          ))}
+        </select>
+      </div>
+    </div>
+  );
+}
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
+  const { activeTrack } = useTrack();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [soundOn, setSoundOn] = useState(true);
   const [userEmail, setUserEmail] = useState<string | null>(null);
@@ -84,7 +157,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     router.refresh();
   };
 
-  // Tela de login e módulo RPG imersivo renderizam limpos sem sidebar clara nem bottom bar
   if (pathname === '/login' || pathname === '/rpg' || pathname.startsWith('/rpg/')) {
     return <>{children}</>;
   }
@@ -106,24 +178,27 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-zinc-50">
       {/* Header Mobile */}
-      <header className="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 h-14 bg-white/95 backdrop-blur border-b border-zinc-200">
-        <Link href="/" className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-zinc-900 text-white flex items-center justify-center">
-            <GraduationCap className="w-4 h-4" />
+      <header className="lg:hidden sticky top-0 z-30 flex items-center justify-between gap-2 px-3 h-14 bg-white/95 backdrop-blur border-b border-zinc-200">
+        <Link href="/" className="flex items-center gap-2 min-w-0">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shrink-0">
+            <Brain className="w-4 h-4" />
           </div>
-          <div className="leading-tight">
-            <div className="text-sm font-semibold tracking-tight text-zinc-900">CPRE Studio</div>
-            <div className="text-[11px] text-zinc-500">IREB CPRE-FL</div>
+          <div className="leading-tight truncate">
+            <div className="text-sm font-semibold tracking-tight text-zinc-900">
+              Cortex Studio
+            </div>
+            <div className="text-[10.5px] text-zinc-500 truncate">
+              {activeTrack ? activeTrack.title : 'Todas as Trilhas'}
+            </div>
           </div>
         </Link>
-        <div className="flex items-center gap-1.5">
-          <AmbientMusicPlayer compact />
+        <div className="flex items-center gap-1.5 shrink-0">
+          <TrackSwitcher compact />
           <button
             type="button"
             onClick={toggleSound}
             className="p-2 rounded-lg text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 transition-colors"
             aria-label={soundOn ? 'Desativar sons' : 'Ativar sons'}
-            title={soundOn ? 'Sons ativados' : 'Sons desativados'}
           >
             {soundOn ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4 text-zinc-400" />}
           </button>
@@ -145,9 +220,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             className="fixed inset-0 bg-zinc-950/30 backdrop-blur-[1px]"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-50 w-68 max-w-[82vw] bg-white border-r border-zinc-200 flex flex-col h-full shadow-xl">
+          <aside className="relative z-50 w-72 max-w-[84vw] bg-white border-r border-zinc-200 flex flex-col h-full shadow-xl">
             <div className="h-14 px-4 flex items-center justify-between border-b border-zinc-100">
-              <span className="text-sm font-semibold text-zinc-900">Navegação</span>
+              <span className="text-sm font-semibold text-zinc-900">Cortex Studio</span>
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
@@ -156,27 +231,39 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
-              {NAV_ITEMS.map((item) => {
-                const Icon = item.icon;
-                const active = isActive(item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className={cn(
-                      'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
-                      active
-                        ? 'bg-zinc-900 text-white'
-                        : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900'
-                    )}
-                  >
-                    <Icon className="w-4 h-4 shrink-0" />
-                    <span>{item.label}</span>
-                  </Link>
-                );
-              })}
+            <div className="p-3 border-b border-zinc-100">
+              <TrackSwitcher />
+            </div>
+            <nav className="flex-1 p-3 space-y-4 overflow-y-auto">
+              {NAV_SECTIONS.map((section) => (
+                <div key={section.title}>
+                  <div className="px-3 mb-1 text-[10.5px] font-semibold uppercase tracking-wider text-zinc-400">
+                    {section.title}
+                  </div>
+                  <div className="space-y-0.5">
+                    {section.items.map((item) => {
+                      const Icon = item.icon;
+                      const active = isActive(item.href);
+                      return (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={() => setMobileOpen(false)}
+                          className={cn(
+                            'flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors',
+                            active
+                              ? 'bg-zinc-900 text-white'
+                              : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900'
+                          )}
+                        >
+                          <Icon className="w-4 h-4 shrink-0" />
+                          <span>{item.label}</span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
             </nav>
             <div className="p-3 border-t border-zinc-100 space-y-2.5">
               <AmbientMusicPlayer />
@@ -199,37 +286,52 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       )}
 
       {/* Sidebar Desktop */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-white border-r border-zinc-200/80 z-20">
+      <aside className="hidden lg:flex lg:flex-col lg:w-68 lg:fixed lg:inset-y-0 bg-white border-r border-zinc-200/80 z-20">
         <div className="h-16 px-5 flex items-center gap-3 border-b border-zinc-100">
-          <div className="w-8 h-8 rounded-lg bg-zinc-900 text-white flex items-center justify-center shadow-xs">
-            <GraduationCap className="w-4 h-4" />
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-xs">
+            <Brain className="w-5 h-5" />
           </div>
-          <div className="leading-tight">
-            <div className="text-sm font-semibold tracking-tight text-zinc-900">CPRE Studio</div>
-            <div className="text-[11px] text-zinc-500 font-medium">IREB CPRE Foundation</div>
+          <div className="leading-tight min-w-0">
+            <div className="text-sm font-bold tracking-tight text-zinc-900">Cortex Studio</div>
+            <div className="text-[11px] text-zinc-500 font-medium truncate">
+              Segundo Cérebro & LangGraph
+            </div>
           </div>
         </div>
 
-        <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const active = isActive(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  'flex items-center gap-3 px-3 py-2 rounded-lg text-[13.5px] font-medium transition-all',
-                  active
-                    ? 'bg-zinc-900 text-white shadow-xs'
-                    : 'text-zinc-600 hover:bg-zinc-100/80 hover:text-zinc-950'
-                )}
-              >
-                <Icon className={cn('w-4 h-4 shrink-0', active ? 'text-white' : 'text-zinc-400')} />
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
+        <div className="px-3.5 pt-3.5 pb-2 border-b border-zinc-100">
+          <TrackSwitcher />
+        </div>
+
+        <nav className="flex-1 px-3 py-3 space-y-4 overflow-y-auto">
+          {NAV_SECTIONS.map((section) => (
+            <div key={section.title}>
+              <div className="px-3 mb-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-zinc-400">
+                {section.title}
+              </div>
+              <div className="space-y-0.5">
+                {section.items.map((item) => {
+                  const Icon = item.icon;
+                  const active = isActive(item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={cn(
+                        'flex items-center gap-3 px-3 py-2 rounded-lg text-[13.5px] font-medium transition-all',
+                        active
+                          ? 'bg-zinc-900 text-white shadow-xs'
+                          : 'text-zinc-600 hover:bg-zinc-100/80 hover:text-zinc-950'
+                      )}
+                    >
+                      <Icon className={cn('w-4 h-4 shrink-0', active ? 'text-white' : 'text-zinc-400')} />
+                      <span>{item.label}</span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </nav>
 
         <div className="p-4 border-t border-zinc-100 space-y-2.5">
@@ -260,12 +362,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           <div className="rounded-lg bg-zinc-50 border border-zinc-200/70 px-3 py-2.5">
             <div className="text-[11px] font-medium text-zinc-500 uppercase tracking-wider">
-              Nuvem Supabase
+              Nuvem + Obsidian
             </div>
             <div className="text-xs font-medium text-zinc-800 mt-0.5 truncate">
-              {userEmail ?? '225 questões IREB CPRE-FL'}
+              {userEmail ?? 'Sincronização pronta'}
             </div>
-            {userEmail ? (
+            {userEmail && (
               <button
                 type="button"
                 onClick={handleLogout}
@@ -274,21 +376,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <LogOut className="w-3 h-3" />
                 Sair da conta
               </button>
-            ) : (
-              <div className="text-[11px] text-zinc-500 mt-0.5">Sincronização ativa</div>
             )}
           </div>
         </div>
       </aside>
 
       {/* Área Principal */}
-      <main className="flex-1 lg:pl-64 min-w-0">
+      <main className="flex-1 lg:pl-68 min-w-0">
         <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 pb-24 sm:py-6 lg:py-8">
           {children}
         </div>
       </main>
 
-      {/* Bottom Tab Bar Mobile (estilo App Nativo) */}
+      {/* Bottom Tab Bar Mobile */}
       <nav
         aria-label="Navegação rápida mobile"
         className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-zinc-200/90 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] pb-[env(safe-area-inset-bottom)]"

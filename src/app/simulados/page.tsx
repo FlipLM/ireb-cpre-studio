@@ -10,11 +10,13 @@ import {
   SlidersHorizontal,
   Trophy,
 } from 'lucide-react';
+import { useTrack } from '@/components/TrackContext';
 import { cn, formatDateBR, formatSeconds } from '@/lib/utils';
 import type { AppSettings, ExamConfig, ExamSession, Topic } from '@/types/domain';
 
 export default function SimuladosPage() {
   const router = useRouter();
+  const { activeTrackId } = useTrack();
   const [sessions, setSessions] = useState<ExamSession[]>([]);
   const [topics, setTopics] = useState<Topic[]>([]);
   const [settings, setSettings] = useState<AppSettings | null>(null);
@@ -34,9 +36,11 @@ export default function SimuladosPage() {
   const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
 
   useEffect(() => {
+    setLoading(true);
+    const qs = activeTrackId && activeTrackId !== 'all' ? `?trackId=${encodeURIComponent(activeTrackId)}` : '';
     Promise.all([
-      fetch('/api/exams').then((r) => r.json()),
-      fetch('/api/questions').then((r) => r.json()),
+      fetch(`/api/exams${qs}`).then((r) => r.json()),
+      fetch(`/api/questions${qs}`).then((r) => r.json()),
       fetch('/api/settings').then((r) => r.json()),
     ])
       .then(([eData, qData, sData]) => {
@@ -45,7 +49,7 @@ export default function SimuladosPage() {
         setSettings(sData.settings ?? null);
       })
       .finally(() => setLoading(false));
-  }, []);
+  }, [activeTrackId]);
 
   const applyProfile = (config: ExamConfig) => {
     setTitle(config.title ?? '');
@@ -60,6 +64,7 @@ export default function SimuladosPage() {
   };
 
   const buildCurrentConfig = (): ExamConfig => ({
+    trackId: activeTrackId && activeTrackId !== 'all' ? activeTrackId : undefined,
     title: title.trim() || undefined,
     questionCount,
     durationMinutes: hasTimeLimit ? durationMinutes : null,

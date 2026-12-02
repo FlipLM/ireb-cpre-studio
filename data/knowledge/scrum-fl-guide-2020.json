@@ -1,0 +1,146 @@
+[
+  {
+    "id": "scrum-01-definicao-teoria-empirismo",
+    "unit": "Módulo 1",
+    "topicId": "scrum-teoria-valores",
+    "title": "Definição do Scrum, Empirismo, Lean Thinking e os 3 Pilares",
+    "keywords": ["scrum", "definição", "empirismo", "lean thinking", "transparência", "inspeção", "adaptação", "pilares", "framework", "leve", "incompleto", "scrum guide 2020"],
+    "content": "Pelo Guia do Scrum 2020 (Ken Schwaber & Jeff Sutherland), o Scrum é um framework leve que ajuda pessoas, times e organizações a gerar valor por meio de soluções adaptativas para problemas complexos. O Scrum é propositalmente incompleto, definindo apenas as partes necessárias para implementar a teoria do Scrum, e é gratuito (não é uma metodologia rígida nem um processo detalhado). O Scrum baseia-se no Empirismo (o conhecimento vem da experiência e a tomada de decisões baseia-se no que é observado) e no Lean Thinking (reduzir desperdícios e focar no essencial). Os 3 Pilares do Empirismo que sustentam toda implementação do Scrum são: (1) Transparência — o processo emergente e o trabalho devem estar visíveis tanto para quem executa quanto para quem recebe o trabalho, usando padrão e definição compartilhada (decisões sem transparência são enganosas e aumentam riscos); (2) Inspeção — os artefatos do Scrum e o progresso rumo às metas acordadas devem ser inspecionados com frequência e diligência para detectar variações ou problemas indesejáveis (a inspeção sem adaptação é considerada inútil); (3) Adaptação — se qualquer aspecto de um processo se desviar fora dos limites aceitáveis ou o produto resultante for inaceitável, o processo ou o material produzido deve ser ajustado o mais rápido possível para minimizar desvios futuros."
+  },
+  {
+    "id": "scrum-02-manifesto-agil",
+    "unit": "Módulo 2",
+    "topicId": "scrum-teoria-valores",
+    "title": "Manifesto Ágil (4 Valores e 12 Princípios) e Relação com o Scrum",
+    "keywords": ["manifesto ágil", "ágil", "agile", "4 valores", "indivíduos e interações", "software em funcionamento", "colaboração com o cliente", "responder a mudanças", "12 princípios", "scrum"],
+    "content": "Em provas como a CertiProf SFPC (Scrum Foundation Professional Certificate), o Manifesto para o Desenvolvimento Ágil de Software (2001) é cobrado em conjunto com o Scrum Guide. Os 4 Valores do Manifesto Ágil valorizam: (1) Indivíduos e interações MAIS QUE processos e ferramentas; (2) Software em funcionamento MAIS QUE documentação abrangente; (3) Colaboração com o cliente MAIS QUE negociação de contratos; (4) Responder a mudanças MAIS QUE seguir um plano. Importante regra de prova: os itens à direita ainda têm valor, porém valorizam-se MAIS os itens à esquerda. Os 12 Princípios Ágeis incluem: satisfazer o cliente por entregas contínuas e antecipadas de valor; aceitar mudanças de requisitos mesmo tardiamente; entregar software funcionando com frequência (semanas a meses); pessoas de negócio e desenvolvedores trabalhando diariamente juntos; times motivados com confiança e autonomia; conversa face a face como método mais eficiente; software funcionando como medida primária de progresso; ritmo sustentável; atenção contínua à excelência técnica e bom design; simplicidade (maximizar a quantidade de trabalho não feito); equipes auto-organizadas; e reflexão regular do time para ajustar seu comportamento."
+  },
+  {
+    "id": "scrum-03-cinco-valores",
+    "unit": "Módulo 3",
+    "topicId": "scrum-teoria-valores",
+    "title": "Os 5 Valores do Scrum (Comprometimento, Foco, Abertura, Respeito e Coragem)",
+    "keywords": ["valores do scrum", "5 valores", "comprometimento", "foco", "abertura", "respeito", "coragem", "confiança", "pilares"],
+    "content": "O uso bem-sucedido do Scrum depende das pessoas viverem 5 Valores do Scrum, que dão vida aos três pilares empíricos (Transparência, Inspeção e Adaptação) e constroem confiança: (1) Comprometimento (Commitment) — o Scrum Team compromete-se com a entrega das metas (Meta do Produto e Meta da Sprint) e com o apoio mútuo; (2) Foco (Focus) — o foco principal está no trabalho da Sprint para fazer o melhor progresso possível em direção às metas; (3) Abertura (Openness) — o Scrum Team e seus stakeholders são abertos sobre o trabalho e os desafios encontrados; (4) Respeito (Respect) — os membros do Scrum Team respeitam uns aos outros como pessoas capazes e independentes, e são respeitados pelas pessoas com quem trabalham; (5) Coragem (Courage) — os membros do Scrum Team têm coragem para fazer a coisa certa e trabalhar nos problemas difíceis. Pegadinha clássica: Transparência, Inspeção e Adaptação são PILARES, não valores; Comprometimento, Foco, Abertura, Respeito e Coragem são os 5 VALORES."
+  },
+  {
+    "id": "scrum-04-scrum-team",
+    "unit": "Módulo 4",
+    "topicId": "scrum-papeis-time",
+    "title": "O Time Scrum (Scrum Team): Estrutura, Tamanho, Multifuncionalidade e Autogestão",
+    "keywords": ["scrum team", "time scrum", "10 pessoas", "multifuncional", "cross-functional", "autogerenciável", "self-managing", "hierarquia", "sub-times", "accountabilities"],
+    "content": "A unidade fundamental do Scrum é um pequeno time de pessoas: o Scrum Team. Características oficiais no Scrum Guide 2020: (1) Sem sub-times e sem hierarquias — consiste em 1 Scrum Master, 1 Product Owner e Developers (sem títulos de cargo como Testador, Arquiteto ou Gerente de Projeto dentro do Scrum); (2) Unidade coesa focada em um único objetivo por vez: a Meta do Produto (Product Goal); (3) Multifuncional (Cross-functional) — os membros têm todas as habilidades necessárias para criar valor em cada Sprint sem depender de terceiros externos; (4) Autogerenciável (Self-managing, termo atualizado em 2020 no lugar de auto-organizado) — decide internamente QUEM faz O QUÊ, QUANDO e COMO; (5) Tamanho recomendado — suficientemente pequeno para permanecer ágil e suficientemente grande para concluir trabalho significativo dentro de uma Sprint, normalmente 10 ou menos pessoas (<= 10). Se o Scrum Team ficar muito grande, deve considerar reorganizar-se em múltiplos Scrum Teams coesos focados no mesmo produto e compartilhando a mesma Meta do Produto, o mesmo Product Backlog e um único Product Owner."
+  },
+  {
+    "id": "scrum-05-developers",
+    "unit": "Módulo 5",
+    "topicId": "scrum-papeis-time",
+    "title": "Developers (Desenvolvedores): Responsabilidades e Accountability no Scrum",
+    "keywords": ["developers", "desenvolvedores", "sprint backlog", "definition of done", "definição de pronto", "daily scrum", "qualidade", "estimativa", "como", "quanto"],
+    "content": "Os Developers são as pessoas do Scrum Team comprometidas em criar qualquer aspecto de um Incremento utilizável a cada Sprint (o termo abrange programação, design, testes, UX, análise ou qualquer especialidade necessária para entregar o produto). As responsabilidades (accountabilities) específicas dos Developers são: (1) Criar um plano para a Sprint — o Sprint Backlog (e estimar/dimensionar os itens do Product Backlog); (2) Instilar qualidade aderindo a uma Definição de Pronto (Definition of Done); (3) Adaptar seu plano todos os dias em direção à Meta da Sprint (na Daily Scrum); (4) Responsabilizar uns aos outros como profissionais. Pegadinha de prova: somente os Developers decidem QUANTO trabalho conseguem puxar para a Sprint e COMO transformar itens do Product Backlog em Incrementos; ninguém (nem PO, nem SM, nem gerência) pode impor a quantidade de trabalho."
+  },
+  {
+    "id": "scrum-06-product-owner",
+    "unit": "Módulo 6",
+    "topicId": "scrum-papeis-time",
+    "title": "Product Owner (PO): Maximização de Valor, Product Backlog e Delegação",
+    "keywords": ["product owner", "po", "maximizar valor", "product backlog", "meta do produto", "product goal", "ordenar", "delegar", "pessoa única", "comitê", "stakeholders"],
+    "content": "O Product Owner é responsável (accountable) por maximizar o valor do produto resultante do trabalho do Scrum Team. Suas responsabilidades exclusivas incluem a gestão eficaz do Product Backlog: (1) Desenvolver e comunicar explicitamente a Meta do Produto (Product Goal); (2) Criar e comunicar claramente os itens do Product Backlog; (3) Ordenar os itens do Product Backlog (por valor, risco, dependência, aprendizado); (4) Garantir que o Product Backlog seja transparente, visível e compreendido. Regras essenciais para exames SFPC/PSM I: o Product Owner pode realizar esse trabalho diretamente ou delegar parte dele a outros (como Developers), MAS o Product Owner permanece sempre o único responsável (accountable). O Product Owner é UMA PESSOA, não um comitê (mesmo que represente desejos de muitos stakeholders no Product Backlog). Para que o Product Owner tenha sucesso, toda a organização deve respeitar suas decisões."
+  },
+  {
+    "id": "scrum-07-scrum-master",
+    "unit": "Módulo 7",
+    "topicId": "scrum-papeis-time",
+    "title": "Scrum Master (SM): Serviços ao Time Scrum, ao Product Owner e à Organização",
+    "keywords": ["scrum master", "sm", "servir", "verdadeiro líder", "impedimentos", "coaching", "teoria scrum", "eficácia", "timebox", "empirismo", "organização"],
+    "content": "O Scrum Master é responsável (accountable) por estabelecer o Scrum conforme definido no Guia do Scrum, ajudando todos no Time Scrum e na organização a compreender a teoria e a prática do Scrum, e pela eficácia do Scrum Team. O Scrum Guide 2020 descreve o Scrum Master como um verdadeiro líder que serve o Time Scrum e a organização maior (substituindo a frase antiga 'servant-leader', embora questões antigas ainda citem liderança servidora). Serviços do Scrum Master: (A) Ao Scrum Team — treinar membros em autogestão e multifuncionalidade; ajudar o time a focar na criação de Incrementos de alto valor que atendam à DoD; causar a remoção de impedimentos ao progresso do time; garantir que todos os eventos Scrum ocorram, sejam positivos, produtivos e respeitem a timebox; (B) Ao Product Owner — ajudar a encontrar técnicas para definição eficaz de Meta do Produto e gestão do Product Backlog; ajudar o time a entender a necessidade de itens claros e concisos; ajudar a estabelecer planejamento empírico de produto em ambiente complexo; facilitar colaboração com stakeholders; (C) À Organização — liderar, treinar e orientar na adoção do Scrum; planejar e aconselhar implementações de Scrum; remover barreiras entre stakeholders e Scrum Teams. Pegadinha: o Scrum Master NÃO é gerente do time, não atribui tarefas e não pode forçar os Developers."
+  },
+  {
+    "id": "scrum-08-sprint-e-cancelamento",
+    "unit": "Módulo 8",
+    "topicId": "scrum-eventos-timebox",
+    "title": "A Sprint: Cadência Fixa, Proteção da Meta e Regras de Cancelamento",
+    "keywords": ["sprint", "coração do scrum", "1 mês", "duração fixa", "cancelamento", "cancelar sprint", "obsoleta", "meta da sprint", "product owner", "container"],
+    "content": "A Sprint é o coração do Scrum, onde ideias são transformadas em valor. São eventos de duração fixa de UM MÊS OU MENOS para criar consistência. Uma nova Sprint começa imediatamente após a conclusão da anterior. Todos os outros 4 eventos formais (Sprint Planning, Daily Scrum, Sprint Review e Sprint Retrospective) acontecem dentro da Sprint (a Sprint é o evento-contêiner). Durante a Sprint: (1) Nenhuma mudança deve ser feita que coloque em risco a Meta da Sprint; (2) A qualidade (Definition of Done) não diminui; (3) O Product Backlog é refinado conforme necessário; (4) O escopo pode ser esclarecido e renegociado com o Product Owner conforme mais se aprende. Cancelamento de Sprint: uma Sprint pode ser cancelada se a Meta da Sprint (Sprint Goal) se tornar obsoleta (por exemplo, mudança de direção da empresa, mercado ou tecnologia). Regra clássica de prova: APENAS o Product Owner tem autoridade para cancelar uma Sprint. Se a Sprint for cancelada, quaisquer itens concluídos e 'Prontos' (Done) são revisados e possivelmente aceitos; todos os itens incompletos do Product Backlog são reestimados e recolocados no Product Backlog."
+  },
+  {
+    "id": "scrum-09-sprint-planning",
+    "unit": "Módulo 9",
+    "topicId": "scrum-eventos-timebox",
+    "title": "Sprint Planning: Timebox (Máx. 8h) e os 3 Tópicos (Por quê, O quê, Como)",
+    "keywords": ["sprint planning", "planejamento da sprint", "timebox", "8 horas", "por que", "o que", "como", "meta da sprint", "sprint goal", "capacidade", "desempenho passado"],
+    "content": "A Sprint Planning inicia a Sprint estabelecendo o trabalho a ser realizado, criado de forma colaborativa por todo o Scrum Team. Timebox: máximo de 8 horas para uma Sprint de um mês (para Sprints mais curtas, o evento costuma ser mais curto proporcionalmente). Desde o Scrum Guide 2020, a Sprint Planning aborda 3 tópicos (não apenas 2): (1) Tópico 1 — POR QUE esta Sprint é valiosa? O Product Owner propõe como o produto pode aumentar seu valor e utilidade na Sprint atual; todo o Scrum Team colabora então para definir uma Meta da Sprint (Sprint Goal) que comunica por que a Sprint é valiosa para os stakeholders. A Meta da Sprint deve ser finalizada antes do fim da Sprint Planning; (2) Tópico 2 — O QUE pode ser 'Pronto' nesta Sprint? Por meio de discussão com o PO, os Developers selecionam itens do Product Backlog para incluir na Sprint atual (decisão de capacidade e quantidade é dos Developers, baseada no desempenho passado, capacidade futura e Definição de Pronto); (3) Tópico 3 — COMO o trabalho escolhido será feito? Para cada item selecionado, os Developers planejam o trabalho necessário para criar um Incremento que atenda à DoD (frequentemente decompondo itens em porções de um dia ou menos). A Meta da Sprint + itens selecionados + plano compõem o Sprint Backlog."
+  },
+  {
+    "id": "scrum-10-daily-scrum",
+    "unit": "Módulo 10",
+    "topicId": "scrum-eventos-timebox",
+    "title": "Daily Scrum: Timebox de 15 Minutos, Autogestão e Mudança do Guia 2020",
+    "keywords": ["daily scrum", "reunião diária", "15 minutos", "developers", "meta da sprint", "sprint backlog", "mesmo horário", "três perguntas", "status report"],
+    "content": "O propósito da Daily Scrum é inspecionar o progresso em direção à Meta da Sprint (Sprint Goal) e adaptar o Sprint Backlog conforme necessário, ajustando o trabalho planejado para as próximas 24 horas. Regras oficiais do Scrum Guide 2020 cobradas frequentemente em prova: (1) Evento de 15 minutos (timebox fixa de 15 min independente da duração da Sprint); (2) Evento PARA os Developers do Scrum Team (realizada no mesmo horário e local todos os dias úteis da Sprint para reduzir complexidade); (3) Se o Product Owner ou o Scrum Master estiverem trabalhando ativamente em itens do Sprint Backlog, participam como Developers; caso contrário, não precisam participar (ou apenas observam sem interferir); (4) Mudança crucial do Scrum Guide 2020: as famosas '3 perguntas' não são mais prescritas como obrigatórias — os Developers podem escolher qualquer estrutura ou técnica que prefiram, desde que foquem no progresso rumo à Meta da Sprint e produzam um plano acionável para o próximo dia. Daily Scrum NÃO é reunião de relatório de status para gerente ou Scrum Master; também melhora comunicação, identifica impedimentos e promove tomadas de decisão rápidas."
+  },
+  {
+    "id": "scrum-11-sprint-review",
+    "unit": "Módulo 11",
+    "topicId": "scrum-eventos-timebox",
+    "title": "Sprint Review: Timebox (Máx. 4h), Stakeholders e Adaptação do Product Backlog",
+    "keywords": ["sprint review", "revisão da sprint", "4 horas", "timebox", "stakeholders", "incremento", "product backlog", "evento de trabalho", "demonstração", "feedback"],
+    "content": "O propósito da Sprint Review é inspecionar o resultado da Sprint e determinar adaptações futuras. É o penúltimo evento da Sprint e possui timebox máxima de 4 horas para uma Sprint de 1 mês (para Sprints menores, costuma ser mais curta). Funcionamento oficial: o Scrum Team apresenta os resultados do seu trabalho aos principais stakeholders convidados e o progresso em direção à Meta do Produto é discutido. Durante o evento, o Scrum Team e os stakeholders revisam o que foi realizado na Sprint e o que mudou em seu ambiente. Com base nessa informação, os participantes colaboram sobre o que fazer a seguir; o Product Backlog pode ser ajustado para atender novas oportunidades. Regra/Pegadinha de prova: a Sprint Review é uma SESSÃO DE TRABALHO colaborativa — e o Scrum Team deve evitar limitá-la a uma simples apresentação de slides ou homologação formal passiva."
+  },
+  {
+    "id": "scrum-12-sprint-retrospective",
+    "unit": "Módulo 12",
+    "topicId": "scrum-eventos-timebox",
+    "title": "Sprint Retrospective: Timebox (Máx. 3h), Qualidade, Eficácia e Melhoria Contínua",
+    "keywords": ["sprint retrospective", "retrospectiva", "3 horas", "timebox", "qualidade", "eficácia", "indivíduos", "interações", "processos", "ferramentas", "definition of done", "melhoria contínua"],
+    "content": "O propósito da Sprint Retrospective é planejar maneiras de aumentar a qualidade e a eficácia do Scrum Team. Conclui a Sprint e tem timebox máxima de 3 horas para uma Sprint de 1 mês (costuma ser menor para Sprints mais curtas). O que é inspecionado: como a última Sprint transcorreu em relação a indivíduos, interações, processos, ferramentas e sua Definição de Pronto (Definition of Done - DoD). Os pressupostos que os desviaram são identificados e suas origens exploradas. O Scrum Team discute o que correu bem, quais problemas enfrentou e como eles foram (ou não) resolvidos, e identifica as mudanças mais úteis para melhorar sua eficácia. As melhorias mais impactantes são endereçadas o quanto antes — podendo inclusive ser adicionadas ao Sprint Backlog da próxima Sprint. É um evento interno do Scrum Team (não exige stakeholders externos)."
+  },
+  {
+    "id": "scrum-13-product-backlog-goal",
+    "unit": "Módulo 13",
+    "topicId": "scrum-artefatos-compromissos",
+    "title": "Artefato Product Backlog, Compromisso Meta do Produto (Product Goal) e Refinamento",
+    "keywords": ["product backlog", "product goal", "meta do produto", "compromisso", "emergente", "ordenado", "única fonte", "refinamento", "refinement", "dimensionamento"],
+    "content": "O Product Backlog é uma lista emergente e ordenada do que é necessário para melhorar o produto. É a ÚNICA FONTE de trabalho realizado pelo Scrum Team. Itens do Product Backlog que podem ser 'Prontos' pelo Scrum Team dentro de uma Sprint são considerados preparados para seleção na Sprint Planning e costumam adquirir esse grau de transparência após atividades de refinamento. Refinamento do Product Backlog (Refinement): é o ato de quebrar e definir melhor os itens do Product Backlog em itens menores e mais precisos; é uma atividade CONTÍNUA (NÃO é um evento formal do Scrum!) para adicionar detalhes como descrição, ordem e tamanho (dimensionamento feito pelos Developers). Compromisso do Product Backlog: a Meta do Produto (Product Goal), introduzida no Scrum Guide 2020, que descreve um estado futuro do produto servindo como alvo contra o qual o Scrum Team planeja. A Meta do Produto reside NO próprio Product Backlog, e o Scrum Team deve cumprir (ou abandonar) um objetivo antes de assumir o próximo."
+  },
+  {
+    "id": "scrum-14-sprint-backlog-goal",
+    "unit": "Módulo 14",
+    "topicId": "scrum-artefatos-compromissos",
+    "title": "Artefato Sprint Backlog e Compromisso Meta da Sprint (Sprint Goal)",
+    "keywords": ["sprint backlog", "sprint goal", "meta da sprint", "por que", "o que", "como", "compromisso", "foco", "flexibilidade", "coerência", "emergente"],
+    "content": "O Sprint Backlog é composto por 3 elementos: (1) a Meta da Sprint (POR QUÊ), (2) o conjunto de itens do Product Backlog selecionados para a Sprint (O QUÊ) e (3) um plano acionável para entregar o Incremento (COMO). O Sprint Backlog é um plano feito PELOS Developers e PARA os Developers: trata-se de uma imagem altamente visível e em tempo real do trabalho que os Developers planejam realizar durante a Sprint para atingir a Meta da Sprint, sendo atualizado ao longo da Sprint à medida que mais se aprende. Compromisso do Sprint Backlog: a Meta da Sprint (Sprint Goal), que é o único objetivo da Sprint. Embora a Meta da Sprint seja um compromisso dos Developers, ela proporciona flexibilidade quanto ao trabalho exato necessário para alcançá-la (o escopo do trabalho pode ser renegociado com o PO sem quebrar o foco/coerência). Pegadinha: a Meta da Sprint é criada durante a Sprint Planning (NÃO antes) por todo o Scrum Team e não muda durante a Sprint; se ficar obsoleta, o PO pode cancelar a Sprint."
+  },
+  {
+    "id": "scrum-15-increment-dod",
+    "unit": "Módulo 15",
+    "topicId": "scrum-artefatos-compromissos",
+    "title": "Artefato Incremento e Compromisso Definição de Pronto (DoD) vs Critérios de Aceitação",
+    "keywords": ["incremento", "increment", "definition of done", "dod", "definição de pronto", "critérios de aceitação", "qualidade", "múltiplos incrementos", "lançamento", "utilizável"],
+    "content": "Um Incremento é um degrau concreto em direção à Meta do Produto. Cada Incremento é aditivo a todos os Incrementos anteriores e completamente verificado, garantindo que todos os Incrementos funcionem juntos. Para agregar valor, o Incremento deve ser utilizável. Regras de prova essenciais no Scrum Guide 2020: (1) Múltiplos Incrementos podem ser criados dentro de uma única Sprint; (2) A soma dos Incrementos é apresentada na Sprint Review, mas um Incremento NÃO precisa esperar a Sprint Review para ser entregue aos stakeholders — trabalho só nasce como Incremento quando atende à Definition of Done; (3) Compromisso do Incremento: a Definição de Pronto (Definition of Done - DoD), uma descrição formal do estado do Incremento quando ele atende às medidas de qualidade exigidas para o produto. Se um item do Product Backlog não atende à DoD, ele não pode ser entregue nem mesmo apresentado na Sprint Review — volta para o Product Backlog para consideração futura. Quem define a DoD? Se ela faz parte dos padrões da organização, todos os Scrum Teams devem segui-la como mínimo; caso contrário, o Scrum Team cria uma DoD apropriada ao produto. DoD vs Critérios de Aceitação: DoD aplica-se globalmente a TODO Incremento/todos os itens; Critérios de Aceitação são condições específicas de um item individual do Product Backlog."
+  },
+  {
+    "id": "scrum-16-multiplos-times-escala",
+    "unit": "Módulo 16",
+    "topicId": "scrum-escala-praticas",
+    "title": "Múltiplos Times Scrum no Mesmo Produto e Limites do Framework",
+    "keywords": ["múltiplos times", "escala", "nexus", "product backlog único", "product owner único", "dod compartilhada", "chief po", "scrum of scrums"],
+    "content": "Quando um produto cresce e múltiplos Scrum Teams trabalham juntos no mesmo produto, o Scrum Guide 2020 estabelece regras rigorosas cobradas em prova: (1) Existe sempre UM ÚNICO Product Backlog para o produto (independentemente de quantos times trabalhem nele); (2) Existe sempre UM ÚNICO Product Owner e UMA ÚNICA Meta do Produto compartilhada; (3) Não existem cargos como 'Chief Product Owner' ou 'Scrum of Scrums' dentro do Scrum Guide oficial (esses são de frameworks de escala como Nexus, LeSS ou SAFe); (4) Definição de Pronto (DoD) com múltiplos times: se houver vários Scrum Teams trabalhando juntos em um produto, eles devem definir e cumprir em conjunto a MESMA Definição de Pronto (ou garantir compatibilidade para formar um Incremento integrado único); (5) Cada time ainda mantém seu próprio Sprint Backlog."
+  },
+  {
+    "id": "scrum-17-praticas-complementares-pegadinhas",
+    "unit": "Módulo 17",
+    "topicId": "scrum-escala-praticas",
+    "title": "Práticas Complementares vs Regras do Scrum e Principais Pegadinhas SFPC / PSM I",
+    "keywords": ["práticas complementares", "user stories", "velocity", "burndown", "burnup", "planning poker", "story points", "hardening sprint", "sprint zero", "pegadinhas", "sfpc", "psm i"],
+    "content": "Práticas muito usadas no mercado que NÃO fazem parte obrigatória do Scrum Guide 2020 (pegadinha recorrente em exames SFPC e PSM I): User Stories, Story Points, Planning Poker, Velocity, Gráficos Burndown/Burnup, Sprint Zero e Hardening Sprint. Regras críticas que caem nas provas: (1) NÃO existe 'Sprint 0' nem 'Sprint de Endurecimento/Testes (Hardening Sprint)' no Scrum — toda Sprint deve produzir ao menos um Incremento 'Pronto' utilizável potencialmente entregável; (2) Velocity, Burndown e User Stories são práticas complementares opcionais, NÃO obrigatórias nem definidas no Scrum Guide; (3) Timebox é duração MÁXIMA (se uma Sprint Review terminar em 2 horas com seu objetivo cumprido, encerra-se antes; não se espera dar 4h), com a observação de que Sprints têm duração fixa de 1 mês ou menos e Daily tem timebox de 15 minutos; (4) O Product Owner é quem responde por cancelar uma Sprint (se a Meta da Sprint ficar obsoleta); (5) Apenas Developers decidem quantos itens conseguem comprometer na Sprint e como construir o trabalho."
+  },
+  {
+    "id": "scrum-18-biblioteca-pdfs-videos-simulados",
+    "unit": "Módulo 18",
+    "topicId": "scrum-teoria-valores",
+    "title": "Biblioteca Oficial de PDFs, Vídeos em Português e Simulados Gratuitos Scrum FL",
+    "keywords": ["pdf", "vídeo", "youtube", "curso", "scrum guide", "certiprof", "sfpc", "psm i", "scrum open", "simulado", "referências", "links oficiais"],
+    "content": "Referências oficiais e materiais gratuitos curados para preparação completa na certificação Scrum Foundation Level (CertiProf SFPC) e PSM I (Scrum.org): [1] Documentos e PDFs Oficiais — Site oficial do Guia do Scrum: https://scrumguides.org/ e página de downloads oficiais com versões PDF gratuitas (incluindo tradução em português): https://scrumguides.org/download.html e leitura web oficial: https://scrumguides.org/scrum-guide.html | Manifesto Ágil oficial: https://agilemanifesto.org/iso/ptbr/manifesto.html | Certificação CertiProf SFPC (Scrum Foundation Professional Certificate — 20 questões, 30 min, nota mínima 60%, online): https://certiprof.com/ | Simulado oficial gratuito Scrum Open da Scrum.org (30 questões, 30 min, 85% para aprovação): https://www.scrum.org/open-assessments/scrum-open ; [2] Cursos e Vídeos Recomendados no YouTube (Português) — Canal Valor (Marcelo Neves): playlists 'Curso Preparatório Certificação PSM I' e 'Leitura Comentada do Guia do Scrum 2020' | Audiobooks gratuitos 'Scrum Guide 2020 Audiobook em Português' (como canal A Mente do Gestor) para revisão auditiva integral dos pilares, valores, papéis, eventos e artefatos; [3] Anexo local salvo no Vault Obsidian (quando acessível offline): [[2020-Scrum-Guide-PortugueseBR-3.0.pdf|Guia do Scrum 2020 Oficial (PT-BR)]] na pasta 90-Anexos/ do Segundo Cérebro."
+  }
+]

@@ -23,6 +23,12 @@ import type {
 interface SettingsResponse {
   settings: AppSettings;
   imports: SourceImportLog[];
+  vaultStatus?: {
+    available: boolean;
+    path: string;
+    mode: 'local-bidirectional' | 'cloud-only';
+    noteCount: number;
+  };
   bankSummary: {
     totalQuestions: number;
     unicaCount: number;
@@ -573,6 +579,47 @@ export default function ConfiguracoesPage() {
           ))}
         </div>
       </section>
+
+      {/* Segundo Cérebro Obsidian & LangChain */}
+      {data.vaultStatus && (
+        <section className="bg-white rounded-2xl border border-violet-200/80 p-5 sm:p-6 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-base font-semibold text-zinc-950">
+                Segundo Cérebro (Obsidian Vault) &amp; LangGraph
+              </h2>
+              <p className="text-xs text-zinc-500 mt-0.5 font-mono">{data.vaultStatus.path}</p>
+            </div>
+            <span
+              className={`text-xs font-semibold px-2.5 py-1 rounded-full ${
+                data.vaultStatus.available
+                  ? 'bg-emerald-50 text-emerald-700'
+                  : 'bg-amber-50 text-amber-800'
+              }`}
+            >
+              {data.vaultStatus.available
+                ? `Conectado (${data.vaultStatus.noteCount} notas .md)`
+                : 'Modo Nuvem'}
+            </span>
+          </div>
+          <div className="text-xs text-zinc-600">
+            Provedores LangChain configurados:{' '}
+            <strong className="text-zinc-900">{data.bankSummary.geminiModel ?? 'Nenhum'}</strong>
+          </div>
+          <div>
+            <button
+              type="button"
+              onClick={async () => {
+                const res = await fetch('/api/brain/sync', { method: 'POST' });
+                if (res.ok) await loadSettings();
+              }}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold"
+            >
+              Sincronizar Obsidian agora
+            </button>
+          </div>
+        </section>
+      )}
 
       {/* 4. Parâmetros de Revisão e Relatórios */}
       <section className="bg-white rounded-2xl border border-zinc-200/90 p-5 sm:p-6 space-y-4">

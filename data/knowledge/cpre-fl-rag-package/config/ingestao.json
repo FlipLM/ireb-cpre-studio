@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "canonical_input": "dados/corpus.jsonl",
+  "catalog": "catalogo/fontes.json",
+  "required_rag_ingest": true,
+  "default_tutor_scopes": [
+    "foundation_supplement"
+  ],
+  "optional_study_scopes": [
+    "advanced"
+  ],
+  "review_queue_scopes": [
+    "needs_review"
+  ],
+  "never_embed_scopes": [
+    "catalog_only",
+    "assessment_reference",
+    "provenance"
+  ],
+  "exclude_paths": [
+    "avaliacao/",
+    "catalogo/",
+    "docs/",
+    "licencas/",
+    "anexos_estudo_ireb/",
+    "vault/01_Fontes/",
+    "vault/00_Indice.md"
+  ],
+  "deduplication_key": [
+    "source_id",
+    "record_id",
+    "text_sha256"
+  ],
+  "language_of_response": "pt-BR",
+  "source_languages": [
+    "en",
+    "pt-BR"
+  ],
+  "review_policy": "Indexar needs_review somente em área de revisão isolada. Ativar no tutor após revisão registrada. Conteúdo advanced depende do modo de estudo.",
+  "one_representation_per_source": true,
+  "runtime_configuration_status": "proposal_to_map_to_existing_architecture_not_installed"
+}

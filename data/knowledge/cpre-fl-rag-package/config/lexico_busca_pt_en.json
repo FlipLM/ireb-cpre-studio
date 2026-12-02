@@ -1,0 +1,464 @@
+{
+  "type": "query_expansion_aliases",
+  "official_glossary": false,
+  "authored_for_this_package": true,
+  "notes": "Auxílio editorial à busca bilíngue. Não fornece definições oficiais; sinônimos dependem do contexto e devem ser validados na terminologia adotada.",
+  "entries": [
+    {
+      "english": "requirements engineering",
+      "portuguese_aliases": [
+        "engenharia de requisitos",
+        "ER",
+        "RE"
+      ]
+    },
+    {
+      "english": "requirement",
+      "portuguese_aliases": [
+        "requisito",
+        "requisitos"
+      ]
+    },
+    {
+      "english": "stakeholder",
+      "portuguese_aliases": [
+        "parte interessada",
+        "partes interessadas",
+        "stakeholders"
+      ]
+    },
+    {
+      "english": "requirements elicitation",
+      "portuguese_aliases": [
+        "elicitação de requisitos",
+        "levantamento de requisitos"
+      ]
+    },
+    {
+      "english": "functional requirement",
+      "portuguese_aliases": [
+        "requisito funcional"
+      ]
+    },
+    {
+      "english": "quality requirement",
+      "portuguese_aliases": [
+        "requisito de qualidade"
+      ]
+    },
+    {
+      "english": "non-functional requirement",
+      "portuguese_aliases": [
+        "requisito não funcional",
+        "RNF",
+        "NFR"
+      ]
+    },
+    {
+      "english": "constraint",
+      "portuguese_aliases": [
+        "restrição"
+      ]
+    },
+    {
+      "english": "system context",
+      "portuguese_aliases": [
+        "contexto do sistema"
+      ]
+    },
+    {
+      "english": "system boundary",
+      "portuguese_aliases": [
+        "fronteira do sistema",
+        "limite do sistema"
+      ]
+    },
+    {
+      "english": "context boundary",
+      "portuguese_aliases": [
+        "fronteira do contexto",
+        "limite do contexto"
+      ]
+    },
+    {
+      "english": "scope",
+      "portuguese_aliases": [
+        "escopo"
+      ]
+    },
+    {
+      "english": "requirements source",
+      "portuguese_aliases": [
+        "fonte de requisitos"
+      ]
+    },
+    {
+      "english": "work product",
+      "portuguese_aliases": [
+        "produto de trabalho",
+        "artefato"
+      ]
+    },
+    {
+      "english": "natural language",
+      "portuguese_aliases": [
+        "linguagem natural"
+      ]
+    },
+    {
+      "english": "template",
+      "portuguese_aliases": [
+        "modelo textual",
+        "template"
+      ]
+    },
+    {
+      "english": "requirements document",
+      "portuguese_aliases": [
+        "documento de requisitos",
+        "especificação de requisitos"
+      ]
+    },
+    {
+      "english": "software requirements specification",
+      "portuguese_aliases": [
+        "especificação de requisitos de software",
+        "SRS"
+      ]
+    },
+    {
+      "english": "user story",
+      "portuguese_aliases": [
+        "história de usuário",
+        "estória de usuário"
+      ]
+    },
+    {
+      "english": "use case",
+      "portuguese_aliases": [
+        "caso de uso"
+      ]
+    },
+    {
+      "english": "scenario",
+      "portuguese_aliases": [
+        "cenário"
+      ]
+    },
+    {
+      "english": "acceptance criteria",
+      "portuguese_aliases": [
+        "critérios de aceitação"
+      ]
+    },
+    {
+      "english": "goal",
+      "portuguese_aliases": [
+        "objetivo",
+        "meta"
+      ]
+    },
+    {
+      "english": "domain model",
+      "portuguese_aliases": [
+        "modelo de domínio"
+      ]
+    },
+    {
+      "english": "data model",
+      "portuguese_aliases": [
+        "modelo de dados"
+      ]
+    },
+    {
+      "english": "state model",
+      "portuguese_aliases": [
+        "modelo de estados"
+      ]
+    },
+    {
+      "english": "activity diagram",
+      "portuguese_aliases": [
+        "diagrama de atividades"
+      ]
+    },
+    {
+      "english": "class diagram",
+      "portuguese_aliases": [
+        "diagrama de classes"
+      ]
+    },
+    {
+      "english": "entity relationship",
+      "portuguese_aliases": [
+        "entidade relacionamento",
+        "ERD"
+      ]
+    },
+    {
+      "english": "prototype",
+      "portuguese_aliases": [
+        "protótipo",
+        "prototipação"
+      ]
+    },
+    {
+      "english": "interview",
+      "portuguese_aliases": [
+        "entrevista"
+      ]
+    },
+    {
+      "english": "questionnaire",
+      "portuguese_aliases": [
+        "questionário"
+      ]
+    },
+    {
+      "english": "observation",
+      "portuguese_aliases": [
+        "observação"
+      ]
+    },
+    {
+      "english": "workshop",
+      "portuguese_aliases": [
+        "oficina",
+        "workshop"
+      ]
+    },
+    {
+      "english": "brainstorming",
+      "portuguese_aliases": [
+        "tempestade de ideias",
+        "brainstorming"
+      ]
+    },
+    {
+      "english": "document analysis",
+      "portuguese_aliases": [
+        "análise de documentos"
+      ]
+    },
+    {
+      "english": "reuse",
+      "portuguese_aliases": [
+        "reuso",
+        "reutilização"
+      ]
+    },
+    {
+      "english": "negotiation",
+      "portuguese_aliases": [
+        "negociação"
+      ]
+    },
+    {
+      "english": "conflict",
+      "portuguese_aliases": [
+        "conflito"
+      ]
+    },
+    {
+      "english": "conflict resolution",
+      "portuguese_aliases": [
+        "resolução de conflitos"
+      ]
+    },
+    {
+      "english": "validation",
+      "portuguese_aliases": [
+        "validação"
+      ]
+    },
+    {
+      "english": "verification",
+      "portuguese_aliases": [
+        "verificação"
+      ]
+    },
+    {
+      "english": "review",
+      "portuguese_aliases": [
+        "revisão"
+      ]
+    },
+    {
+      "english": "walkthrough",
+      "portuguese_aliases": [
+        "walkthrough",
+        "revisão guiada"
+      ]
+    },
+    {
+      "english": "inspection",
+      "portuguese_aliases": [
+        "inspeção"
+      ]
+    },
+    {
+      "english": "ambiguity",
+      "portuguese_aliases": [
+        "ambiguidade"
+      ]
+    },
+    {
+      "english": "consistency",
+      "portuguese_aliases": [
+        "consistência"
+      ]
+    },
+    {
+      "english": "completeness",
+      "portuguese_aliases": [
+        "completude"
+      ]
+    },
+    {
+      "english": "testability",
+      "portuguese_aliases": [
+        "testabilidade"
+      ]
+    },
+    {
+      "english": "traceability",
+      "portuguese_aliases": [
+        "rastreabilidade"
+      ]
+    },
+    {
+      "english": "baseline",
+      "portuguese_aliases": [
+        "linha de base",
+        "baseline"
+      ]
+    },
+    {
+      "english": "version control",
+      "portuguese_aliases": [
+        "controle de versão",
+        "versionamento"
+      ]
+    },
+    {
+      "english": "change request",
+      "portuguese_aliases": [
+        "solicitação de mudança"
+      ]
+    },
+    {
+      "english": "change management",
+      "portuguese_aliases": [
+        "gestão de mudanças",
+        "gerenciamento de mudanças"
+      ]
+    },
+    {
+      "english": "impact analysis",
+      "portuguese_aliases": [
+        "análise de impacto"
+      ]
+    },
+    {
+      "english": "prioritization",
+      "portuguese_aliases": [
+        "priorização"
+      ]
+    },
+    {
+      "english": "backlog",
+      "portuguese_aliases": [
+        "backlog",
+        "lista de trabalho"
+      ]
+    },
+    {
+      "english": "requirements management",
+      "portuguese_aliases": [
+        "gestão de requisitos",
+        "gerenciamento de requisitos"
+      ]
+    },
+    {
+      "english": "requirements attribute",
+      "portuguese_aliases": [
+        "atributo de requisito"
+      ]
+    },
+    {
+      "english": "requirements status",
+      "portuguese_aliases": [
+        "estado do requisito",
+        "status do requisito"
+      ]
+    },
+    {
+      "english": "plan-driven",
+      "portuguese_aliases": [
+        "dirigido por plano",
+        "planejado"
+      ]
+    },
+    {
+      "english": "iterative",
+      "portuguese_aliases": [
+        "iterativo"
+      ]
+    },
+    {
+      "english": "incremental",
+      "portuguese_aliases": [
+        "incremental"
+      ]
+    },
+    {
+      "english": "agile",
+      "portuguese_aliases": [
+        "ágil"
+      ]
+    },
+    {
+      "english": "process tailoring",
+      "portuguese_aliases": [
+        "adaptação de processo"
+      ]
+    },
+    {
+      "english": "tool support",
+      "portuguese_aliases": [
+        "suporte de ferramentas"
+      ]
+    },
+    {
+      "english": "shared understanding",
+      "portuguese_aliases": [
+        "entendimento compartilhado"
+      ]
+    },
+    {
+      "english": "value",
+      "portuguese_aliases": [
+        "valor"
+      ]
+    },
+    {
+      "english": "risk",
+      "portuguese_aliases": [
+        "risco"
+      ]
+    },
+    {
+      "english": "assumption",
+      "portuguese_aliases": [
+        "premissa",
+        "suposição"
+      ]
+    },
+    {
+      "english": "dependency",
+      "portuguese_aliases": [
+        "dependência"
+      ]
+    }
+  ]
+}

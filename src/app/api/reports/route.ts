@@ -12,12 +12,14 @@ export async function GET(request: NextRequest) {
 
     const { searchParams } = new URL(request.url);
     const periodParam = searchParams.get('period');
+    const trackId = searchParams.get('trackId');
     const periodDays =
       periodParam && periodParam !== 'all' ? Number.parseInt(periodParam, 10) : null;
 
     const data = await cloudGetDetailedReports(
       supabase,
-      Number.isFinite(periodDays) ? periodDays : null
+      Number.isFinite(periodDays) ? periodDays : null,
+      trackId
     );
     return NextResponse.json(data);
   } catch (error) {

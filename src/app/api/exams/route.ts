@@ -6,12 +6,18 @@ import type { ExamConfig } from '@/types/domain';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
     const { supabase, user } = await getAuthenticatedSupabase();
     if (!user) return NextResponse.json({ error: 'Não autenticado.' }, { status: 401 });
 
-    const sessions = await cloudListExamSessions(supabase);
+    const { searchParams } = new URL(request.url);
+    const trackId = searchParams.get('trackId');
+    const allSessions = await cloudListExamSessions(supabase);
+    const sessions =
+      trackId && trackId !== 'all'
+        ? allSessions.filter((s) => (s.config?.trackId ?? 'ireb-cpre-fl') === trackId)
+        : allSessions;
     return NextResponse.json({ sessions });
   } catch (error) {
     return NextResponse.json(
@@ -28,6 +34,7 @@ export async function POST(request: NextRequest) {
 
     const body = (await request.json()) as Partial<ExamConfig>;
     const config: ExamConfig = {
+      trackId: body.trackId,
       title: body.title,
       questionCount: Number(body.questionCount ?? 15),
       durationMinutes:

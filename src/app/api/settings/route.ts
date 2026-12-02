@@ -5,6 +5,7 @@ import {
   cloudUpdateAppSettings,
 } from '@/lib/cloud-store';
 import { getConfiguredAIProviders, isAnyFreeAIConfigured } from '@/lib/ai-provider';
+import { isLocalVaultAvailable } from '@/lib/obsidian/vault-sync';
 import { getAuthenticatedSupabase } from '@/lib/supabase/server';
 import type { AppSettings } from '@/types/domain';
 
@@ -20,10 +21,12 @@ export async function GET() {
       cloudGetAppSettings(supabase),
       cloudListQuestionsWithProgress(supabase),
     ]);
+    const vaultStatus = isLocalVaultAvailable();
 
     return NextResponse.json({
       settings,
       imports: [],
+      vaultStatus,
       bankSummary: {
         totalQuestions: questions.length,
         unicaCount: questions.filter((q) => q.tipo === 'unica').length,

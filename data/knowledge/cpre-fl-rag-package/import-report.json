@@ -1,0 +1,17 @@
+{
+  "importedAt": "2026-12-02T10:32:49.468Z",
+  "packageName": "CPRE_FL_RAG_2026-12-02",
+  "validationPassed": true,
+  "accepted_foundation_sources": 23,
+  "accepted_foundation_records": 697,
+  "accepted_advanced_sources": 4,
+  "accepted_advanced_records": 59,
+  "accepted_total_records": 756,
+  "pending_review_sources": 19,
+  "pending_review_records": 490,
+  "rejected_or_excluded_sources": 50,
+  "rejected_or_excluded_records": 0,
+  "evaluation_cases_separated": 26,
+  "total_catalog_sources": 96,
+  "errors": []
+}

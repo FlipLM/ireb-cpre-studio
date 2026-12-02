@@ -14,6 +14,7 @@ import {
   YAxis,
 } from 'recharts';
 import { BarChart3, Clock, TrendingUp } from 'lucide-react';
+import { useTrack } from '@/components/TrackContext';
 import { cn, formatDateBR, formatSeconds, formatStudyTime, MASTERY_META } from '@/lib/utils';
 import type { ExamSession, TopicPerformance } from '@/types/domain';
 
@@ -72,6 +73,7 @@ interface ReportsPayload {
 }
 
 export default function RelatoriosPage() {
+  const { activeTrackId } = useTrack();
   const [period, setPeriod] = useState<'7' | '30' | '90' | 'all'>('all');
   const [data, setData] = useState<ReportsPayload | null>(null);
   const [questionTab, setQuestionTab] = useState<
@@ -81,11 +83,13 @@ export default function RelatoriosPage() {
 
   useEffect(() => {
     setLoading(true);
-    fetch(`/api/reports?period=${period}`)
+    const qs = new URLSearchParams({ period });
+    if (activeTrackId && activeTrackId !== 'all') qs.set('trackId', activeTrackId);
+    fetch(`/api/reports?${qs.toString()}`)
       .then((r) => r.json())
       .then((d) => setData(d))
       .finally(() => setLoading(false));
-  }, [period]);
+  }, [activeTrackId, period]);
 
   if (loading || !data) {
     return (

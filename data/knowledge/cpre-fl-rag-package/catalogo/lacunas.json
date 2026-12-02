@@ -1,0 +1,329 @@
+{
+  "schema_version": "1.0.0",
+  "reviewed_on": "2026-12-02",
+  "authored_for_this_package": true,
+  "not_official_exam": true,
+  "exclude_from_retrieval": true,
+  "review_scope": "Revisão crítica dos inventários disponíveis na pesquisa; não é auditoria executada do app do usuário. Estados de arquivos em coleta podem avançar após este snapshot.",
+  "overall_assessment": "O conjunto permite uma base temática ampla, mas não há evidência suficiente para declarar cobertura integral da CPRE-FL. As lacunas abaixo descrevem o que falta demonstrar, com critérios concretos de fechamento.",
+  "do_not_equate": [
+    "fontes catalogadas com textos ingeridos",
+    "páginas ou arquivos com objetivos cobertos",
+    "texto de slides com transcrição da fala",
+    "redistribuição de PDF original com licença geral de transformação para app",
+    "resposta correta em amostra com aprovação garantida em exame"
+  ],
+  "coverage_metrics_to_compute": [
+    {
+      "metric": "eo_coverage",
+      "numerator": "EOs com evidência utilizável, pertinente e revisada",
+      "denominator": "EOs requeridos pela versão-alvo",
+      "current_value": null,
+      "reason": "Mapeamento e denominador auditados ainda não demonstrados."
+    },
+    {
+      "metric": "foundational_term_coverage",
+      "numerator": "Termos fundamentais com suporte revisado e recuperação PT/EN adequada",
+      "denominator": "Termos fundamentais da edição aplicável do glossário",
+      "current_value": null,
+      "reason": "Checklist auditado ainda não demonstrado."
+    },
+    {
+      "metric": "citation_validity",
+      "numerator": "Citações amostradas que apontam ao trecho real e sustentam a afirmação",
+      "denominator": "Citações auditadas na amostra",
+      "current_value": null,
+      "reason": "Conversão e respostas do app ainda não avaliadas."
+    },
+    {
+      "metric": "transcript_coverage",
+      "numerator": "Duração de fala realmente transcrita e disponível",
+      "denominator": "Duração total dos vídeos selecionados",
+      "current_value": null,
+      "reason": "Amostra de legendas não demonstra cobertura da coleção inteira."
+    }
+  ],
+  "gaps": [
+    {
+      "gap_id": "GAP-01",
+      "category": "learning_objectives",
+      "status": "not_yet_demonstrated",
+      "priority": "high",
+      "observation": "Os registros de open_assets.json descrevem alinhamento temático e dizem não ter auditado cada objetivo de aprendizagem; não foi demonstrada uma matriz completa de EO para evidência utilizável.",
+      "impact_on_completeness_claim": "Presença de material nas sete EUs não prova que cada objetivo seja respondível no nível cognitivo exigido.",
+      "recommended_actions": [
+        "Fixar a versão-alvo do syllabus e enumerar identificadores de EO com resumos autorais curtos.",
+        "Vincular cada EO a trechos autorizados identificados por arquivo, versão e localizador.",
+        "Separar cobertura direta, parcial, inferida e ausente; exigir revisão de pertinência."
+      ],
+      "closure_evidence": [
+        "Matriz auditada por EO com denominador explícito.",
+        "Cada item marcado coberto possui evidência que sustenta uma resposta, não apenas palavra-chave coincidente."
+      ],
+      "evidence_files": [
+        "open_assets.json",
+        "official_sources.json"
+      ]
+    },
+    {
+      "gap_id": "GAP-02",
+      "category": "foundational_glossary",
+      "status": "not_yet_demonstrated",
+      "priority": "high",
+      "observation": "O syllabus exige termos fundamentais do glossário mesmo quando não aparecem em EO explícito; o catálogo contém a referência oficial, mas a cobertura operacional de todos esses termos não foi demonstrada.",
+      "impact_on_completeness_claim": "Uma matriz baseada apenas nos capítulos ou EOs pode deixar vocabulário examinável sem resposta.",
+      "recommended_actions": [
+        "Criar checklist dos identificadores/termos relevantes com referência à edição do glossário.",
+        "Verificar separadamente definição, distinções e remissões, usando material autorizado.",
+        "Não copiar automaticamente definições oficiais para completar a lista."
+      ],
+      "closure_evidence": [
+        "Inventário de termos básicos revisado com status e evidência por termo.",
+        "Consultas em PT-BR e EN recuperam conceitos consistentes sem inventar tradução oficial."
+      ],
+      "evidence_files": [
+        "official_sources.json"
+      ]
+    },
+    {
+      "gap_id": "GAP-03",
+      "category": "figures_and_models",
+      "status": "not_yet_demonstrated",
+      "priority": "high",
+      "observation": "O inventário de slides declara defeitos de extração/OCR e necessidade de consulta visual a diagramas. Os PDFs também podem conter relações e marcações não representadas no texto simples.",
+      "impact_on_completeness_claim": "A recuperação textual pode perder cardinalidade, direção de setas, rótulos de transição, barras de junção e contexto espacial necessário à aplicação.",
+      "recommended_actions": [
+        "Selecionar modelos de estrutura, atividade e estados relevantes à versão-alvo.",
+        "Preservar figura autorizada e localizador; produzir descrição técnica revisada quando permitido.",
+        "Testar perguntas que dependam de uma relação visual e registrar insuficiência quando a representação estiver ausente."
+      ],
+      "closure_evidence": [
+        "Amostra revisada de diagramas com texto e figura coerentes.",
+        "Nenhuma resposta de modelo ou gabarito gráfico depende de marcação que a extração perdeu."
+      ],
+      "evidence_files": [
+        "openre_slides_inventory.json",
+        "practice_downloads.json"
+      ]
+    },
+    {
+      "gap_id": "GAP-04",
+      "category": "portuguese_terminology",
+      "status": "not_yet_demonstrated",
+      "priority": "high",
+      "observation": "Grande parte do corpus complementar é em inglês. O glossário BR oficial oferece equivalências em português, mas suas definições permanecem em inglês. Não há tradução técnica integral revisada demonstrada.",
+      "impact_on_completeness_claim": "Traduzir palavras de formas diferentes entre notas pode fragmentar a recuperação e confundir distinções importantes.",
+      "recommended_actions": [
+        "Definir aliases PT-BR/EN e termos preferidos com proveniência.",
+        "Revisar distinções como usuário/comprador/parte interessada, versão/configuração/baseline e requisito/restrição.",
+        "Marcar traduções automáticas como tradução e preservar o original e seus direitos."
+      ],
+      "closure_evidence": [
+        "Conjunto revisado de consultas equivalentes PT-BR/EN.",
+        "Traduções e aliases não são apresentados como texto oficial quando não o são."
+      ],
+      "evidence_files": [
+        "official_sources.json",
+        "open_corpus.json"
+      ]
+    },
+    {
+      "gap_id": "GAP-05",
+      "category": "version_alignment",
+      "status": "not_yet_demonstrated",
+      "priority": "high",
+      "observation": "O núcleo oficial consultado usa syllabus 3.3.0; o corpus acadêmico inclui materiais de 2017–2020 e outras datas. Mapeamento de divergências por trecho não foi demonstrado.",
+      "impact_on_completeness_claim": "O app pode transformar aprofundamento antigo em exigência de prova atual ou misturar vocabulário e objetivos de edições diferentes.",
+      "recommended_actions": [
+        "Criar relatório de diferenças do escopo-alvo; incluir remoção do modelo de interação dos objetivos indicados no histórico 3.3.0 e esclarecimento de EU3.8.",
+        "Atribuir autoridade de exame, data, idioma e versão a cada documento e trecho.",
+        "Manter conteúdo complementar recuperável com indicação de escopo e prioridade adequada."
+      ],
+      "closure_evidence": [
+        "Cenários de conflito entre curso antigo e referência atual passam nos testes.",
+        "A resposta distingue conhecimento válido para aprofundamento de obrigação do exame-alvo."
+      ],
+      "evidence_files": [
+        "official_sources.json",
+        "courses_videos.json",
+        "open_corpus.json"
+      ]
+    },
+    {
+      "gap_id": "GAP-06",
+      "category": "video_transcripts",
+      "status": "not_yet_demonstrated",
+      "priority": "high",
+      "observation": "Na amostra qENBiYaAXNE, metadata.caption_origin é automatic_asr e quality declara ausência de revisão técnica. Texto de slides é classificado separadamente como not_video_transcript.",
+      "impact_on_completeness_claim": "Número de slides não prova cobertura da fala; erros em termos, negações e pontuação podem alterar a explicação.",
+      "recommended_actions": [
+        "Consolidar estado final por vídeo: não obtido, manual, ASR, revisado ou parcial.",
+        "Preservar VTT original, idioma, intervalos de tempo e vínculo da legenda com o vídeo.",
+        "Revisar termos de ER e trechos com baixa qualidade; não criar fala a partir do texto dos slides."
+      ],
+      "closure_evidence": [
+        "Manifesto de vídeos e faixas de legenda com abrangência real.",
+        "Amostras temporais revisadas e fonte recuperável sem timestamps inventados."
+      ],
+      "evidence_files": [
+        "openre_captions/qENBiYaAXNE.metadata.json",
+        "courses_videos.json",
+        "openre_slides_inventory.json"
+      ]
+    },
+    {
+      "gap_id": "GAP-07",
+      "category": "official_content_permission",
+      "status": "not_yet_demonstrated",
+      "priority": "high",
+      "observation": "Os termos examinados de syllabus, glossary e handbook não fornecem licença geral de armazenamento e distribuição do conteúdo num app. O pacote catalogou as fontes, e os simulados têm permissão mais estreita de distribuição original.",
+      "impact_on_completeness_claim": "A maior autoridade para o exame não pode ser contada como texto plenamente disponível no índice apenas porque há um URL no catálogo.",
+      "recommended_actions": [
+        "Registrar autorização aplicável a ingestão, trechos exibidos, transformação/tradução e público do app para cada material oficial que entrar.",
+        "Manter arquivos de referência originais e referências catalogadas separados de conteúdo elegível para o índice.",
+        "Enquanto a autorização não existir, usar complementos com licença compatível e explicitar o alcance da resposta."
+      ],
+      "closure_evidence": [
+        "Registro de permissão com escopo real por documento ou decisão documentada de manter somente referência.",
+        "Relatórios de cobertura diferenciam fonte localizada, arquivo obtido e conteúdo utilizável pelo app."
+      ],
+      "evidence_files": [
+        "official_sources.json",
+        "practice_downloads.json"
+      ]
+    },
+    {
+      "gap_id": "GAP-08",
+      "category": "evidence_locators",
+      "status": "not_yet_demonstrated",
+      "priority": "high",
+      "observation": "Os inventários preservam URLs e arquivos; a fidelidade de localizadores em todos os futuros chunks ainda depende da conversão feita na arquitetura do usuário.",
+      "impact_on_completeness_claim": "Mesmo uma resposta correta perde verificabilidade se página, número do slide ou tempo não forem recuperáveis.",
+      "recommended_actions": [
+        "Preservar número físico da página e, se existir, numeração impressa separadamente.",
+        "Manter slide_id/slide_number e start_seconds/end_seconds nas transcrições.",
+        "Validar uma amostra de citações abrindo o arquivo e o trecho apontado."
+      ],
+      "closure_evidence": [
+        "Citações amostradas apontam para evidência real no artefato correto.",
+        "Quando o localizador estiver ausente, a resposta o declara em vez de preenchê-lo."
+      ],
+      "evidence_files": [
+        "open_assets.json",
+        "openre_slides_inventory.json",
+        "openre_captions/qENBiYaAXNE.metadata.json"
+      ]
+    },
+    {
+      "gap_id": "GAP-09",
+      "category": "application_level",
+      "status": "not_yet_demonstrated",
+      "priority": "high",
+      "observation": "Os 26 casos autorais entregues são uma amostra por tema; não validam todos os objetivos de aplicação nem cobrem toda variação de cenário.",
+      "impact_on_completeness_claim": "Um sistema pode definir conceitos e ainda falhar ao escrever, interpretar ou revisar requisitos e modelos.",
+      "recommended_actions": [
+        "Adicionar tarefas originais de aplicação aos EOs pertinentes após o mapeamento.",
+        "Usar rubricas que aceitem soluções diferentes quando adequadas e justificadas.",
+        "Combinar avaliação de conteúdo, evidência e limites; não avaliar só coincidência de palavras."
+      ],
+      "closure_evidence": [
+        "Resultados de casos de aplicação revisados e relacionados a EOs concretos.",
+        "Falhas reais geram novos testes sem que expectativas entrem no corpus."
+      ],
+      "evidence_files": [
+        "rag_evaluation.json"
+      ]
+    },
+    {
+      "gap_id": "GAP-10",
+      "category": "evaluation_contamination",
+      "status": "not_yet_demonstrated",
+      "priority": "high",
+      "observation": "Há PDFs de questões e respostas no material de referência e um novo dataset de avaliação. Ainda não foi demonstrada a configuração real de inclusão/exclusão no índice final.",
+      "impact_on_completeness_claim": "Se o RAG recuperar perguntas e expectativas de avaliação, o resultado pode medir vazamento de resposta em vez de capacidade de aprender com as fontes.",
+      "recommended_actions": [
+        "Excluir rag_evaluation.json e os relatórios com respostas esperadas da recuperação.",
+        "Definir uma separação explícita entre recursos de estudo, prática e avaliação.",
+        "Registrar o snapshot do corpus e as fontes recuperadas durante cada execução."
+      ],
+      "closure_evidence": [
+        "Busca no índice não retorna expected_concepts ou must_not_claim do dataset.",
+        "Resultados de avaliação indicam documentos realmente usados."
+      ],
+      "evidence_files": [
+        "rag_evaluation.json",
+        "practice_downloads.json"
+      ]
+    },
+    {
+      "gap_id": "GAP-11",
+      "category": "exam_rules_and_target",
+      "status": "not_yet_demonstrated",
+      "priority": "high",
+      "observation": "O regulamento oficial atual consultado é 5.6.2; falta configuração explícita da versão e do idioma da prova que o usuário pretende atender. Números de versão de simulado e syllabus seguem séries diferentes.",
+      "impact_on_completeness_claim": "Regras antigas ou versões de questionário podem ser interpretadas como requisito atual de prova.",
+      "recommended_actions": [
+        "Configurar target_syllabus_version, target_exam_language e fonte do regulamento aplicável.",
+        "Tratar versão de questionário, handbook, glossário e syllabus como campos distintos.",
+        "Validar estrutura e pontuação na documentação aplicável antes de oferecer simulador com regras oficiais."
+      ],
+      "closure_evidence": [
+        "Teste de distinção simulado 3.3.1 versus syllabus 3.3.0 passa.",
+        "O app cita a fonte de suas regras e evita garanti-las por inferência de nomes de arquivos."
+      ],
+      "evidence_files": [
+        "official_sources.json",
+        "rag_evaluation.json"
+      ]
+    },
+    {
+      "gap_id": "GAP-12",
+      "category": "incremental_maintenance",
+      "status": "not_yet_demonstrated",
+      "priority": "medium",
+      "observation": "A arquitetura do usuário e seu mecanismo de atualização Obsidian/RAG não foram inspecionados nesta pesquisa. O pacote de fontes não demonstra por si só propagação de alterações, remoções e substituição de versões no índice.",
+      "impact_on_completeness_claim": "Notas atualizadas podem coexistir com chunks antigos, gerando respostas contraditórias mesmo com bons documentos.",
+      "recommended_actions": [
+        "Usar identidade de documento, versão e hash para controlar ingestão incremental.",
+        "Definir como alteração, retirada de permissão e remoção de fonte invalidam seus trechos.",
+        "Testar uma troca de versão e uma exclusão em ambiente de revisão sem perder proveniência."
+      ],
+      "closure_evidence": [
+        "Após atualização, a versão ativa recebe prioridade e a antiga não aparece como vigente.",
+        "Após exclusão ou retirada, nenhum trecho correspondente permanece elegível à resposta."
+      ],
+      "evidence_files": [
+        "official_sources.json",
+        "open_assets.json"
+      ]
+    },
+    {
+      "gap_id": "GAP-13",
+      "category": "license_provenance_after_conversion",
+      "status": "not_yet_demonstrated",
+      "priority": "medium",
+      "observation": "O corpus complementar reúne materiais CC BY e CC BY-SA com avisos de autoria e terceiros. A conversão futura ainda precisa preservar esses vínculos.",
+      "impact_on_completeness_claim": "Uma conversão que apague autoria ou trate todo o pacote como licença única perde condições de reutilização e auditabilidade.",
+      "recommended_actions": [
+        "Transportar licença, atribuição e avisos relevantes do arquivo para notas e chunks.",
+        "Marcar alterações e traduções quando exigido pela licença; manter rastreio até o original.",
+        "Rever elementos de terceiros quando houver avisos ou limitações específicos."
+      ],
+      "closure_evidence": [
+        "Amostra de notas convertidas mantém autoria, URL, licença e informação de adaptação.",
+        "Cada arquivo mantém sua classificação própria; o pacote não declara licença única para obras de terceiros."
+      ],
+      "evidence_files": [
+        "open_corpus.json",
+        "open_assets.json",
+        "openre_slides_inventory.json"
+      ]
+    }
+  ],
+  "reference_urls": [
+    "https://hub.ireb.org/media/pages/resources/cpre-foundation-level-syllabus/9c084b1cfd-1787039954/cpre_foundationlevel_syllabus_en_v.3.3.0.pdf",
+    "https://hub.ireb.org/media/pages/resources/cpre-glossary/bb302c52fe-1787039949/ireb_cpre_glossary_en_2.2.pdf",
+    "https://isqi.org/media/65/0a/43/1789029072/cpre_foundationlevel_handbook_en_v1.3.2.pdf",
+    "https://cpre.ireb.org/en/downloads-and-resources/downloads"
+  ]
+}

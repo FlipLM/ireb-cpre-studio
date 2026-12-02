@@ -1,23 +1,38 @@
 'use client';
 
 import { useState } from 'react';
-import { BookOpenCheck, Lightbulb, RefreshCw, Sparkles } from 'lucide-react';
-import type { AIExplanationRecord } from '@/types/domain';
+import {
+  BookOpenCheck,
+  Brain,
+  Check,
+  ChevronDown,
+  ChevronUp,
+  GitBranch,
+  Lightbulb,
+  RefreshCw,
+  Sparkles,
+} from 'lucide-react';
+import type { AIExplanationWithTrace } from '@/types/domain';
 
 interface QuestionTutorPanelProps {
   questionCodigo: string;
+  trackId?: string;
   originalExplanation: string;
-  aiExplanation: AIExplanationRecord | null;
-  onAiExplanationLoaded: (record: AIExplanationRecord) => void;
+  aiExplanation: AIExplanationWithTrace | null;
+  onAiExplanationLoaded: (record: AIExplanationWithTrace) => void;
 }
 
 export function QuestionTutorPanel({
   questionCodigo,
+  trackId,
   originalExplanation,
   aiExplanation,
   onAiExplanationLoaded,
 }: QuestionTutorPanelProps) {
   const [loading, setLoading] = useState(false);
+  const [distilling, setDistilling] = useState(false);
+  const [distilledMsg, setDistilledMsg] = useState<string | null>(null);
+  const [showTrace, setShowTrace] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleGenerate = async (forceRegenerate = false) => {
@@ -30,7 +45,7 @@ export function QuestionTutorPanel({
         body: JSON.stringify({ forceRegenerate }),
       });
       const data = (await res.json()) as {
-        explanation?: AIExplanationRecord;
+        explanation?: AIExplanationWithTrace;
         error?: string;
       };
       if (!res.ok || !data.explanation) {
@@ -44,6 +59,39 @@ export function QuestionTutorPanel({
     }
   };
 
+  const handleSaveToObsidian = async () => {
+    setDistilling(true);
+    setDistilledMsg(null);
+    setError(null);
+    try {
+      const res = await fetch('/api/brain/distill', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          trackId: trackId ?? 'ireb-cpre-fl',
+          mode: 'from_question_error',
+          questionCodigo,
+        }),
+      });
+      const data = (await res.json()) as {
+        result?: { title: string; relativePath: string; writtenToLocalVault: boolean };
+        error?: string;
+      };
+      if (!res.ok || !data.result) {
+        throw new Error(data.error || 'Falha ao salvar nota no Obsidian.');
+      }
+      setDistilledMsg(
+        `Nota "${data.result.title}" salva em ${data.result.relativePath}${
+          data.result.writtenToLocalVault ? ' (Vault local + Supabase)' : ' (Supabase)'
+        }.`
+      );
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Erro ao salvar no Segundo Cérebro.');
+    } finally {
+      setDistilling(false);
+    }
+  };
+
   return (
     <div className="space-y-4">
       {/* 1. Explicação Original — sempre preservada intacta */}
@@ -54,40 +102,58 @@ export function QuestionTutorPanel({
             <h3 className="text-sm font-semibold text-zinc-900">Explicação original</h3>
           </div>
           <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-600">
-            Fonte: questoes.json
+            Fonte oficial
           </span>
         </div>
         <p className="text-[15px] leading-relaxed text-zinc-800 whitespace-pre-line">
-          {originalExplanation}
+          {originalExplanation || 'Nenhuma explicação original cadastrada nesta questão.'}
         </p>
       </section>
 
-      {/* 2. Conteúdo Complementar — Tutor Inteligente (sempre separado) */}
+      {/* 2. Conteúdo Complementar — LangGraph Tutor + Obsidian */}
       <section className="bg-white rounded-2xl border border-indigo-200/70 p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-indigo-600" />
             <h3 className="text-sm font-semibold text-zinc-900">
-              Tutor de estudos{' '}
-              <span className="font-normal text-zinc-500">(conteúdo complementar)</span>
+              Tutor LangGraph{' '}
+              <span className="font-normal text-zinc-500">(RAG + Auto-Auditoria)</span>
             </h3>
           </div>
 
-          <button
-            type="button"
-            disabled={loading}
-            onClick={() => handleGenerate(Boolean(aiExplanation))}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-indigo-200 bg-indigo-50/70 text-indigo-700 hover:bg-indigo-100/80 disabled:opacity-50 transition-colors"
-          >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-            {aiExplanation ? 'Atualizar análise' : 'Gerar explicação complementar'}
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              disabled={distilling}
+              onClick={handleSaveToObsidian}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-violet-200 bg-violet-50/70 text-violet-700 hover:bg-violet-100/80 disabled:opacity-50 transition-colors"
+            >
+              <Brain className={`w-3.5 h-3.5 ${distilling ? 'animate-pulse' : ''}`} />
+              {distilling ? 'Destilando...' : 'Salvar erro no Obsidian'}
+            </button>
+
+            <button
+              type="button"
+              disabled={loading}
+              onClick={() => handleGenerate(Boolean(aiExplanation))}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-indigo-200 bg-indigo-50/70 text-indigo-700 hover:bg-indigo-100/80 disabled:opacity-50 transition-colors"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+              {aiExplanation ? 'Atualizar análise' : 'Gerar explicação complementar'}
+            </button>
+          </div>
         </div>
 
         <p className="text-xs text-zinc-500 mt-1.5">
-          Conteúdo complementar gerado a partir do contexto da questão. Não substitui nem altera o
-          gabarito ou a explicação original.
+          Grafo multi-etapa (diagnóstico → busca no Segundo Cérebro → explicação → auditoria de gabarito).
         </p>
+
+        {distilledMsg && (
+          <p className="mt-3 text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2 flex items-center gap-1.5">
+            <Check className="w-3.5 h-3.5 shrink-0" />
+            <span>{distilledMsg}</span>
+          </p>
+        )}
 
         {error && (
           <p className="mt-3 text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">
@@ -97,6 +163,12 @@ export function QuestionTutorPanel({
 
         {aiExplanation && (
           <div className="mt-4 space-y-4 pt-4 border-t border-zinc-100 text-sm text-zinc-800">
+            {aiExplanation.diagnosis && (
+              <div className="text-xs font-medium text-indigo-800 bg-indigo-50/60 border border-indigo-100 rounded-lg px-3 py-2">
+                {aiExplanation.diagnosis}
+              </div>
+            )}
+
             <div>
               <h4 className="text-xs font-semibold uppercase tracking-wider text-indigo-700 mb-1.5">
                 Entenda o conceito
@@ -129,6 +201,49 @@ export function QuestionTutorPanel({
               <strong className="text-zinc-800">Aplicação prática:</strong>{' '}
               {aiExplanation.practicalExample}
             </div>
+
+            {aiExplanation.sources && aiExplanation.sources.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                <span className="text-[11px] font-medium text-zinc-500">Fontes RAG:</span>
+                {aiExplanation.sources.map((src, i) => (
+                  <span
+                    key={`${src.title}-${i}`}
+                    className="text-[11px] px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-700 border border-zinc-200/80"
+                  >
+                    {src.title} [{src.docType}]
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {aiExplanation.trace && aiExplanation.trace.length > 0 && (
+              <div className="border-t border-zinc-100 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowTrace((v) => !v)}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-600 hover:text-zinc-900"
+                >
+                  <GitBranch className="w-3.5 h-3.5 text-indigo-600" />
+                  Raciocínio do LangGraph ({aiExplanation.trace.length} nós)
+                  {showTrace ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                </button>
+                {showTrace && (
+                  <div className="mt-2 space-y-1.5 bg-zinc-50 rounded-xl p-3 border border-zinc-200/70">
+                    {aiExplanation.trace.map((step, idx) => (
+                      <div key={`${step.node}-${idx}`} className="text-xs flex items-start justify-between gap-2">
+                        <div>
+                          <span className="font-mono font-semibold text-indigo-700">{step.node}</span>{' '}
+                          <span className="text-zinc-600">— {step.summary}</span>
+                        </div>
+                        <span className="font-mono text-[10.5px] text-zinc-400 shrink-0">
+                          {step.durationMs}ms
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
 
             <div className="text-[11px] text-zinc-400">
               Origem complementar: <span className="font-mono">{aiExplanation.provider}</span>

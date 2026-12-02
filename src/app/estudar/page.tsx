@@ -19,10 +19,11 @@ import { QuestionNotesPanel } from '@/components/QuestionNotesPanel';
 import { QuestionTutorPanel } from '@/components/QuestionTutorPanel';
 import { GameEffectsOverlay, type FloatingFeedback } from '@/components/GameEffectsOverlay';
 import { ProfessorCompanion, type ProfessorMood } from '@/components/ProfessorCompanion';
+import { useTrack } from '@/components/TrackContext';
 import { playSound } from '@/lib/sounds';
 import { cn, formatShortDateBR } from '@/lib/utils';
 import type {
-  AIExplanationRecord,
+  AIExplanationWithTrace,
   DifficultyRating,
   NoteRecord,
   QuestionWithProgress,
@@ -39,6 +40,7 @@ const DIFFICULTY_LABELS: Array<{ value: DifficultyRating; label: string }> = [
 ];
 
 function StudyWorkspace() {
+  const { activeTrackId, activeTrack } = useTrack();
   const searchParams = useSearchParams();
   const initialCodigo = searchParams.get('codigo');
   const filterParam = searchParams.get('filter'); // unanswered | favorites | error_review | spaced
@@ -59,7 +61,7 @@ function StudyWorkspace() {
   const [submitting, setSubmitting] = useState(false);
 
   const [notes, setNotes] = useState<NoteRecord[]>([]);
-  const [aiExplanation, setAiExplanation] = useState<AIExplanationRecord | null>(null);
+  const [aiExplanation, setAiExplanation] = useState<AIExplanationWithTrace | null>(null);
   const [savingDifficulty, setSavingDifficulty] = useState(false);
 
   // Estado de Quiz Game da sessão atual (derivado 100% das respostas reais desta sessão)
@@ -77,6 +79,9 @@ function StudyWorkspace() {
     setLoading(true);
     try {
       const qs = new URLSearchParams();
+      if (activeTrackId && activeTrackId !== 'all' && !initialCodigo) {
+        qs.set('trackId', activeTrackId);
+      }
       if (filterParam === 'unanswered') qs.set('status', 'unanswered');
       if (filterParam === 'error_review') qs.set('status', 'error_review');
       if (filterParam === 'favorites') qs.set('favorites', 'true');
@@ -110,7 +115,7 @@ function StudyWorkspace() {
     } finally {
       setLoading(false);
     }
-  }, [filterParam, initialCodigo, topicParam]);
+  }, [activeTrackId, filterParam, initialCodigo, topicParam]);
 
   useEffect(() => {
     void loadQuestions();
@@ -123,7 +128,7 @@ function StudyWorkspace() {
     if (res.ok) {
       const detail = (await res.json()) as {
         notes: NoteRecord[];
-        aiExplanation: AIExplanationRecord | null;
+        aiExplanation: AIExplanationWithTrace | null;
       };
       setNotes(detail.notes ?? []);
       setAiExplanation(detail.aiExplanation ?? null);
@@ -419,6 +424,11 @@ function StudyWorkspace() {
       <ProfessorCompanion
         mood={professorState.mood}
         badge={professorState.badge}
+        speakerName={
+          activeTrack && activeTrack.id !== 'ireb-cpre-fl'
+            ? `Mentor ${activeTrack.title}`
+            : 'Prof. IREB'
+        }
         message={professorState.message}
         questionCodigo={currentQuestion.codigo}
         alreadySubmitted={submitted}
@@ -657,6 +667,7 @@ function StudyWorkspace() {
       {showAnswerNow && (
         <QuestionTutorPanel
           questionCodigo={currentQuestion.codigo}
+          trackId={currentQuestion.trackId ?? activeTrackId}
           originalExplanation={currentQuestion.explicacao}
           aiExplanation={aiExplanation}
           onAiExplanationLoaded={setAiExplanation}

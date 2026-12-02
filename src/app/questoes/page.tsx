@@ -10,10 +10,12 @@ import {
   StickyNote,
   XCircle,
 } from 'lucide-react';
+import { useTrack } from '@/components/TrackContext';
 import { cn } from '@/lib/utils';
 import type { QuestionWithProgress, Topic } from '@/types/domain';
 
 export default function QuestoesPage() {
+  const { activeTrackId, activeTrack } = useTrack();
   const [questions, setQuestions] = useState<QuestionWithProgress[]>([]);
   const [topics, setTopics] = useState<Topic[]>([]);
   const [loading, setLoading] = useState(true);
@@ -31,6 +33,7 @@ export default function QuestoesPage() {
     setLoading(true);
     try {
       const qs = new URLSearchParams();
+      if (activeTrackId && activeTrackId !== 'all') qs.set('trackId', activeTrackId);
       if (search.trim()) qs.set('search', search.trim());
       if (tipo !== 'all') qs.set('tipo', tipo);
       if (status !== 'all') qs.set('status', status);
@@ -48,7 +51,7 @@ export default function QuestoesPage() {
     } finally {
       setLoading(false);
     }
-  }, [favoritesOnly, search, status, tipo, topicId, withImageOnly]);
+  }, [activeTrackId, favoritesOnly, search, status, tipo, topicId, withImageOnly]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -81,11 +84,9 @@ export default function QuestoesPage() {
             Banco de Questões
           </h1>
           <p className="text-sm text-zinc-500 mt-1">
-            Pesquise por enunciado, código, número, alternativas ou explicação nas 45 questões de{' '}
-            <code className="font-mono text-xs bg-zinc-100 px-1.5 py-0.5 rounded">
-              questoes.json
-            </code>
-            .
+            {activeTrack
+              ? `Pesquise por enunciado, código, alternativas ou explicação na trilha ${activeTrack.title}.`
+              : 'Pesquise em todas as trilhas e questões cadastradas no Cortex Studio.'}
           </p>
         </div>
         <div className="text-xs font-medium text-zinc-500">

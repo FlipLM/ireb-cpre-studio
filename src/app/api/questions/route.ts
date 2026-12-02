@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { cloudListQuestionsWithProgress, getStaticTopics } from '@/lib/cloud-store';
+import {
+  cloudListQuestionsWithProgress,
+  cloudListTopicsForTrack,
+} from '@/lib/cloud-store';
 import { getAuthenticatedSupabase } from '@/lib/supabase/server';
 import type { QuestionType } from '@/types/domain';
 
@@ -12,6 +15,7 @@ export async function GET(request: NextRequest) {
     if (!user) return NextResponse.json({ error: 'Não autenticado.' }, { status: 401 });
 
     const { searchParams } = new URL(request.url);
+    const trackId = searchParams.get('trackId') ?? undefined;
     const search = searchParams.get('search') ?? undefined;
     const tipoParam = searchParams.get('tipo') ?? 'all';
     const statusParam = searchParams.get('status') ?? 'all';
@@ -19,24 +23,26 @@ export async function GET(request: NextRequest) {
     const withImageOnly = searchParams.get('withImage') === 'true';
     const topicId = searchParams.get('topicId') ?? 'all';
 
-    const questions = await cloudListQuestionsWithProgress(supabase, {
-      search,
-      tipo: (tipoParam === 'unica' || tipoParam === 'multipla' ? tipoParam : 'all') as
-        | QuestionType
-        | 'all',
-      status: statusParam as
-        | 'all'
-        | 'answered'
-        | 'unanswered'
-        | 'correct'
-        | 'incorrect'
-        | 'error_review',
-      favoritesOnly,
-      withImageOnly,
-      topicId,
-    });
-
-    const topics = getStaticTopics();
+    const [questions, topics] = await Promise.all([
+      cloudListQuestionsWithProgress(supabase, {
+        trackId,
+        search,
+        tipo: (tipoParam === 'unica' || tipoParam === 'multipla' ? tipoParam : 'all') as
+          | QuestionType
+          | 'all',
+        status: statusParam as
+          | 'all'
+          | 'answered'
+          | 'unanswered'
+          | 'correct'
+          | 'incorrect'
+          | 'error_review',
+        favoritesOnly,
+        withImageOnly,
+        topicId,
+      }),
+      cloudListTopicsForTrack(supabase, trackId),
+    ]);
 
     return NextResponse.json({ questions, topics, total: questions.length });
   } catch (error) {

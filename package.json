@@ -11,6 +11,10 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@langchain/core": "^1.5.1",
+    "@langchain/google-genai": "^2.3.8",
+    "@langchain/langgraph": "^1.7.6",
+    "@langchain/openai": "^1.8.6",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.119.2",
     "clsx": "^2.1.1",
@@ -20,6 +24,7 @@
     "react-dom": "^19.1.0",
     "recharts": "^2.15.3",
     "tailwind-merge": "^3.3.0",
+    "unpdf": "^2.2.3",
     "zod": "^3.25.0"
   },
   "devDependencies": {

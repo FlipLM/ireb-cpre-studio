@@ -167,7 +167,7 @@ export default function DashboardPage() {
             className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-violet-200 bg-violet-50/70 text-violet-800 text-sm font-medium hover:bg-violet-100 transition-colors"
           >
             <Brain className="w-4 h-4" />
-            Obsidian
+            Segundo Cérebro
           </Link>
           <Link
             href="/gerador"

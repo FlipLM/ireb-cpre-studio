@@ -580,44 +580,48 @@ export default function ConfiguracoesPage() {
         </div>
       </section>
 
-      {/* Segundo Cérebro Obsidian & LangChain */}
+      {/* Segundo Cérebro & LangGraph */}
       {data.vaultStatus && (
         <section className="bg-white rounded-2xl border border-violet-200/80 p-5 sm:p-6 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-base font-semibold text-zinc-950">
-                Segundo Cérebro (Obsidian Vault) &amp; LangGraph
+                {data.vaultStatus.available
+                  ? 'Segundo Cérebro (Obsidian Vault) & LangGraph'
+                  : 'Segundo Cérebro (Supabase) & LangGraph'}
               </h2>
-              <p className="text-xs text-zinc-500 mt-0.5 font-mono">{data.vaultStatus.path}</p>
+              {data.vaultStatus.available && data.vaultStatus.path ? (
+                <p className="text-xs text-zinc-500 mt-0.5 font-mono">{data.vaultStatus.path}</p>
+              ) : (
+                <p className="text-xs text-zinc-500 mt-0.5">
+                  Notas, wikilinks e busca vetorial armazenados exclusivamente no Supabase.
+                </p>
+              )}
             </div>
-            <span
-              className={`text-xs font-semibold px-2.5 py-1 rounded-full ${
-                data.vaultStatus.available
-                  ? 'bg-emerald-50 text-emerald-700'
-                  : 'bg-amber-50 text-amber-800'
-              }`}
-            >
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">
               {data.vaultStatus.available
                 ? `Conectado (${data.vaultStatus.noteCount} notas .md)`
-                : 'Modo Nuvem'}
+                : 'Conectado ao Supabase'}
             </span>
           </div>
           <div className="text-xs text-zinc-600">
             Provedores LangChain configurados:{' '}
             <strong className="text-zinc-900">{data.bankSummary.geminiModel ?? 'Nenhum'}</strong>
           </div>
-          <div>
-            <button
-              type="button"
-              onClick={async () => {
-                const res = await fetch('/api/brain/sync', { method: 'POST' });
-                if (res.ok) await loadSettings();
-              }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold"
-            >
-              Sincronizar Obsidian agora
-            </button>
-          </div>
+          {data.vaultStatus.available && (
+            <div>
+              <button
+                type="button"
+                onClick={async () => {
+                  const res = await fetch('/api/brain/sync', { method: 'POST' });
+                  if (res.ok) await loadSettings();
+                }}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold"
+              >
+                Sincronizar Obsidian agora
+              </button>
+            </div>
+          )}
         </section>
       )}
 

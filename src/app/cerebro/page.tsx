@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Brain,
   CheckCircle2,
+  Database,
   Eye,
   FileText,
   GitBranch,
@@ -158,7 +159,7 @@ function KnowledgeGraphView({
     return (
       <div className="h-96 flex flex-col items-center justify-center text-center text-zinc-500 text-sm p-6">
         <Network className="w-10 h-10 text-zinc-300 mb-2" />
-        Nenhuma nota indexada ainda. Clique em <strong>Sincronizar Obsidian</strong> ou crie sua primeira nota!
+        Nenhuma nota indexada ainda. Crie sua primeira nota ou use <strong>Destilar com LangGraph</strong>!
       </div>
     );
   }
@@ -469,6 +470,8 @@ export default function CerebroPage() {
     }
   };
 
+  const isLocalVault = Boolean(vaultStatus?.available);
+
   return (
     <div className="space-y-5">
       {/* Header */}
@@ -476,31 +479,30 @@ export default function CerebroPage() {
         <div>
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-violet-50 text-violet-700 text-xs font-semibold mb-2">
             <Brain className="w-3.5 h-3.5" />
-            Segundo Cérebro • Obsidian + Supabase
+            {isLocalVault ? 'Segundo Cérebro • Obsidian + Supabase' : 'Segundo Cérebro • Supabase'}
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950">
-            Obsidian Hub {activeTrack ? `— ${activeTrack.title}` : ''}
+            {isLocalVault ? 'Obsidian Hub' : 'Segundo Cérebro'}
+            {activeTrack ? ` — ${activeTrack.title}` : ''}
           </h1>
-          <p className="text-xs sm:text-sm text-zinc-600 mt-1 flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 font-mono text-xs bg-zinc-100 px-2 py-0.5 rounded">
-              <HardDrive className="w-3.5 h-3.5 text-zinc-500" />
-              {vaultStatus?.path ?? 'C:\\Users\\filip\\Documents\\Segundo-Cerebro'}
-            </span>
-            {vaultStatus && (
-              <span
-                className={cn(
-                  'text-[11px] font-semibold px-2 py-0.5 rounded-full',
-                  vaultStatus.available
-                    ? 'bg-emerald-50 text-emerald-700'
-                    : 'bg-amber-50 text-amber-800'
-                )}
-              >
-                {vaultStatus.available
-                  ? `Vault local conectado (${vaultStatus.noteCount} .md)`
-                  : 'Modo Nuvem'}
+          <div className="text-xs sm:text-sm text-zinc-600 mt-1 flex flex-wrap items-center gap-2">
+            {isLocalVault && vaultStatus?.path ? (
+              <>
+                <span className="inline-flex items-center gap-1 font-mono text-xs bg-zinc-100 px-2 py-0.5 rounded">
+                  <HardDrive className="w-3.5 h-3.5 text-zinc-500" />
+                  {vaultStatus.path}
+                </span>
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">
+                  Vault local conectado ({vaultStatus.noteCount} .md)
+                </span>
+              </>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                <Database className="w-3 h-3" />
+                Base na Nuvem • Supabase ({documents.length} notas)
               </span>
             )}
-          </p>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -512,15 +514,27 @@ export default function CerebroPage() {
             <Plus className="w-4 h-4" />
             Nova Nota
           </button>
-          <button
-            type="button"
-            disabled={syncing}
-            onClick={handleSync}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold disabled:opacity-50"
-          >
-            <RefreshCw className={cn('w-3.5 h-3.5', syncing && 'animate-spin')} />
-            {syncing ? 'Sincronizando...' : 'Sincronizar Obsidian'}
-          </button>
+          {isLocalVault ? (
+            <button
+              type="button"
+              disabled={syncing}
+              onClick={handleSync}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold disabled:opacity-50"
+            >
+              <RefreshCw className={cn('w-3.5 h-3.5', syncing && 'animate-spin')} />
+              {syncing ? 'Sincronizando...' : 'Sincronizar Obsidian'}
+            </button>
+          ) : (
+            <button
+              type="button"
+              disabled={loading}
+              onClick={() => void loadVaultAndDocs()}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold disabled:opacity-50"
+            >
+              <RefreshCw className={cn('w-3.5 h-3.5', loading && 'animate-spin')} />
+              {loading ? 'Atualizando...' : 'Atualizar'}
+            </button>
+          )}
         </div>
       </div>
 
@@ -537,7 +551,11 @@ export default function CerebroPage() {
           onSubmit={handleCreateManualNote}
           className="bg-white rounded-2xl border border-violet-200 p-5 space-y-3"
         >
-          <div className="text-sm font-bold text-zinc-900">Criar Nota Direto no Obsidian + Supabase</div>
+          <div className="text-sm font-bold text-zinc-900">
+            {isLocalVault
+              ? 'Criar Nota Direto no Obsidian + Supabase'
+              : 'Criar Nota no Segundo Cérebro (Supabase)'}
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <input
               required
@@ -627,7 +645,15 @@ export default function CerebroPage() {
             ) : documents.length === 0 ? (
               <div className="text-xs text-zinc-500 p-4 text-center space-y-2">
                 <p>Nenhuma nota indexada no Supabase para esta trilha.</p>
-                <p>Clique em <strong>Sincronizar Obsidian</strong> acima para importar as notas do seu disco.</p>
+                {isLocalVault ? (
+                  <p>
+                    Clique em <strong>Sincronizar Obsidian</strong> acima para importar as notas do seu disco.
+                  </p>
+                ) : (
+                  <p>
+                    Crie uma nova nota acima ou use <strong>Destilar com LangGraph</strong> para popular o Segundo Cérebro.
+                  </p>
+                )}
               </div>
             ) : (
               documents.map((doc) => {
@@ -716,7 +742,7 @@ export default function CerebroPage() {
                 )}
               >
                 <Network className="w-3.5 h-3.5" />
-                Grafo Obsidian
+                {isLocalVault ? 'Grafo Obsidian' : 'Grafo do Conhecimento'}
               </button>
               <button
                 type="button"
@@ -760,7 +786,8 @@ export default function CerebroPage() {
                 <div className="rounded-xl bg-violet-50/70 border border-violet-200 p-3.5 text-xs text-violet-900">
                   <strong>Pipeline LangGraph (`obsidian_distiller_graph`):</strong>{' '}
                   descobre títulos existentes na trilha → sintetiza nota atômica estruturada com{' '}
-                  <code>[[wikilinks]]</code> → grava no Vault local e no Supabase.
+                  <code>[[wikilinks]]</code> →{' '}
+                  {isLocalVault ? 'grava no Vault local e no Supabase.' : 'salva diretamente no Supabase.'}
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -801,7 +828,7 @@ export default function CerebroPage() {
                     rows={9}
                     value={distillRaw}
                     onChange={(e) => setDistillRaw(e.target.value)}
-                    placeholder="Cole aqui o material de estudo que o LangGraph deve transformar em nota atômica conectada no seu Obsidian..."
+                    placeholder="Cole aqui o material de estudo que o LangGraph deve transformar em nota atômica conectada no seu Segundo Cérebro..."
                     className="w-full rounded-xl border border-zinc-300 px-3 py-2 text-sm"
                   />
                 </div>
@@ -813,7 +840,11 @@ export default function CerebroPage() {
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold disabled:opacity-50"
                   >
                     <Sparkles className={cn('w-4 h-4', distilling && 'animate-spin')} />
-                    {distilling ? 'Destilando com LangGraph...' : 'Destilar e Salvar no Obsidian'}
+                    {distilling
+                      ? 'Destilando com LangGraph...'
+                      : isLocalVault
+                        ? 'Destilar e Salvar no Obsidian'
+                        : 'Destilar e Salvar no Segundo Cérebro'}
                   </button>
                 </div>
 
@@ -843,8 +874,16 @@ export default function CerebroPage() {
             ) : !selectedDoc ? (
               <div className="h-80 flex flex-col items-center justify-center text-center text-zinc-500 text-sm">
                 <FileText className="w-10 h-10 text-zinc-300 mb-2" />
-                Selecione uma nota ao lado, clique em <strong>Sincronizar Obsidian</strong> ou use{' '}
-                <strong>Destilar com LangGraph</strong>.
+                {isLocalVault ? (
+                  <span>
+                    Selecione uma nota ao lado, clique em <strong>Sincronizar Obsidian</strong> ou use{' '}
+                    <strong>Destilar com LangGraph</strong>.
+                  </span>
+                ) : (
+                  <span>
+                    Selecione uma nota ao lado ou use <strong>Destilar com LangGraph</strong>.
+                  </span>
+                )}
               </div>
             ) : viewMode === 'edit' ? (
               <div className="space-y-3">
@@ -870,7 +909,11 @@ export default function CerebroPage() {
                     className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold"
                   >
                     <Save className="w-3.5 h-3.5" />
-                    {savingDoc ? 'Salvando...' : 'Salvar (Obsidian + Nuvem)'}
+                    {savingDoc
+                      ? 'Salvando...'
+                      : isLocalVault
+                        ? 'Salvar (Obsidian + Nuvem)'
+                        : 'Salvar no Supabase'}
                   </button>
                 </div>
               </div>

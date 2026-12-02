@@ -60,15 +60,19 @@ export function resolveSafeVaultPath(relativePath: string, vaultRoot = getObsidi
 }
 
 export function isLocalVaultAvailable(): VaultStatus {
-  const vaultPath = getObsidianVaultPath();
-  if (process.env.VERCEL === '1') {
+  const configuredPath = (process.env.OBSIDIAN_VAULT_PATH || '').trim();
+  const isCloudRuntime =
+    process.env.VERCEL === '1' ||
+    (process.env.NODE_ENV === 'production' && !configuredPath);
+  if (isCloudRuntime) {
     return {
       available: false,
-      path: vaultPath,
+      path: '',
       mode: 'cloud-only',
       noteCount: 0,
     };
   }
+  const vaultPath = getObsidianVaultPath();
   try {
     if (!fs.existsSync(vaultPath)) {
       fs.mkdirSync(vaultPath, { recursive: true });
@@ -84,7 +88,7 @@ export function isLocalVaultAvailable(): VaultStatus {
   } catch (err) {
     return {
       available: false,
-      path: vaultPath,
+      path: '',
       mode: 'cloud-only',
       noteCount: 0,
       error: err instanceof Error ? err.message : 'Vault indisponível',
@@ -602,20 +606,21 @@ export async function syncVaultBidirectional(
   const warnings: string[] = [];
 
   if (!vaultStatus.available) {
+    const { count } = await supabase
+      .from('knowledge_documents')
+      .select('id', { count: 'exact', head: true })
+      .eq('user_id', userId);
+
     return {
       mode: 'cloud-only',
-      vaultPath: vaultStatus.path,
+      vaultPath: '',
       importedFromObsidian: 0,
       updatedFromObsidian: 0,
       exportedToObsidian: 0,
       skippedUnchanged: 0,
-      totalIndexed: 0,
+      totalIndexed: count ?? 0,
       syncedTracks: [],
-      warnings: [
-        vaultStatus.error
-          ? `Vault local indisponível (${vaultStatus.error}). Operando em modo nuvem.`
-          : 'Operando em modo nuvem (sem acesso ao disco local).',
-      ],
+      warnings: ['Segundo Cérebro operando exclusivamente via Supabase.'],
     };
   }
 

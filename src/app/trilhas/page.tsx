@@ -866,7 +866,7 @@ export default function TrilhasPage() {
                       <strong className="font-mono text-zinc-900">{queueJob.totalChunks}</strong>
                     </div>
                     <div className="rounded-lg bg-white border border-indigo-100 px-2.5 py-1.5">
-                      <span className="text-zinc-500 block">Notas Obsidian</span>
+                      <span className="text-zinc-500 block">Notas no Cérebro</span>
                       <strong className="font-mono text-zinc-900">{queueJob.notesCreated}</strong>
                     </div>
                     <div className="rounded-lg bg-white border border-indigo-100 px-2.5 py-1.5">

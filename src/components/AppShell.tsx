@@ -362,7 +362,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           <div className="rounded-lg bg-zinc-50 border border-zinc-200/70 px-3 py-2.5">
             <div className="text-[11px] font-medium text-zinc-500 uppercase tracking-wider">
-              Nuvem + Obsidian
+              Conta &amp; Nuvem (Supabase)
             </div>
             <div className="text-xs font-medium text-zinc-800 mt-0.5 truncate">
               {userEmail ?? 'Sincronização pronta'}

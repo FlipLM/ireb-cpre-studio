@@ -78,7 +78,7 @@ export function QuestionTutorPanel({
         error?: string;
       };
       if (!res.ok || !data.result) {
-        throw new Error(data.error || 'Falha ao salvar nota no Obsidian.');
+        throw new Error(data.error || 'Falha ao salvar nota no Segundo Cérebro.');
       }
       setDistilledMsg(
         `Nota "${data.result.title}" salva em ${data.result.relativePath}${
@@ -129,7 +129,7 @@ export function QuestionTutorPanel({
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-violet-200 bg-violet-50/70 text-violet-700 hover:bg-violet-100/80 disabled:opacity-50 transition-colors"
             >
               <Brain className={`w-3.5 h-3.5 ${distilling ? 'animate-pulse' : ''}`} />
-              {distilling ? 'Destilando...' : 'Salvar erro no Obsidian'}
+              {distilling ? 'Destilando...' : 'Salvar erro no Segundo Cérebro'}
             </button>
 
             <button

@@ -143,6 +143,7 @@ describe('Cortex Studio — Obsidian Markdown & LangGraph Workflows', () => {
       'retrieve_second_brain',
       'draft_explanation',
       'audit_fidelity',
+      'compose_a2ui_surface',
     ]);
   });
 

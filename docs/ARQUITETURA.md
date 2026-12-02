@@ -43,7 +43,7 @@ A trilha original **IREB CPRE-FL** (45 questões em `data/source/questoes.json`,
 - `src/lib/ai/langchain/retriever.ts` — `SecondBrainRetriever` (estende `BaseRetriever`) com RAG Pro v2: deduplicação de corpus, remoção de frontmatter YAML, BM25 com IDF e stemming em português, expansão corrigida de grafo `[[wikilinks]]`, busca híbrida nativa SQL (`match_knowledge_chunks_hybrid` — `pgvector` HNSW + `ts_rank_cd`) e 6 estratégias (`lexical_fts`, `semantic_vector`, `hybrid_rrf`, `hyde_hybrid`, `hybrid_wikilink_graph`, `hybrid_rerank_pro` com Two-Stage Precision Reranker).
 - `src/lib/ai/queue/ingestion-queue.ts` — fila persistente em Postgres para ingestão de apostilas grandes capítulo a capítulo (`enqueueTrackIngestionJob`, `processNextIngestionQueueStep`) + *Contextual Retrieval* e `reindexTrackChunks`.
 - `src/lib/ai/graphs/`:
-  1. `tutor-graph.ts` (`tutor_graph`): `diagnose_question → retrieve_second_brain → draft_explanation → audit_fidelity` (loop condicional de Reflection até 2 ciclos; respeita `activeRagConfig`).
+  1. `tutor-graph.ts` (`tutor_graph`): `diagnose_question → retrieve_second_brain → draft_explanation → audit_fidelity → compose_a2ui_surface` (loop condicional de Reflection até 2 ciclos; respeita `activeRagConfig` e gera superfície declarativa A2UI v1.0).
   2. `professor-graph.ts` (`professor_graph`): `classify_intent → retrieve_second_brain → compose_reply → anti_leak_guard` (com `MemorySaver` e guardrail anti-vazamento de gabarito; respeita `activeRagConfig`).
   3. `question-generator-graph.ts` (`question_generator_graph`): `load_context → extract_blueprint → generate_questions → review_questions` (loop de revisão de coerência; protegido por gate obrigatório exigindo base destrinchada na trilha; respeita `activeRagConfig`).
   4. `obsidian-distiller-graph.ts` (`obsidian_distiller_graph`): `discover_wikilinks → synthesize_note → persist_and_sync`.
@@ -92,6 +92,11 @@ A trilha original **IREB CPRE-FL** (45 questões em `data/source/questoes.json`,
 - Novas tabelas `public.rag_source_registry` e `public.rag_source_reviews` (protegidas por RLS `auth.uid() = user_id`), populadas com todas as **96 fontes** do catálogo.
 - Nova RPC `public.match_knowledge_chunks_scoped(...)` que combina busca híbrida PT + EN e impõe `rag_ingest = true` e `retrieval_scope = ANY(p_allowed_scopes)`.
 - Módulos de aplicação: `src/lib/ai/langchain/bilingual-lexicon.ts` (expansão PT↔EN via `lexico_busca_pt_en.json` de 71 termos), `src/lib/ai/langchain/cpre-package-loader.ts`, filtro estrito + reranking cross-lingual em `src/lib/ai/langchain/retriever.ts` e instruções anti-prompt-injection e distinção oficial-vs-complemento em `tutor-graph.ts` e `professor-graph.ts`.
+
+### Interface Generativa A2UI v1.0 no Tutor (`cortex.study.v1`)
+- **Protocolo e Catálogo (`src/lib/a2ui/catalog.ts`)**: valida mensagens `createSurface`, `updateDataModel`, `updateComponents` e `deleteSurface` com `@catalogId: "cortex.study.v1"`, ponteiros `@path:/...`, chamadas tipadas `@call` (`save_to_second_brain`, `regenerate_tutor`) e proteção Zod contra componentes não autorizados ou injeção de `<script>`.
+- **Compositor e Grafo (`src/lib/a2ui/tutor-surface-builder.ts` + nó `compose_a2ui_surface` em `tutor-graph.ts`)**: gera comparativo **Base Oficial vs. Complemento Acadêmico**, **Matriz de Alternativas**, **Mini-quiz interativo** de fixação, cards de memorização e **ActionBar** pré-preenchida com `#tags` e `[[wikilinks]]`.
+- **Persistência e Renderer (`supabase/migrations/20261202_a2ui_tutor_surfaces.sql`, `src/components/a2ui/A2UISurfaceRenderer.tsx`, `QuestionTutorPanel.tsx`)**: armazena `a2ui_messages` (`jsonb`) em `public.user_ai_explanations` (com síntese retroativa automática em `cloudGetQuestionDetail`) e renderiza nativamente em React/Tailwind com alternância para **Texto clássico** e inspetor JSON.
 
 ## 7. Execução e Verificação
 

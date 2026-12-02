@@ -7,11 +7,16 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
+  FileText,
   GitBranch,
+  Layers,
   Lightbulb,
   RefreshCw,
   Sparkles,
 } from 'lucide-react';
+import { A2UISurfaceRenderer } from '@/components/a2ui/A2UISurfaceRenderer';
+import type { A2UIActionCall } from '@/lib/a2ui/catalog';
+import { cn } from '@/lib/utils';
 import type { AIExplanationWithTrace } from '@/types/domain';
 
 interface QuestionTutorPanelProps {
@@ -32,6 +37,8 @@ export function QuestionTutorPanel({
   const [loading, setLoading] = useState(false);
   const [distilling, setDistilling] = useState(false);
   const [distilledMsg, setDistilledMsg] = useState<string | null>(null);
+  const [actionPendingId, setActionPendingId] = useState<string | null>(null);
+  const [renderMode, setRenderMode] = useState<'a2ui' | 'classic'>('a2ui');
   const [showTrace, setShowTrace] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -91,6 +98,53 @@ export function QuestionTutorPanel({
       setDistilling(false);
     }
   };
+
+  const handleA2UIAction = async (action: A2UIActionCall, actionId?: string) => {
+    setError(null);
+    setActionPendingId(actionId ?? action['@call']);
+    try {
+      if (action['@call'] === 'regenerate_tutor') {
+        await handleGenerate(true);
+        return;
+      }
+
+      if (action['@call'] === 'save_to_second_brain') {
+        const { trackId: actionTrackId, title, docType, tags, wikilinks, bodyMarkdown } =
+          action.params;
+        const res = await fetch('/api/brain/documents', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            trackId: actionTrackId || trackId || 'ireb-cpre-fl',
+            title,
+            docType,
+            tags,
+            wikilinks,
+            bodyMarkdown,
+          }),
+        });
+        const data = (await res.json()) as {
+          document?: { title: string; relativePath: string };
+          error?: string;
+        };
+        if (!res.ok || !data.document) {
+          throw new Error(data.error || 'Falha ao salvar nota no Segundo Cérebro.');
+        }
+        setDistilledMsg(
+          `Nota "${data.document.title}" salva no Segundo Cérebro (Supabase) com ${tags.length} tags e ${wikilinks.length} wikilinks.`
+        );
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Erro ao executar ação A2UI.');
+    } finally {
+      setActionPendingId(null);
+    }
+  };
+
+  const hasA2UISurface = Boolean(
+    aiExplanation?.a2uiMessages && aiExplanation.a2uiMessages.length > 0
+  );
+  const showA2UIMode = hasA2UISurface && renderMode === 'a2ui';
 
   return (
     <div className="space-y-4">
@@ -163,57 +217,105 @@ export function QuestionTutorPanel({
 
         {aiExplanation && (
           <div className="mt-4 space-y-4 pt-4 border-t border-zinc-100 text-sm text-zinc-800">
-            {aiExplanation.diagnosis && (
-              <div className="text-xs font-medium text-indigo-800 bg-indigo-50/60 border border-indigo-100 rounded-lg px-3 py-2">
-                {aiExplanation.diagnosis}
+            {hasA2UISurface && (
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[11px] font-medium text-zinc-500">
+                  Modo de visualização da explicação:
+                </span>
+                <div className="inline-flex items-center rounded-lg border border-zinc-200 bg-zinc-50 p-0.5">
+                  <button
+                    type="button"
+                    onClick={() => setRenderMode('a2ui')}
+                    className={cn(
+                      'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold transition-colors',
+                      renderMode === 'a2ui'
+                        ? 'bg-white text-indigo-700 shadow-2xs border border-indigo-200/80'
+                        : 'text-zinc-600 hover:text-zinc-900'
+                    )}
+                  >
+                    <Layers className="w-3.5 h-3.5" />
+                    Interface A2UI
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setRenderMode('classic')}
+                    className={cn(
+                      'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold transition-colors',
+                      renderMode === 'classic'
+                        ? 'bg-white text-zinc-900 shadow-2xs border border-zinc-200'
+                        : 'text-zinc-600 hover:text-zinc-900'
+                    )}
+                  >
+                    <FileText className="w-3.5 h-3.5" />
+                    Texto clássico
+                  </button>
+                </div>
               </div>
             )}
 
-            <div>
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-indigo-700 mb-1.5">
-                Entenda o conceito
-              </h4>
-              <p className="leading-relaxed whitespace-pre-line">{aiExplanation.conceptSummary}</p>
-            </div>
+            {showA2UIMode && aiExplanation.a2uiMessages ? (
+              <A2UISurfaceRenderer
+                messages={aiExplanation.a2uiMessages}
+                diagnosis={aiExplanation.diagnosis}
+                onAction={handleA2UIAction}
+                actionPendingId={actionPendingId}
+                savedNoteConfirm={distilledMsg}
+              />
+            ) : (
+              <>
+                {aiExplanation.diagnosis && (
+                  <div className="text-xs font-medium text-indigo-800 bg-indigo-50/60 border border-indigo-100 rounded-lg px-3 py-2">
+                    {aiExplanation.diagnosis}
+                  </div>
+                )}
 
-            <div>
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-600 mb-1.5">
-                Por que as outras alternativas estão incorretas?
-              </h4>
-              <p className="leading-relaxed whitespace-pre-line text-zinc-700">
-                {aiExplanation.distractorsAnalysis}
-              </p>
-            </div>
-
-            <div className="rounded-xl bg-amber-50/70 border border-amber-200/80 p-3.5 flex items-start gap-2.5">
-              <Lightbulb className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-              <div>
-                <div className="text-xs font-semibold text-amber-900 mb-0.5">
-                  Dica para memorizar
+                <div>
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-indigo-700 mb-1.5">
+                    Entenda o conceito
+                  </h4>
+                  <p className="leading-relaxed whitespace-pre-line">{aiExplanation.conceptSummary}</p>
                 </div>
-                <p className="text-xs leading-relaxed text-amber-900/90">
-                  {aiExplanation.memoryTip}
-                </p>
-              </div>
-            </div>
 
-            <div className="text-xs text-zinc-600 bg-zinc-50 rounded-xl border border-zinc-200/70 p-3.5">
-              <strong className="text-zinc-800">Aplicação prática:</strong>{' '}
-              {aiExplanation.practicalExample}
-            </div>
+                <div>
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-600 mb-1.5">
+                    Por que as outras alternativas estão incorretas?
+                  </h4>
+                  <p className="leading-relaxed whitespace-pre-line text-zinc-700">
+                    {aiExplanation.distractorsAnalysis}
+                  </p>
+                </div>
 
-            {aiExplanation.sources && aiExplanation.sources.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                <span className="text-[11px] font-medium text-zinc-500">Fontes RAG:</span>
-                {aiExplanation.sources.map((src, i) => (
-                  <span
-                    key={`${src.title}-${i}`}
-                    className="text-[11px] px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-700 border border-zinc-200/80"
-                  >
-                    {src.title} [{src.docType}]
-                  </span>
-                ))}
-              </div>
+                <div className="rounded-xl bg-amber-50/70 border border-amber-200/80 p-3.5 flex items-start gap-2.5">
+                  <Lightbulb className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                  <div>
+                    <div className="text-xs font-semibold text-amber-900 mb-0.5">
+                      Dica para memorizar
+                    </div>
+                    <p className="text-xs leading-relaxed text-amber-900/90">
+                      {aiExplanation.memoryTip}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="text-xs text-zinc-600 bg-zinc-50 rounded-xl border border-zinc-200/70 p-3.5">
+                  <strong className="text-zinc-800">Aplicação prática:</strong>{' '}
+                  {aiExplanation.practicalExample}
+                </div>
+
+                {aiExplanation.sources && aiExplanation.sources.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                    <span className="text-[11px] font-medium text-zinc-500">Fontes RAG:</span>
+                    {aiExplanation.sources.map((src, i) => (
+                      <span
+                        key={`${src.title}-${i}`}
+                        className="text-[11px] px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-700 border border-zinc-200/80"
+                      >
+                        {src.title} [{src.docType}]
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </>
             )}
 
             {aiExplanation.trace && aiExplanation.trace.length > 0 && (

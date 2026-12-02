@@ -5,6 +5,8 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { DEFAULT_APP_SETTINGS } from '@/lib/db';
 import { computeMasteryLevel, computeNextSpacedReview, evaluateAnswer, normalizeAnswerSet } from '@/lib/evaluation';
 import { runTutorGraph } from '@/lib/ai/graphs/tutor-graph';
+import { validateA2UISurface } from '@/lib/a2ui/catalog';
+import { buildTutorA2UISurface } from '@/lib/a2ui/tutor-surface-builder';
 import { sanitizeSegmentFallback } from '@/lib/obsidian/helpers';
 import { ensureTrackVaultScaffold } from '@/lib/obsidian/vault-sync';
 import { DEFAULT_QUESTION_TOPIC_MAP, DEFAULT_TOPICS } from '@/lib/taxonomy';
@@ -803,7 +805,7 @@ export async function cloudGetQuestionDetail(supabase: SupabaseClient, codigo: s
   question: QuestionWithProgress;
   notes: NoteRecord[];
   attempts: AttemptRecord[];
-  aiExplanation: AIExplanationRecord | null;
+  aiExplanation: AIExplanationWithTrace | null;
 } | null> {
   const all = await cloudListQuestionsWithProgress(supabase);
   const question = all.find((q) => q.codigo === codigo);
@@ -850,18 +852,49 @@ export async function cloudGetQuestionDetail(supabase: SupabaseClient, codigo: s
   }));
 
   const aiRow = aiRes.data;
-  const aiExplanation: AIExplanationRecord | null = aiRow
-    ? {
-        id: Number(aiRow.id),
-        questionCodigo: String(aiRow.question_codigo),
-        provider: String(aiRow.provider),
-        conceptSummary: String(aiRow.concept_summary),
-        distractorsAnalysis: String(aiRow.distractors_analysis),
-        memoryTip: String(aiRow.memory_tip),
-        practicalExample: String(aiRow.practical_example),
-        createdAt: String(aiRow.created_at),
-      }
-    : null;
+  let aiExplanation: AIExplanationWithTrace | null = null;
+  if (aiRow) {
+    const baseRecord: AIExplanationRecord = {
+      id: Number(aiRow.id),
+      questionCodigo: String(aiRow.question_codigo),
+      provider: String(aiRow.provider),
+      conceptSummary: String(aiRow.concept_summary),
+      distractorsAnalysis: String(aiRow.distractors_analysis),
+      memoryTip: String(aiRow.memory_tip),
+      practicalExample: String(aiRow.practical_example),
+      createdAt: String(aiRow.created_at),
+    };
+    const storedCheck = validateA2UISurface(aiRow.a2ui_messages);
+    let a2uiMessages = storedCheck.valid ? storedCheck.messages : undefined;
+    if (!a2uiMessages) {
+      const track = await cloudGetTrackById(supabase, question.trackId ?? 'ireb-cpre-fl');
+      a2uiMessages = buildTutorA2UISurface({
+        question: {
+          codigo: question.codigo,
+          enunciado: question.enunciado,
+          alternativas: question.alternativas,
+          resposta_correta: question.resposta_correta,
+          explicacao: question.explicacao,
+          topicName: question.progress.topicName,
+        },
+        track: {
+          id: track.id,
+          title: track.title,
+          slug: track.slug,
+        },
+        explanation: {
+          conceptSummary: baseRecord.conceptSummary,
+          distractorsAnalysis: baseRecord.distractorsAnalysis,
+          memoryTip: baseRecord.memoryTip,
+          practicalExample: baseRecord.practicalExample,
+        },
+      });
+    }
+    aiExplanation = {
+      ...baseRecord,
+      a2uiMessages,
+    };
+  }
 
   return { question, notes, attempts, aiExplanation };
 }
@@ -2118,6 +2151,7 @@ export async function cloudGenerateComplementaryExplanation(
       distractors_analysis: payload.distractorsAnalysis,
       memory_tip: payload.memoryTip,
       practical_example: payload.practicalExample,
+      a2ui_messages: graphResult.a2uiMessages,
       created_at: now,
     })
     .select('id')
@@ -2131,6 +2165,7 @@ export async function cloudGenerateComplementaryExplanation(
     trace: graphResult.trace,
     sources: graphResult.sources,
     diagnosis: graphResult.diagnosis,
+    a2uiMessages: graphResult.a2uiMessages,
   };
 }
 

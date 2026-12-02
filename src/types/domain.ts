@@ -1,3 +1,5 @@
+import type { A2UIMessage } from '@/lib/a2ui/catalog';
+
 export type QuestionType = 'unica' | 'multipla';
 
 /**
@@ -332,8 +334,19 @@ export interface GeneratedQuestionDraft {
 
 export interface AIExplanationWithTrace extends AIExplanationRecord {
   trace?: GraphTraceStep[];
-  sources?: Array<{ title: string; docType: string; relativePath?: string }>;
+  sources?: Array<{
+    title: string;
+    docType: string;
+    relativePath?: string;
+    sourceId?: string;
+    citation?: string;
+    retrievalScope?: string;
+    isOfficial?: boolean;
+    license?: string;
+    locator?: string;
+  }>;
   diagnosis?: string;
+  a2uiMessages?: A2UIMessage[];
 }
 
 /* ==========================================================================

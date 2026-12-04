@@ -7,6 +7,7 @@ import {
   ArrowRight,
   BookOpen,
   Brain,
+  CalendarDays,
   CheckCircle2,
   ClipboardCheck,
   Clock,
@@ -162,6 +163,13 @@ export default function DashboardPage() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
+          <Link
+            href="/cronograma"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-indigo-200 bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-colors shadow-xs"
+          >
+            <CalendarDays className="w-4 h-4" />
+            Cronograma META
+          </Link>
           <Link
             href="/cerebro"
             className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-violet-200 bg-violet-50/70 text-violet-800 text-sm font-medium hover:bg-violet-100 transition-colors"

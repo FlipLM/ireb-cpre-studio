@@ -21,6 +21,7 @@ A trilha original **IREB CPRE-FL** (45 questões em `data/source/questoes.json`,
 - `public.ingestion_jobs` e `public.ingestion_job_items` — fila resiliente em Postgres para apostilas grandes, processando capítulo por capítulo sem timeout HTTP.
 - `public.rag_eval_runs` — auditoria histórica das execuções do Agente Especialista Auto-RAG, métricas das 5 estratégias, relatório executivo BI e auditoria por questão.
 - `public.agent_graph_runs` — histórico auditável de execuções dos grafos LangGraph (nós, tempos, provedor usado).
+- `public.study_plans` e `public.study_plan_items` — módulo **Cronograma & Planejamento META** multi-trilhas com visão Calendário, Kanban (estilo Trello), explicações Markdown, PDFs em `public/study-guides/`, videoaulas, referências oficiais e checklists persistidos com RLS (`supabase/migrations/20261204_study_planner_meta.sql`).
 
 ## 3. Segundo Cérebro (Obsidian Vault Bidirecional)
 
@@ -54,6 +55,7 @@ A trilha original **IREB CPRE-FL** (45 questões em `data/source/questoes.json`,
 
 ### Páginas (Frontend)
 - `/` — Visão Geral filtrada pela Trilha Ativa (`TrackContext`)
+- `/cronograma` — Cronograma & Planejamento META (Calendário mensal, Kanban arrastável estilo Trello, Semanas, Estúdio do Dia com explicações Markdown, PDFs didáticos em `public/study-guides/`, videoaulas e geração de cronogramas com IA)
 - `/estudar` — Modo Estudo com Tutor LangGraph, Mentor Socrático e botão "Salvar erro no Obsidian"
 - `/trilhas` — Gestão e criação de Trilhas (Mundos de Estudo) com templates rápidos e Fila de Ingestão por Capítulos
 - `/cerebro` — Obsidian Hub (Sync bidirecional, Editor/Preview Markdown com `[[wikilinks]]`, Grafo SVG e Destilador LangGraph)
@@ -64,6 +66,7 @@ A trilha original **IREB CPRE-FL** (45 questões em `data/source/questoes.json`,
 
 ### Novas API Routes
 - `GET / POST /api/tracks`, `GET / PATCH / DELETE /api/tracks/[id]` e `POST /api/tracks/[id]/ingest` (ingestão Knowledge-First de PDF/MD/TXT)
+- `GET / POST /api/planner`, `PATCH / DELETE /api/planner/items/[id]` e `POST /api/planner/generate` — CRUD do Cronograma META, movimentação Kanban, checklists e geração de planos via LangChain/fallback
 - `GET / POST /api/tracks/[id]/ingest-queue` e `POST /api/tracks/[id]/ingest-queue/[jobId]/step` (fila capítulo por capítulo para apostilas grandes)
 - `POST / DELETE /api/tracks/[id]/questions`
 - `GET / POST /api/brain/documents` e `GET / PATCH / DELETE /api/brain/documents/[id]`

@@ -7,6 +7,7 @@ import {
   BarChart3,
   BookOpen,
   Brain,
+  CalendarDays,
   ClipboardCheck,
   Compass,
   Database,
@@ -42,6 +43,7 @@ const NAV_SECTIONS: NavSection[] = [
     title: 'Estudo',
     items: [
       { href: '/', label: 'Visão geral', icon: LayoutDashboard },
+      { href: '/cronograma', label: 'Cronograma META', icon: CalendarDays },
       { href: '/estudar', label: 'Estudar', icon: BookOpen },
       { href: '/simulados', label: 'Simulados', icon: ClipboardCheck },
       { href: '/revisao', label: 'Revisão de erros', icon: RotateCcw },
@@ -72,6 +74,7 @@ const NAV_SECTIONS: NavSection[] = [
 
 const MOBILE_TABS = [
   { href: '/', label: 'Início', icon: LayoutDashboard },
+  { href: '/cronograma', label: 'Plano', icon: CalendarDays },
   { href: '/estudar', label: 'Estudar', icon: BookOpen },
   { href: '/cerebro', label: 'Cérebro', icon: Brain },
   { href: '/gerador', label: 'IA', icon: Sparkles },
@@ -393,7 +396,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         aria-label="Navegação rápida mobile"
         className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-zinc-200/90 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] pb-[env(safe-area-inset-bottom)]"
       >
-        <div className="grid grid-cols-5 h-16 max-w-lg mx-auto px-1">
+        <div className="grid grid-cols-6 h-16 max-w-lg mx-auto px-1">
           {MOBILE_TABS.map((item) => {
             const Icon = item.icon;
             const active = isActive(item.href);
